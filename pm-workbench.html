@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>项目经理（PM）项目界定与全周期管控工作台 · 上海闵行屋面光伏一期</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --border: #dce3ee;
+    --text: #162130;
+    --muted: #5a697d;
+    --navy: #0b1f3a;
+    --accent: #0f62fe;
+    --accent-soft: #e8f0ff;
+    --accent-text: #0b4bd8;
+    --green: #0e8a5f;
+    --green-soft: #e6f7f0;
+    --amber: #b45309;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --shadow: 0 1px 3px rgba(16,24,40,.06), 0 4px 14px rgba(16,24,40,.04);
+    --radius: 12px;
+    --side-w: 270px;
+  }
+  [data-theme="dark"] {
+    --bg: #0e131b;
+    --surface: #151c27;
+    --surface-2: #1d2636;
+    --border: #2a3648;
+    --text: #e8eef7;
+    --muted: #9aa8be;
+    --navy: #93c5fd;
+    --accent: #4d8dff;
+    --accent-soft: rgba(77,141,255,.16);
+    --accent-text: #8bb5ff;
+    --green: #34d399;
+    --green-soft: rgba(52,211,153,.14);
+    --amber: #fbbf24;
+    --amber-soft: rgba(251,191,36,.15);
+    --red: #f87171;
+    --red-soft: rgba(248,113,113,.16);
+    --shadow: 0 2px 12px rgba(0,0,0,.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 14.5px;
+  }
+  a { color: var(--accent-text); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: var(--side-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 30;
+  }
+  .brand {
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .nav { padding: 12px 10px 20px; flex: 1; }
+  .nav-sec { font-size: 11px; font-weight: 700; color: var(--muted); padding: 10px 10px 4px; letter-spacing: .04em; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 2px;
+    transition: background .12s ease;
+  }
+  .nav a:hover { background: var(--surface-2); text-decoration: none; }
+  .nav a.active { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+  .side-foot {
+    padding: 12px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .prog-bar { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin-top: 6px; }
+  .prog-fill { height: 100%; background: var(--green); width: 0%; transition: width .2s ease; }
+
+  .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .topbar-left strong { color: var(--text); }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--surface-2); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .menu-btn { display: none; }
+
+  .container {
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 28px 72px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b1f3a 0%, #123b70 55%, #0e6b63 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 25px; line-height: 1.3; }
+  .hero p { margin: 0; font-size: 14px; opacity: .9; max-width: 820px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .h-stat {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 10px;
+    padding: 10px 13px;
+  }
+  .h-stat .k { font-size: 11.5px; opacity: .78; }
+  .h-stat .v { font-size: 17px; font-weight: 800; margin-top: 2px; }
+
+  /* Chapter Sections */
+  .chapter {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px 28px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 72px;
+  }
+  .ch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+  .ch-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent-text);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .ch-title { margin: 2px 0 0; font-size: 20px; font-weight: 800; color: var(--text); }
+  .ch-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+  h3 { font-size: 15.5px; margin: 18px 0 8px; color: var(--accent-text); }
+  p { margin: 0 0 10px; }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+  .box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .box.green { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 35%, var(--border)); }
+  .box.amber { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 35%, var(--border)); }
+  .box.red { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 35%, var(--border)); }
+  .box.blue { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .box h4 { margin: 0 0 6px; font-size: 14.5px; font-weight: 800; }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin-bottom: 4px; font-size: 13.5px; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 12px 0 16px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  thead th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: color-mix(in srgb, var(--accent-soft) 30%, transparent); }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .t-in { background: var(--green-soft); color: var(--green); }
+  .t-out { background: var(--red-soft); color: var(--red); }
+  .t-high { background: var(--red-soft); color: var(--red); }
+  .t-med { background: var(--amber-soft); color: var(--amber); }
+  .t-blue { background: var(--accent-soft); color: var(--accent-text); }
+
+  /* Interactive Checklists */
+  .checklist { list-style: none; padding: 0; margin: 10px 0 14px; display: flex; flex-direction: column; gap: 7px; }
+  .checklist li label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+  .checklist input[type="checkbox"] {
+    margin-top: 4px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+  }
+  .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+  /* Climate Strip */
+  .clim-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; }
+  .clim { border-radius: 8px; padding: 9px 10px; font-size: 12px; border: 1px solid var(--border); line-height: 1.45; }
+  .clim strong { display: block; margin-bottom: 2px; }
+  .c-bad { background: var(--red-soft); color: var(--red); }
+  .c-warn { background: var(--amber-soft); color: var(--amber); }
+  .c-good { background: var(--accent-soft); color: var(--accent-text); }
+  .c-best { background: var(--green-soft); color: var(--green); }
+
+  /* Printable Form Template */
+  details.form-tpl {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    margin: 10px 0;
+    overflow: hidden;
+  }
+  details.form-tpl summary {
+    padding: 11px 15px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .tpl-body {
+    padding: 14px 18px 18px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .sig-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  pre.report-tpl {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    overflow-x: auto;
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  /* Interactive PM Calculator */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 12px 0 16px;
+  }
+  .field {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .field input[type="number"], .field select {
+    width: 100%;
+    padding: 6px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .calc-out {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .out-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .out-card .ok { font-size: 11.5px; color: var(--muted); }
+  .out-card .ov { font-size: 20px; font-weight: 800; margin: 3px 0; color: var(--accent-text); }
+  .out-card .os { font-size: 11.5px; color: var(--muted); }
+  .gate-banner {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+  .gate-green { background: var(--green-soft); color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, var(--border)); }
+  .gate-amber { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, var(--border)); }
+  .gate-red { background: var(--red-soft); color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, var(--border)); }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; align-items: center; }
+  .f-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .f-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .copy-row h3 { margin: 0; }
+  .side-actions { display: flex; gap: 5px; margin-top: 8px; }
+  .side-mini-btn {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .side-mini-btn:hover { border-color: var(--accent); color: var(--accent-text); }
+
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 25; }
+  @media (max-width: 900px) {
+    .sidebar { position: fixed; left: -100%; transition: left .2s ease; }
+    .sidebar.open { left: 0; }
+    .backdrop.open { display: block; }
+    .menu-btn { display: inline-flex; }
+    .g2, .g3, .clim-grid { grid-template-columns: 1fr; }
+    .container { padding: 16px; }
+    .chapter { padding: 18px; }
+  }
+  @media print {
+    .sidebar, .topbar { display: none !important; }
+    .chapter { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="PM 章节导航">
+    <div class="brand">
+      <div class="brand-title">🧭 PM 项目界定与管控工作台</div>
+      <div class="brand-sub">上海闵行屋面光伏一期（602.6 kWp）</div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-sec">一、立项界定（开工前锁死）</div>
+      <a href="#ch1">01 · 项目章程与成败定义</a>
+      <a href="#ch2">02 · 18 项范围与费用切分</a>
+      <a href="#ch3">03 · 11 类干系人与 RACI 矩阵</a>
+      <a href="#ch4">04 · 三方物理交接面与移交单</a>
+      <div class="nav-sec">二、过程控盘（防延误防超支）</div>
+      <a href="#ch5">05 · 关键路径与上海气候红绿灯</a>
+      <a href="#ch6">06 · 预算、变更审批与防签证</a>
+      <a href="#ch7">07 · 12 项风险登记册与熔断线</a>
+      <a href="#ch8">08 · 现场 EHS 与 4 大举牌验收</a>
+      <div class="nav-sec">三、竣工收尾与进阶工具</div>
+      <a href="#ch9">09 · 终点线交付包与 PM 周报</a>
+      <a href="#ch10">10 · 例会日历、变更单与尾项台账</a>
+      <a href="#ch11">11 · 阶段 0 实测数据实时校准器</a>
+      <a href="#ch12">12 · 12 个月复盘与二期决策表</a>
+    </nav>
+    <div class="side-foot">
+      <div>PM 检查项完成度：<strong id="progTxt">0 / 0</strong></div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <div class="side-actions">
+        <button class="side-mini-btn" id="exportProgBtn" title="导出勾选与参数备份">💾 备份</button>
+        <button class="side-mini-btn" id="importProgBtn" title="导入JSON备份恢复">📂 导入</button>
+        <button class="side-mini-btn" id="resetProgBtn" title="清空全部勾选">↺ 重置</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn menu-btn" id="menuBtn">☰ 目录</button>
+        <span><strong>PM 实战界定与管控工作台</strong> · 独立完整版</span>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn" href="index.html">🏠 资料导航页</a>
+        <a class="btn primary" href="presentation.html">📽️ 汇报演示</a>
+        <button class="btn" id="printBtn">🖨️ 打印/PDF</button>
+        <button class="btn" id="themeBtn">🌓 主题</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- HERO -->
+      <section class="hero">
+        <span class="hero-tag">PROJECT CHARTER &amp; PM PLAYBOOK · 2026–2027</span>
+        <h1>上海闵行工厂屋面光伏（一期）项目经理界定与控盘工作台</h1>
+        <p>面向甲方项目经理（PM）的完整实战工作手册：不仅定义 7 条立项硬边界，更提供可直接落地的 18 项范围费用切分表、11 类干系人 RACI 矩阵、3 张三方书面移交单模板、12 项风险登记册、分级变更权限及 18 项竣工收尾交付包。</p>
+        <div class="hero-stats">
+          <div class="h-stat"><div class="k">核心价值排序</div><div class="v">完备性·零渗漏·稳定第一</div></div>
+          <div class="h-stat"><div class="k">一期满配预算基线</div><div class="v">~310 万（+5–8%预备费）</div></div>
+          <div class="h-stat"><div class="k">消防与荷载排雷</div><div class="v">两丙一丁 · 30 vs 15 kg/㎡</div></div>
+          <div class="h-stat"><div class="k">评标与质保底线</div><div class="v">技术 75/商务 25 · ≥15年</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#bidding-boq-qa">📋 西卡 BOQ + EPC 清册与 15 问</a>
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#exec-qa-emails">🎤 高管 12 问脚本与 4 部门邮件</a>
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#formal-letters-legal">📜 企财险告知函与法务罚则</a>
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#field-inspection-cards">🦺 屋面 4 大举牌旁站检查卡</a>
+        </div>
+      </section>
+
+      <!-- CH 1 -->
+      <section class="chapter" id="ch1">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 01 · PROJECT CHARTER</div><h2 class="ch-title">项目章程与“成功 / 失败”量化定义</h2></div>
+          <span class="ch-pill">界定 1：成败标尺</span>
+        </div>
+        <p>作为项目经理，开工前第一件事就是把模糊的愿望（“把屋面光伏装好”）翻译成<strong>白纸黑字、可量化、可追责的成败定义</strong>。在多方交叉的工业改造中，只发了电但漏了水、或影响车间生产，在公司层面就是失败项目。</p>
+        <div class="g2">
+          <div class="box green">
+            <h4>✅ 项目成功的 6 条量化硬指标</h4>
+            <ul>
+              <li><strong>零安全事故</strong>：施工及并网全程零轻伤及以上事故、零触电、零高空坠物、零火灾隐患；</li>
+              <li><strong>屋面零渗漏</strong>：两栋西卡屋面通过 24–48h 闭水试验，且投产后完整经历 1 个上海梅雨季 + 台风季零渗漏；</li>
+              <li><strong>发电性能达标</strong>：投产首年系统性能比 <strong>PR ≥ 79%</strong>（优秀 80%–83%），总表功率因数稳定 <strong>≥ 0.92</strong>（零力调罚款）；</li>
+              <li><strong>回报稳守红线</strong>：严格零补贴口径下，高可靠满配综合静态回收期 <strong>≤ 6.5 年</strong>（优于公司 7–8 年底线）；</li>
+              <li><strong>生产零中断</strong>：屋面施工不停产，配电室停电 100% 落在周日/法定假期；</li>
+              <li><strong>资产与碳闭环</strong>：收齐原厂直开质保函、西卡 ≥15 年质保书、监控 Owner 权限及国家绿证建档编码。</li>
+            </ul>
+          </div>
+          <div class="box red">
+            <h4>🚫 一票否决的 5 条失败红线（Anti-Goals）</h4>
+            <ul>
+              <li><strong>带水封顶</strong>：未抽干保温层下明水或未做干式机械固定就强行铺新防水，导致 1–2 年内再次大面积起鼓；</li>
+              <li><strong>三方扯皮</strong>：西卡与光伏 EPC 未签三方界面协议，漏水后互相推诿无责方 48h 兜底止漏；</li>
+              <li><strong>预算失控</strong>：未走阶段 0 门控即盲目发标，导致现场签证失控、无审批超支 > 15%；</li>
+              <li><strong>结构与违规风险</strong>：组件 1.1 吨整托盘直接压在板跨中，或私自改搭违建高风险钢棚；</li>
+              <li><strong>烂尾交接</strong>：并网合闸即付清尾款，留下缺逐串编号图、缺原厂质保函、缺绿证建档的半拉子工程。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH 2 -->
+      <section class="chapter" id="ch2">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 02 · SCOPE MATRIX</div><h2 class="ch-title">18 项物理范围与费用归属切分表（In-Scope vs. Out-of-Scope）</h2></div>
+          <span class="ch-pill">界定 2：做与不做</span>
+        </div>
+        <p>工业厂房改造最怕“搭便车”和“漏项”。下表把本项目所有关联工作逐项界定清楚，作为采购发包、财务立项和各部门签字确认的唯一依据：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>序号</th><th>工程 / 工作子项</th><th>范围界定</th><th>实施责任方</th><th>费用归属口径</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>阶段 0 红外查水、取芯抽检、锚栓拉拔、结构最终复核</td><td><span class="tag t-in">一期包含</span></td><td>第三方检测 + 西卡</td><td>一期前置费（10–15 万）</td></tr>
+              <tr><td>2</td><td>20 年屋面废弃旧排风管、生锈铁架、无用管墩拆除清场</td><td><span class="tag t-in">一期包含</span></td><td>厂务协同 / 西卡</td><td>计入防水翻新包干</td></tr>
+              <tr><td>3</td><td>A 栋（原满粘楼）积水区切鼓换保温 + 旧膜 1.5m 划破 + 无纺布 + 1.8mm 干式机械固定</td><td><span class="tag t-in">一期包含</span></td><td>西卡授权体系</td><td>一期防水预算（~135–165元/㎡）</td></tr>
+              <tr><td>4</td><td>B 栋（原机械固定楼）分区揭旧膜 + 强磁扫钉 + 局部换保温 + 错孔 1.8mm 机械固定</td><td><span class="tag t-in">一期包含</span></td><td>西卡授权体系</td><td>一期防水预算（~145–175元/㎡）</td></tr>
+              <tr><td>5</td><td>6m×6m（积水区 4m×4m）排气管 + 西卡 PVC 预制雨水斗 + 女儿墙/伸缩缝收口</td><td><span class="tag t-in">一期包含</span></td><td>西卡授权体系</td><td>包含在西卡闭口总价内</td></tr>
+              <tr><td>6</td><td>免穿孔同质 PVC 光伏热焊支座焊接 + 1.2 m 防滑运维步道（留 50mm 排水缝）</td><td><span class="tag t-in">一期包含</span></td><td>西卡焊工（EPC 放线）</td><td>支座归 EPC，热焊归西卡</td></tr>
+              <tr><td>7</td><td>每栋屋面预留 2～3 个 DN20 户外防冻自来水清洗取水龙头及管根防水收口</td><td><span class="tag t-in">一期包含</span></td><td>厂务接水 / 西卡收口</td><td>纳入一期配套（防后期洗板难）</td></tr>
+              <tr><td>8</td><td>972 块 620W 双玻 + 5×110kW 无熔丝逆变器（10 年延保）+ 导轨桥架 + 导风板</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC 总包</td><td>一期光伏 EPC 固定总价</td></tr>
+              <tr><td>9</td><td>一拖二组件级快速关断（MLPE，486 台）+ 消防 FAS 联动 + 柴发硬联锁（如有）</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC 总包</td><td>高可靠满配包内（+12 万）</td></tr>
+              <tr><td>10</td><td>1#（630A / Icu≥65kA）与 2#（400A / ≥50kA）400V 并网柜 + 独立防孤岛 ≤2s</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC 总包</td><td>一期光伏 EPC 固定总价</td></tr>
+              <tr><td>11</td><td>双配电室四象限无功补偿控制器升级 + 防逆流双 CT（+10–15kW 缓冲带）</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC + 电气</td><td>纳入一期电气配套（防力调罚款）</td></tr>
+              <tr><td>12</td><td>屋面临边不锈钢水平生命线（如女儿墙偏矮）+ 4～6 块同批次 620W 备品组件</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC 总包</td><td>纳入一期满配（保障 25 年易维护）</td></tr>
+              <tr><td>13</td><td>4G 独立物联网监控（隔离生产内网）+ 12 项冷热态调试 + 第三方防雷 + 绿证建档</td><td><span class="tag t-in">一期包含</span></td><td>光伏 EPC 协助甲方</td><td>包含在 EPC 总价内</td></tr>
+              <tr><td>14</td><td><strong>2# 栋屋顶中央空调新机组采购、旧机拆除、新基座制作与主机吊装</strong></td><td><span class="tag t-out">费用不含 / 进度纳管</span></td><td>厂务 + 空调供应商</td><td><strong>归厂务独立空调预算</strong>，但进度强绑定</td></tr>
+              <tr><td>15</td><td><strong>若阶段 0 查出保温层泡烂 >35% 引发的超常规全拆大修超支部分</strong></td><td><span class="tag t-med">条件触发</span></td><td>西卡授权体系</td><td>与 CFO 提前约定拆入厂房大修维保</td></tr>
+              <tr><td>16</td><td><strong>3# 最老厂房（东方雨虹屋面）防水翻新与光伏建设</strong></td><td><span class="tag t-out">明确不包含</span></td><td>留作二期评估</td><td>一期投产满 12 个月复盘后单独决策</td></tr>
+              <tr><td>17</td><td><strong>工商业储能系统（BESS）与厂区新能源充电桩</strong></td><td><span class="tag t-out">明确不包含</span></td><td>一期仅预留母线/通讯口</td><td>未来按上海峰谷价差单独评估</td></tr>
+              <tr><td>18</td><td><strong>10kV 高压侧配电室增容改造 / 车间内部照明动力改造</strong></td><td><span class="tag t-out">明确不包含</span></td><td>7,500 kVA 无需增容</td><td>不纳入本项目范围</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CH 3 -->
+      <section class="chapter" id="ch3">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 03 · STAKEHOLDERS &amp; RACI</div><h2 class="ch-title">11 类干系人 RACI 权责矩阵与沟通破冰策略</h2></div>
+          <span class="ch-pill">界定 3：谁拍板谁配合</span>
+        </div>
+        <p><strong>图例</strong>：<strong>R</strong>=执行负责（干活）｜<strong>A</strong>=最终拍板审批（唯一拍板人）｜<strong>C</strong>=事前咨询参与｜<strong>I</strong>=知会同步。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>核心项目活动</th><th>PM（你）</th><th>管理层/CFO</th><th>厂务机电</th><th>电气主管</th><th>EHS/消防</th><th>采购/法务</th><th>西卡/EPC/空调</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>阶段 0 门控立项与预算锁死</td><td><strong>R</strong></td><td><strong>A</strong></td><td>C</td><td>C</td><td>C</td><td>I</td><td>C（报价/检测）</td></tr>
+              <tr><td>消防分类核实与现场安全审批</td><td>C</td><td>I</td><td>C</td><td>I</td><td><strong>A / R</strong></td><td>I</td><td>R（提交方案）</td></tr>
+              <tr><td>屋顶中央空调排期与吊装就位</td><td>C（总控）</td><td>I</td><td><strong>A / R</strong></td><td>C</td><td>C</td><td>C</td><td>R（空调方）</td></tr>
+              <tr><td>双配电室负荷/无功/母联/柴发核查</td><td>C</td><td>I</td><td>I</td><td><strong>A / R</strong></td><td>I</td><td>I</td><td>C（EPC）</td></tr>
+              <tr><td>EPC 招标（75/25）、西卡签约与三方协议</td><td><strong>R</strong></td><td><strong>A</strong></td><td>C</td><td>C</td><td>C</td><td><strong>R</strong></td><td>C（投标签约）</td></tr>
+              <tr><td>一网通办备案与国网接入审批</td><td><strong>A / R</strong></td><td>I</td><td>I</td><td>C</td><td>I</td><td>I</td><td>R（EPC 协办）</td></tr>
+              <tr><td>西卡防水翻新、热焊支座与闭水移交</td><td><strong>A</strong></td><td>I</td><td>C</td><td>I</td><td>C</td><td>I</td><td><strong>R</strong>（西卡+EPC）</td></tr>
+              <tr><td>周末停电 LOTO、并网调试与 72h 试运</td><td><strong>A</strong></td><td>I</td><td>I</td><td><strong>R</strong></td><td>C</td><td>I</td><td><strong>R</strong>（EPC+国网）</td></tr>
+              <tr><td>财产险批单、进项税抵扣与固定资产转固</td><td>C</td><td><strong>A / R</strong></td><td>I</td><td>I</td><td>I</td><td>C</td><td>I（提供专票）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>💡 关键内部干系人“真实顾虑”与 PM 沟通策略</h3>
+        <div class="g3">
+          <div class="box blue">
+            <h4>👔 总经理 / CFO</h4>
+            <ul>
+              <li><strong>最担心</strong>：现金流失控、防水成无底洞、未来电价跌或外迁亏本；</li>
+              <li><strong>沟通策略</strong>：汇报永远带“两段式门控 + 3 大压力测试 + 进项税净成本”，只报红黄绿灯结论与选择题。</li>
+            </ul>
+          </div>
+          <div class="box green">
+            <h4>🔧 厂务机电 / 生产部</h4>
+            <ul>
+              <li><strong>最担心</strong>：屋面掀开遇暴雨淹车间背锅、周末停电延误周一开工、空调和光伏互相扯皮；</li>
+              <li><strong>沟通策略</strong>：把他们拉成<strong>头号盟友</strong>——强调本项目是帮他们免费治好头疼多年的屋顶漏水，且绝不赌梅雨季、每日 Night Seal。</li>
+            </ul>
+          </div>
+          <div class="box amber">
+            <h4>🧯 EHS / 消防 / 采购</h4>
+            <ul>
+              <li><strong>最担心</strong>：高空坠落、热焊起火、以后救火触电、低价中标扯皮；</li>
+              <li><strong>沟通策略</strong>：主动亮出 <strong>AFCI + 30 秒 MLPE 快速关断 + FAS 联动 + 生命线 + 技术 75/商务 25 评标权重</strong>，赢得全力支持。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH 4 -->
+      <section class="chapter" id="ch4">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 04 · INTERFACES &amp; HANDOVER FORMS</div><h2 class="ch-title">三方物理交接面界定与 3 张标准书面移交单模板</h2></div>
+          <span class="ch-pill">界定 4：物理交接</span>
+        </div>
+        <p>多方施工绝不能靠口头微信协调！必须把物理交界精确到毫米，并强制规定<strong>“上一张移交单未签齐字，下一家严禁进场”</strong>：</p>
+        <div class="g3">
+          <div class="box">
+            <h4>界面 ①：空调方 ➔ 西卡方</h4>
+            <p><strong>物理分界</strong>：新空调混凝土/钢基座锚固及主机吊装落位完成为终点；基座四周 ≥250 mm 西卡 PVC 上翻收口为起点。</p>
+          </div>
+          <div class="box blue">
+            <h4>界面 ②：西卡方 ➔ 光伏 EPC</h4>
+            <p><strong>物理分界</strong>：EPC 放线后，西卡完成全部热焊支座焊接 + 探针检漏 + 24–48h 闭水零渗漏为终点；导轨上架为 EPC 起点。</p>
+          </div>
+          <div class="box green">
+            <h4>界面 ③：光伏 EPC ➔ 工厂电气</h4>
+            <p><strong>物理分界</strong>：400V 并网柜就位、母排搭接准备、CT 与二次调试为 EPC 终点；停电工作票签发与主母线倒闸为工厂电气权责。</p>
+          </div>
+        </div>
+
+        <details class="form-tpl">
+          <summary>📄 模板 1：《屋顶中央空调就位及屋面移交确认单》（空调方 → 西卡）</summary>
+          <div class="tpl-body">
+            <p><strong>工程楼栋</strong>：一期 2# 栋屋面 ｜ <strong>移交日期</strong>：2027 年 ___ 月 ___ 日</p>
+            <p>兹确认以下前置项已全部完成，满足西卡防水大面积施工条件：</p>
+            <ul>
+              <li>[ ] 旧空调机组、废弃基座与施工垃圾已全部清理下屋面；</li>
+              <li>[ ] 新中央空调基座锚固、主机重型吊装已全部就位，后续不再有大型吊车或穿屋面打孔作业；</li>
+              <li>[ ] 新空调外形尺寸与四周 2.0 m 检修通道、北侧阴影避让区（≥4.1 m）已现场放线复核无误。</li>
+            </ul>
+            <div class="sig-row"><span>甲方 PM 签字：________</span><span>厂务/空调方签字：________</span><span>西卡接收签字：________</span></div>
+          </div>
+        </details>
+
+        <details class="form-tpl">
+          <summary>📄 模板 2：《屋面防水闭水零渗漏及光伏热焊支座三方移交单》（西卡 → 光伏 EPC）</summary>
+          <div class="tpl-body">
+            <p><strong>工程楼栋</strong>：1# 栋 / 2# 栋 ｜ <strong>闭水时长</strong>：___ 小时（≥24h） ｜ <strong>日期</strong>：2027 年 ___ 月 ___ 日</p>
+            <ul>
+              <li>[ ] 泡水混凝土锚栓拉拔试验合格（锚入结构板 ≥35–40 mm），实测 1.8 mm 西卡卷材厚度达标；</li>
+              <li>[ ] 全部热焊搭接缝、T 形节点、雨水斗、排气管、空调基座及光伏热焊支座 100% 探针检漏无虚焊；</li>
+              <li>[ ] 24–48h 蓄水试验后，两栋车间室内对应顶板（含原漏水点）检查<strong>零渗漏、零湿渍</strong>；</li>
+              <li>[ ] 屋面 DN20 清洗龙头、1.2 m 防滑步道（含排水缝）已就位；自签字起光伏 EPC 接管成品保护责任。</li>
+            </ul>
+            <div class="sig-row"><span>甲方 PM 签字：________</span><span>西卡移交签字：________</span><span>光伏 EPC 接收签字：________</span></div>
+          </div>
+        </details>
+
+        <details class="form-tpl">
+          <summary>📄 模板 3：《光伏完工后西卡屋面成品保护退场复检确认单》（起算 15 年质保）</summary>
+          <div class="tpl-body">
+            <p><strong>复检范围</strong>：1# 栋、2# 栋全部新铺 1.8 mm 西卡 PVC 屋面及细部节点 ｜ <strong>日期</strong>：2027 年 ___ 月 ___ 日</p>
+            <ul>
+              <li>[ ] 西卡专人逐行复查屋面卷材，确认无光伏施工造成的划伤、锐物刺穿、灼伤或违规钻孔；</li>
+              <li>[ ] 发现破损点共 ___ 处，已由西卡按原厂热焊工艺修复完毕（修复费用 ___ 元从 EPC 进度款扣除）；</li>
+              <li>[ ] 屋面施工余料、垫板、包装垃圾已清净，落水口防叶罩畅通；自本日起正式起算<strong>西卡 ≥15 年系统质保期</strong>。</li>
+            </ul>
+            <div class="sig-row"><span>甲方 PM 签字：________</span><span>西卡复检签字：________</span><span>光伏 EPC 确认签字：________</span></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- CH 5 -->
+      <section class="chapter" id="ch5">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 05 · CRITICAL PATH &amp; CLIMATE</div><h2 class="ch-title">关键路径管控、上海气候红绿灯与周度红黄灯预警</h2></div>
+          <span class="ch-pill">过程控盘 1：进度</span>
+        </div>
+        <div class="clim-grid">
+          <div class="clim c-bad"><strong>🚫 1–2 月</strong>严冬 &lt;5℃<br>卷材发硬易虚焊</div>
+          <div class="clim c-warn"><strong>⚠️ 3 月下–4 月上</strong>春雨偏多<br>晾晒排潮慢</div>
+          <div class="clim c-good"><strong>🥈 4 月中–5 月底</strong>春季抢跑窗<br>赶入梅封顶抢尖峰</div>
+          <div class="clim c-bad"><strong>🚫 6 月中–7 月中</strong>上海梅雨季<br>高湿 90% 禁开挖</div>
+          <div class="clim c-bad"><strong>🚫 7 月下–9 月中</strong>三伏 60℃+台风<br>烤焦中暑/暴雨</div>
+          <div class="clim c-best"><strong>🏆 9 月下–11 月中</strong>全年首选黄金窗<br>18–25℃最利排潮</div>
+        </div>
+        <h3>4 条必须每天盯死的关键路径（任一条延期均可能导致跨季顺延半年）</h3>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-cb="pm-cp-1"><span><strong>关键路径 1（空调前置）</strong>：确认新中央空调供货与吊装周期——若 <strong>4 月 15 日前</strong>无法就位，PM 须果断拍板切入 <strong>9 月下旬秋季窗</strong>，严禁侥幸撞梅雨季。</span></label></li>
+          <li><label><input type="checkbox" data-cb="pm-cp-2"><span><strong>关键路径 2（红外查水定工期）</strong>：阶段 0 红外扫图+取芯一旦确认泡水 >35% 触发全拆换保温，工期增加 10–15 天，立即重排甘特图。</span></label></li>
+          <li><label><input type="checkbox" data-cb="pm-cp-3"><span><strong>关键路径 3（政务审批并行）</strong>：闵行“一网通办”备案（3–10 工作日）与国网接入方案申请（2–3 周）必须与阶段 1 招标<strong>同步并行</strong>，绝不等签完合同再报国网。</span></label></li>
+          <li><label><input type="checkbox" data-cb="pm-cp-4"><span><strong>关键路径 4（周末停电锁窗）</strong>：1#/2# 配电室 400V 拼柜与并网停电必须<strong>提前 14 天</strong>向生产部书面报备，锁定周日或法定假期。</span></label></li>
+        </ul>
+      </section>
+
+      <!-- CH 6 -->
+      <section class="chapter" id="ch6">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 06 · BUDGET, CHANGE &amp; CLAIMS</div><h2 class="ch-title">预算控制、分级变更审批权与“防 6 大签证”闭口条款</h2></div>
+          <span class="ch-pill">界定 5：资金与变更</span>
+        </div>
+        <div class="g2">
+          <div class="box blue">
+            <h4>💼 分级变更审批权限矩阵（提前与 CFO 签字生效）</h4>
+            <ul>
+              <li><strong>Ⅰ 级变更（单项 ≤ 2 万元）</strong>：由 <strong>PM</strong> 在内部预备费（5%～8%，约 15～25 万）内直接批复，周报备案；</li>
+              <li><strong>Ⅱ 级变更（2 万 ～ 10 万元）</strong>：PM 出具技术/费用说明，报<strong>厂长 + 财务负责人</strong>会签批复；</li>
+              <li><strong>Ⅲ 级变更（> 10 万元或突破 310 万+预备费总上限）</strong>：强制暂停该变更项，提交<strong>公司投委会</strong>复议。</li>
+            </ul>
+          </div>
+          <div class="box amber">
+            <h4>🔒 合同闭口总价必封死的 6 大签证黑洞</h4>
+            <ul>
+              <li>① 周日/法定假期停电施工人工加班费；</li>
+              <li>② 新 PVC 屋面 15 mm 保护垫板、软底鞋与强磁扫钉措施费；</li>
+              <li>③ 旧卷材/泡水保温层人工下楼与建筑垃圾清运费；</li>
+              <li>④ 每日收工 Night Seal（夜间临时热焊封口）材料与人工；</li>
+              <li>⑤ 12 项冷热态调试、第三方防雷检测、EL 抽检与国网协调费；</li>
+              <li>⑥ 4～6 块同批次备品组件与逆变器原厂 10 年延保费。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>合同主体</th><th>预付款</th><th>材料/设备到场</th><th>关键节点验收</th><th>竣工并网 / 质保书</th><th>质保金尾款</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>西卡防水合同</strong></td>
+                <td>20%</td>
+                <td>30%（抽检 ≥1.8mm + 原厂授权函）</td>
+                <td>30%（闭水零渗漏三方签字移交）</td>
+                <td>15%（光伏退场复检无损 + 15 年质保书）</td>
+                <td><strong>5%</strong>（历 1 个完整上海梅雨+台风季满 1 年付清）</td>
+              </tr>
+              <tr>
+                <td><strong>光伏 EPC 合同</strong></td>
+                <td>10%–15%</td>
+                <td>30%（主设备验货 + 2%–5% EL 抽检）</td>
+                <td>20%（安装完工 + 西卡退场复检无损）</td>
+                <td>25%–30%（国网并网 + 72h 试运 + 竣工交付包）</td>
+                <td><strong>5%–10%</strong>（压 1–2 年无未决故障付清）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CH 7 -->
+      <section class="chapter" id="ch7">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 07 · RISK REGISTER &amp; KILL CRITERIA</div><h2 class="ch-title">12 项全周期风险登记册与 4 条刚性熔断退出线</h2></div>
+          <span class="ch-pill">界定 6：风险与熔断</span>
+        </div>
+        <div class="box red" style="margin-bottom:14px">
+          <h4>🛑 项目经理 4 条刚性“踩刹车”熔断退出条件</h4>
+          <ul>
+            <li><strong>熔断 1（消防阻断 · ✅ 已解除）</strong>：已确认一期 A 栋（原满粘）= <strong>丙类</strong>、B 栋（原机械固定）= <strong>丁类</strong>、二期雨虹楼 = <strong>丙类</strong>，无甲/乙类否决风险；按甲方高安全标准对丙类栋配置 <strong>MLPE + FAS 联动 + A 级防火岩棉（配隔汽膜）+ B1 卷材</strong>（具体底线由 EHS 复核）；</li>
+            <li><strong>熔断 2（结构经济性）</strong>：若空调区或局部结构加固费超过 <strong>150～200 元/㎡</strong> → 停加固，改评估减容或轻质板；</li>
+            <li><strong>熔断 3（气候硬窗）</strong>：新空调 <strong>4 月 15 日前</strong>无法就位 → 自动切秋季窗，绝不赌 6–7 月梅雨季；</li>
+            <li><strong>熔断 4（财务底线）</strong>：阶段 0 精算含防水综合回收期突破 <strong>7.5 年</strong> → 暂停发标并重新报投委会复议。</li>
+          </ul>
+        </div>
+        <div class="filter-bar" role="group" aria-label="风险等级筛选">
+          <span style="font-size:12px;color:var(--muted)">按风险等级筛选：</span>
+          <button class="f-btn active" data-rf="all">全部（12）</button>
+          <button class="f-btn" data-rf="high">🔴 仅看高危（7）</button>
+          <button class="f-btn" data-rf="med">🟡 仅看中危（5）</button>
+        </div>
+        <div class="table-wrap">
+          <table id="riskTable">
+            <thead>
+              <tr><th>ID</th><th>风险事件</th><th>等级</th><th>早期预警信号</th><th>预防与应急预案</th><th>责任人</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>R01</td><td>保温层泡水超 35% 触发全拆大修</td><td><span class="tag t-high">高</span></td><td>红外暖斑大面积连片、取芯出水</td><td>阶段 0 摸清面积；超常规大修费与 CFO 约定拆入厂房维保</td><td>PM / 西卡</td></tr>
+              <tr><td>R02</td><td>施工开挖期间突发上海雷阵雨淹车间</td><td><span class="tag t-high">高</span></td><td>气象黄色预警 / 施工队未留封边</td><td>严禁梅雨季开挖；每日 16:00 前强制 Night Seal 临时热焊封口</td><td>PM / 西卡</td></tr>
+              <tr><td>R03</td><td>1.1 吨组件托盘直接压坏混凝土屋面板</td><td><span class="tag t-high">高</span></td><td>吊装前未在屋面标出主梁位置</td><td>厂务现场划定主梁/柱头落点 + 拆半托盘 + 满铺 15mm 胶合板</td><td>PM / EHS</td></tr>
+              <tr><td>R04</td><td>泡水找平层酥松导致锚栓拉拔不达标</td><td><span class="tag t-high">高</span></td><td>拉拔测试滑丝或混凝土粉化</td><td>改配加长 Kesternich ≥15 周期锚栓穿透找平层锚入结构板 ≥35–40mm</td><td>西卡 / 检测</td></tr>
+              <tr><td>R05</td><td>并网首月触发国网“力调电费”罚款</td><td><span class="tag t-high">高</span></td><td>7,500kVA 轻载 + 老式单象限电容柜</td><td>并网前升级四象限无功控制器 + 逆变器无功调节，稳住 cosφ ≥0.92</td><td>电气 / EPC</td></tr>
+              <tr><td>R06</td><td>备用柴油发电机运行遭光伏反送烧机</td><td><span class="tag t-high">高</span></td><td>配电室接有应急柴发但无联锁</td><td>400V 光伏主开关控制回路硬件串入柴发/ATS 常闭辅助触点闭锁</td><td>电气 / EPC</td></tr>
+              <tr><td>R07</td><td>1# 配电室 2500kVA 短路烧毁并网开关</td><td><span class="tag t-high">高</span></td><td>EPC 按普通 50kA 选型报价</td><td>招标硬性规定 1# 630A 主开关分断能力 Icu ≥65kA（推荐 70–85kA）</td><td>PM / 电气</td></tr>
+              <tr><td>R08</td><td>施工队偷换普通铁钉或非一线杂牌组件</td><td><span class="tag t-med">中</span></td><td>进场无西卡原厂函或无 EL 报告</td><td>查验西卡项目授权函、防腐锚栓证明及组件 2%–5% EL 到场抽检</td><td>PM / 采购</td></tr>
+              <tr><td>R09</td><td>B 栋揭旧膜后漏捡旧螺钉扎穿新卷材</td><td><span class="tag t-med">中</span></td><td>现场仅用扫帚清扫未用磁吸</td><td>强制配工业强磁吸铁棒全屋面扫钉 + 新锚栓错开旧钉孔 ≥50mm</td><td>西卡 / PM</td></tr>
+              <tr><td>R10</td><td>未通知原财产险公司导致灾后拒赔</td><td><span class="tag t-med">中</span></td><td>财务未向保险公司发风险变更函</td><td>并网前书面告知现有财产一切险承保人出批单；施工查验建安险</td><td>财务 / PM</td></tr>
+              <tr><td>R11</td><td>售电公司长协触发电量偏差考核违约金</td><td><span class="tag t-med">中</span></td><td>工厂签有市场化售电长协</td><td>阶段 0 核查合约，投产前提前调减年度签约电量 25%–30%</td><td>财务</td></tr>
+              <tr><td>R12</td><td>几年后 EPC 倒闭导致设备质保失联</td><td><span class="tag t-med">中</span></td><td>质保函仅由 EPC 盖章或抬头写 EPC</td><td>强制组件/逆变器原厂出具抬头直开本公司的 10 年/30 年质保函</td><td>采购 / PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CH 8 -->
+      <section class="chapter" id="ch8">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 08 · SITE EHS &amp; HOLD POINTS</div><h2 class="ch-title">现场 EHS 铁律与 4 大隐蔽工程举牌验收（Hold Points）</h2></div>
+          <span class="ch-pill">过程控盘 2：安全质量</span>
+        </div>
+        <div class="g2">
+          <div class="box">
+            <h4>📸 4 个必须“举牌拍照留档”的隐蔽工程验收点（详见<a href="index.html#field-inspection-cards" style="color:var(--accent)">现场检查卡</a>）</h4>
+            <ul class="checklist" style="margin-bottom:0">
+              <li><label><input type="checkbox" data-cb="pm-hp-1"><span><strong>HP-1（基层与丙类保温）</strong>：切鼓排潮微槽 + ≥0.2 mm PE 隔汽膜 + 丙类 A 栋 <strong>GB 8624 A 级高密度憎水岩棉（≥140 kg/m³、≥60 kPa）</strong>。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-hp-2"><span><strong>HP-2（锚栓拉拔）</strong>：Kesternich ≥15 周期高防腐锚栓现场拉拔仪读数及入结构板 ≥35–40 mm 实测照片。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-hp-3"><span><strong>HP-3（防水与热焊）</strong>：千分尺卡 1.8 mm B1 级西卡卷材 + 探针划检热焊支座 + 24–48h 闭水与楼下顶板零湿渍照片。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-hp-4"><span><strong>HP-4（电气与 MLPE 实测）</strong>：1# 630A（Icu≥65kA）铭牌 + 40×4 扁钢防雷 + FAS 联动 1s 跳闸 + <strong>万用表实测 MLPE ≤30s 降至 ≤30V</strong>。</span></label></li>
+            </ul>
+          </div>
+          <div class="box amber">
+            <h4>🦺 施工现场 EHS 每日必查 6 条红线</h4>
+            <ul class="checklist" style="margin-bottom:0">
+              <li><label><input type="checkbox" data-cb="pm-ehs-1"><span><strong>高空防坠</strong>：距女儿墙 &lt;2 m 区域 100% 系挂安全带（高挂低用），严禁向下抛物。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-ehs-2"><span><strong>主梁吊装</strong>：所有组件、卷材落点位于主梁/柱头正上方且满铺 ≥15 mm 胶合板。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-ehs-3"><span><strong>屋面保护</strong>：全员软底无钉鞋，严禁吸烟、明火、角磨机火星及油性化学剂接触 PVC。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-ehs-4"><span><strong>每日 Night Seal</strong>：屋面开挖期每天 16:00 前核验临时热焊封口照片发群。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-ehs-5"><span><strong>周末停电 LOTO</strong>：双人监护、验电、挂接地线、上锁挂牌，严禁带载拔插 MC4。</span></label></li>
+              <li><label><input type="checkbox" data-cb="pm-ehs-6"><span><strong>建安保险核验</strong>：进场前确认 EPC 与西卡人员工伤/雇主险名单与现场实名制一致。</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CH 9 -->
+      <section class="chapter" id="ch9">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 09 · DEFINITION OF DONE &amp; WEEKLY REPORT</div><h2 class="ch-title">项目真正的终点线（18 项竣工交付包）与 PM 周报模板</h2></div>
+          <span class="ch-pill">界定 7：闭环收尾</span>
+        </div>
+        <p><strong>严禁以“合闸发电”作为项目结束标志！</strong>以下 18 项交付包全部打勾归档、尾项（Punch List）100% 清零后，PM 才签发《最终竣工移交证书（FAC）》并放行并网尾款：</p>
+        <div class="g2">
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-cb="pm-dod-1"><span>1. 带<strong>逐串物理编号</strong>的屋面组件竣工排布图（对应逆变器 MPPT 口）</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-2"><span>2. 1#/2# 配电室电气一/二次竣工图及保护定值单</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-3"><span>3. 屋面排气管、伸缩缝及隐藏拉拔点位竣工图</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-4"><span>4. 全部直流线缆“一串一码”耐候激光号管复核完毕</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-5"><span>5. 三张书面移交单（空调/闭水/退场复检）全部签齐</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-6"><span>6. 4 个隐蔽工程 Hold Points 举牌照片电子归档</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-7"><span>7. 组件到场 2%–5% EL 电致发光抽检报告</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-8"><span>8. 第三方防雷接地检测报告（实测 ≤4 Ω）</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-9"><span>9. 12 项冷热态调试记录（防孤岛 ≤2s、防逆流 &lt;2s、cosφ ≥0.92）</span></label></li>
+          </ul>
+          <ul class="checklist">
+            <li><label><input type="checkbox" data-cb="pm-dod-10"><span>10. 投产 0 时刻<strong>全站高辐照红外热成像基线报告</strong></span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-11"><span>11. 国网闵行供电《并网验收单》与 72 小时无告警试运记录</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-12"><span>12. <strong>抬头直开本公司的组件/逆变器原厂质保函（含 10 年延保）</strong></span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-13"><span>13. <strong>西卡 ≥15 年屋面防水系统正式质保书</strong>与项目材料真伪函</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-14"><span>14. 4～6 块同批次 620W 备品组件及常用易损件入厂区仓库</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-15"><span>15. 监控平台<strong>业主最高管理员（Owner）账号密码</strong>正式移交</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-16"><span>16. 并网 30 天内完成 <code>djfj.renewable.org.cn</code> 国家建档立卡拿唯一编码</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-17"><span>17. 本公司财产一切险批单办妥 + 财务固定资产转固与进项税抵扣</span></label></li>
+            <li><label><input type="checkbox" data-cb="pm-dod-18"><span>18. 电气主管签收《运维移交书》（附 06 运维手册）并设定 12 个月复盘日历</span></label></li>
+          </ul>
+        </div>
+
+        <div class="copy-row">
+          <h3>📨 可直接复制使用的《PM 一页纸红黄绿灯周报模板》</h3>
+          <button class="btn" id="copyReportBtn">📋 一键复制模板</button>
+        </div>
+        <pre class="report-tpl" id="reportTpl">【周报】上海闵行工厂屋面光伏项目（一期）｜第 W___ 周（2027.XX.XX）
+整体状态：🟢 正常推进 / 🟡 局部预警 / 🔴 需管理层决策
+预算执行：已签合同 ___ 万 / 累计已付 ___ 万 / 预备费剩余 ___ 万（总预算上限 310 万）
+
+一、本周完成（按计划达成）
+1. [阶段 X] ...
+2. [安全/质量] 现场零事故；本周完成 Hold Point #__ 举牌验收 / 每日 Night Seal 均已达标。
+
+二、下周核心计划（关键路径）
+1. ...（责任人：___，截止日期：___）
+2. [停电/协调] 提前 14 天锁定 ___ 月 ___ 日（周日）配电室停电窗口。
+
+三、红黄灯卡点与需管理层协调事项（如无写“无”）
+- [🟡/🔴] 问题描述：... ｜ 影响：... ｜ 建议对策：... ｜ 需拍板人：___</pre>
+      </section>
+
+      <!-- CH 10 -->
+      <section class="chapter" id="ch10">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 10 · CADENCE, CHANGE REQUEST &amp; PUNCH LIST</div><h2 class="ch-title">项目例会日历、标准化变更单（CR）与尾项销项台账</h2></div>
+          <span class="ch-pill">实战工具箱 1</span>
+        </div>
+        <h3>1. 项目全周期沟通与例会节拍表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>会议 / 汇报机制</th><th>频率与时长</th><th>参与人</th><th>核心议程与必出产出</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>屋面开挖期每日 Night Seal 巡查</strong></td><td>每日 16:00（10 分钟）</td><td>PM + 西卡现场领班</td><td>核验当日开挖区临时热焊封口、查次日天气预警，群内发照片留证</td></tr>
+              <tr><td><strong>现场三方施工协调会</strong></td><td>每周一 09:00（30 分钟）</td><td>PM + 厂务 + 西卡 + 光伏 EPC + 空调方</td><td>核对本周交叉面、吊装主梁落位、Hold Points 举牌时间、滞后纠偏</td></tr>
+              <tr><td><strong>内部 6 部门跨部门短会</strong></td><td>每两周一次（30 分钟）</td><td>PM + 厂务/电气/EHS/财务/采购</td><td>打通周末停电报备、进项税/保险批单、一网通办及国网手续卡点</td></tr>
+              <tr><td><strong>管理层红黄绿灯周报</strong></td><td>每周五下班前（1 页）</td><td>PM → 总经理 / CFO / 厂长</td><td>仅报进度灯号、预算消耗率、需管理层拍板的红黄灯卡点</td></tr>
+              <tr><td><strong>关键门控评审会（Gate 0 / 1 / 2）</strong></td><td>节点触发（60 分钟）</td><td>投委会 + PM + 核心部门</td><td>阶段 0 锁预算、阶段 1 授标、阶段 2 闭水移交与竣工 FAC 签发</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="form-tpl">
+          <summary>📝 模板 4：《工程变更与现场签证申请单（CR）》（防口头增项失控）</summary>
+          <div class="tpl-body">
+            <p><strong>变更编号</strong>：CR-2027-___ ｜ <strong>提出方</strong>：[ ] 业主 [ ] 西卡 [ ] 光伏 EPC ｜ <strong>日期</strong>：2027.__.__</p>
+            <p><strong>变更等级</strong>：[ ] Ⅰ 级（≤2 万，PM 批） [ ] Ⅱ 级（2–10 万，厂长+财务会签） [ ] Ⅲ 级（&gt;10 万，投委会）</p>
+            <ul>
+              <li><strong>变更原因与现场依据</strong>（须附现场举牌照片/检测报告，严禁事后补签）：________________</li>
+              <li><strong>费用影响</strong>：增/减 ______ 元（是否在闭口总价外？[ ] 是 [ ] 属包干项驳回）</li>
+              <li><strong>工期影响</strong>：顺延 ___ 天（是否触及上海 6–7 月梅雨季红线？[ ] 否 [ ] 是）</li>
+            </ul>
+            <div class="sig-row"><span>申请方签字：________</span><span>PM 核价签字：________</span><span>审批人签字：________</span></div>
+          </div>
+        </details>
+
+        <h3>2. 竣工前尾项清零台账（Punch List 示例模板）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>编号</th><th>缺陷位置</th><th>具体问题描述</th><th>等级</th><th>责任方</th><th>整改期限</th><th>复验闭环状态</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>PL-01</td><td>1# 栋 3 号逆变器</td><td>PV04 直流线缆缺少耐候激光号管挂牌</td><td><span class="tag t-med">一般</span></td><td>光伏 EPC</td><td>并网前 3 天</td><td>[ ] 未闭环 / [ ] 已拍照销项</td></tr>
+              <tr><td>PL-02</td><td>2# 栋西侧女儿墙</td><td>新空调基座东角密封胶局部断胶 15 cm</td><td><span class="tag t-high">重大</span></td><td>西卡防水</td><td>闭水前</td><td>[ ] 未闭环 / [ ] 已拍照销项</td></tr>
+              <tr><td>PL-03</td><td>1# 配电室并网柜</td><td>“双电源”反光警示牌未张贴、防逆流响应 2.4s 偏慢</td><td><span class="tag t-high">重大</span></td><td>光伏 EPC</td><td>验收前</td><td>[ ] 未闭环 / [ ] 已调至 &lt;2s</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CH 11 -->
+      <section class="chapter" id="ch11">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 11 · LIVE PHASE-0 CALIBRATOR</div><h2 class="ch-title">阶段 0 实测数据实时校准计算器（离线门控决策引擎）</h2></div>
+          <span class="ch-pill">实战工具箱 2</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+          <p style="margin:0">修改下方参数将自动保存至本地，实时重算装机、25 年收益、LCOE 与门控状态：</p>
+          <button class="btn" id="resetCalcBtn">↺ 恢复 600kWp 基准值</button>
+        </div>
+        <div class="calc-grid">
+          <div class="field"><label for="cArea">两栋实测净可用面积（㎡）</label><input type="number" id="cArea" value="5600" min="1000" max="15000" step="100"></div>
+          <div class="field"><label for="cOrient">排布方向（影响装机密度与小时数）</label>
+            <select id="cOrient">
+              <option value="south" selected>正南向 8°–10°（8.2㎡/kW · 1020h）</option>
+              <option value="ew">Centroplan 东西向 10°（6.8㎡/kW · 980h）</option>
+            </select>
+          </div>
+          <div class="field"><label for="cPrice">白天加权替代电价（元/度）</label><input type="number" id="cPrice" value="0.92" min="0.4" max="1.6" step="0.02"></div>
+          <div class="field"><label for="cSelf">综合自发自用率（%）</label><input type="number" id="cSelf" value="90" min="40" max="100" step="5"></div>
+          <div class="field"><label for="cEpc">光伏 EPC 单瓦报价（元/W）</label><input type="number" id="cEpc" value="3.00" min="2.0" max="4.5" step="0.05"></div>
+          <div class="field"><label for="cRoof">西卡防水翻新报价（万元）</label><input type="number" id="cRoof" value="96" min="0" max="250" step="5"></div>
+          <div class="field"><label for="cExtra">安全与易维护升级包（MLPE+延保等，万元）</label><input type="number" id="cExtra" value="22" min="0" max="60" step="2"></div>
+          <div class="field"><label for="cPre">阶段 0 前置检测与杂费（万元）</label><input type="number" id="cPre" value="12" min="0" max="40" step="1"></div>
+        </div>
+        <div class="calc-out">
+          <div class="out-card"><div class="ok">建议装机规模（18块/串）</div><div class="ov" id="oCap">602.6 kWp</div><div class="os" id="oStr">54 串 · 972 块 620W</div></div>
+          <div class="out-card"><div class="ok">一期含税总投资（含防水）</div><div class="ov" id="oInv">310.8 万元</div><div class="os" id="oNetInv">扣进项税净入账 ~280 万</div></div>
+          <div class="out-card"><div class="ok">首年发电量 / 减碳量</div><div class="ov" id="oKwh">61.5 万度</div><div class="os" id="oCo2">约减碳 258 吨 CO₂/年</div></div>
+          <div class="out-card"><div class="ok">静态回收期（纯光伏 / 含防水）</div><div class="ov" id="oPb">3.8 / 6.2 年</div><div class="os" id="oLcoe">LCOE 0.261 元/度</div></div>
+        </div>
+        <div class="gate-banner gate-green" id="oGate">🟢 门控判定：综合回收期优于 6.5 年，财务稳健，建议直接通过阶段 0 门控并启动发标！</div>
+      </section>
+
+      <!-- CH 12 -->
+      <section class="chapter" id="ch12">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 12 · 12-MONTH REVIEW &amp; PHASE 2 GATE</div><h2 class="ch-title">投产满 12 个月复盘打分表（二期 3# 东方雨虹楼启动依据）</h2></div>
+          <span class="ch-pill">全周期闭环</span>
+        </div>
+        <p>一期并网满 12 个月后，由 PM 牵头财务、电气与厂务联合填写下表向投委会汇报。<strong>6 项核心指标中至少 5 项达标（且屋面零渗漏为硬前提）</strong>，方可正式提议启动二期（3# 最老东方雨虹屋面厂房）：</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>复盘维度</th><th>一期立项基准目标</th><th>满 12 个月实测值（待填）</th><th>达标判定</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. 屋面防水零渗漏（硬前提）</strong></td><td>完整经历 1 个梅雨季 + 台风季，两栋车间顶板零渗漏、无新起鼓</td><td>____ 处渗漏</td><td>[ ] 达标 [ ] 不达标</td></tr>
+              <tr><td><strong>2. 全年实际发电量与 PR</strong></td><td>实测发电 ≥ 58 万度；剔除天气后系统性能比 PR ≥ 79%</td><td>____ 万度 / PR ____%</td><td>[ ] 达标 [ ] 不达标</td></tr>
+              <tr><td><strong>3. 实际电费节约与自用率</strong></td><td>全年净节电 ≥ 48 万元；综合自用率 ≥ 85%</td><td>____ 万元 / ____%</td><td>[ ] 达标 [ ] 不达标</td></tr>
+              <tr><td><strong>4. 电网与功率因数稳定性</strong></td><td>全年非计划跳闸 ≤ 1 次；无力调电费罚款（cosφ ≥ 0.92）</td><td>跳闸 ____ 次 / 罚款 ____ 元</td><td>[ ] 达标 [ ] 不达标</td></tr>
+              <tr><td><strong>5. 运维与清洗实际支出</strong></td><td>全年实际清洗（3 次）+ 体检支出 ≤ 3.0 万元，无影响生产事件</td><td>实际支出 ____ 万元</td><td>[ ] 达标 [ ] 不达标</td></tr>
+              <tr><td><strong>6. 国家绿证核销与碳台账</strong></td><td>按月稳定获发不可交易绿证 ~600 张并顺利计入集团 Scope 2</td><td>已核销 ____ 张绿证</td><td>[ ] 达标 [ ] 不达标</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+(function() {
+  const savedTheme = localStorage.getItem("solar-portal-theme");
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("solar-portal-theme", next);
+  });
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("backdrop");
+  const closeNav = () => { sidebar.classList.remove("open"); backdrop.classList.remove("open"); };
+  document.getElementById("menuBtn").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    backdrop.classList.toggle("open");
+  });
+  backdrop.addEventListener("click", closeNav);
+  document.querySelectorAll("#nav a").forEach(a => a.addEventListener("click", closeNav));
+
+  // Persist checkboxes & update progress
+  const cbs = Array.from(document.querySelectorAll('input[type="checkbox"][data-cb]'));
+  function updateProg() {
+    let done = 0;
+    cbs.forEach(cb => { if (cb.checked) done++; });
+    document.getElementById("progTxt").textContent = `${done} / ${cbs.length}`;
+    document.getElementById("progFill").style.width = cbs.length ? `${Math.round(done / cbs.length * 100)}%` : "0%";
+  }
+  cbs.forEach(cb => {
+    const k = "solar-pm-" + cb.dataset.cb;
+    if (localStorage.getItem(k) === "1") cb.checked = true;
+    cb.addEventListener("change", () => {
+      localStorage.setItem(k, cb.checked ? "1" : "0");
+      updateProg();
+
+  // Export, Import & Reset checkbox + calculator state
+  const calcIds = ["cArea","cOrient","cPrice","cSelf","cEpc","cRoof","cExtra","cPre"];
+  const calcDefaults = { cArea:"5600", cOrient:"south", cPrice:"0.92", cSelf:"90", cEpc:"3.00", cRoof:"96", cExtra:"22", cPre:"12" };
+
+  document.getElementById("exportProgBtn").addEventListener("click", () => {
+    const progress = {}, calc = {};
+    cbs.forEach(cb => { progress[cb.dataset.cb] = cb.checked; });
+    calcIds.forEach(id => { calc[id] = document.getElementById(id).value; });
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress, calc }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "pm-workbench-backup.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  const importFile = document.getElementById("importFile");
+  document.getElementById("importProgBtn").addEventListener("click", () => importFile.click());
+  importFile.addEventListener("change", () => {
+    const f = importFile.files && importFile.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(reader.result);
+        if (obj.progress) {
+          cbs.forEach(cb => {
+            if (cb.dataset.cb in obj.progress) {
+              cb.checked = !!obj.progress[cb.dataset.cb];
+              localStorage.setItem("solar-pm-" + cb.dataset.cb, cb.checked ? "1" : "0");
+            }
+          });
+          updateProg();
+        }
+        if (obj.calc) {
+          calcIds.forEach(id => {
+            if (id in obj.calc) {
+              document.getElementById(id).value = obj.calc[id];
+              localStorage.setItem("solar-calc-" + id, obj.calc[id]);
+            }
+          });
+          runCalc();
+        }
+        alert("备份已成功恢复！");
+      } catch (err) { alert("备份文件格式无效，请检查。"); }
+    };
+    reader.readAsText(f);
+    importFile.value = "";
+  });
+  document.getElementById("resetProgBtn").addEventListener("click", () => {
+    if (!confirm("确定清空所有 PM 勾选记录吗？")) return;
+    cbs.forEach(cb => { cb.checked = false; localStorage.removeItem("solar-pm-" + cb.dataset.cb); });
+    updateProg();
+  });
+
+  // Risk table filter
+  document.querySelectorAll(".f-btn[data-rf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".f-btn[data-rf]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.rf;
+      document.querySelectorAll("#riskTable tbody tr").forEach(tr => {
+        const isHigh = !!tr.querySelector(".t-high");
+        tr.style.display = mode === "all" || (mode === "high" && isHigh) || (mode === "med" && !isHigh) ? "" : "none";
+      });
+    });
+  });
+
+  // One-click copy weekly report template
+  const copyBtn = document.getElementById("copyReportBtn");
+  copyBtn.addEventListener("click", async () => {
+    const txt = document.getElementById("reportTpl").textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyBtn.textContent = "✅ 已复制，可直接粘贴";
+      setTimeout(() => { copyBtn.textContent = "📋 一键复制模板"; }, 2000);
+    } catch {
+      alert("请手动选中下方文本框复制。");
+    }
+  });
+
+  // Restore saved calculator values & reset button
+  calcIds.forEach(id => {
+    const sv = localStorage.getItem("solar-calc-" + id);
+    if (sv !== null) document.getElementById(id).value = sv;
+  });
+  document.getElementById("resetCalcBtn").addEventListener("click", () => {
+    calcIds.forEach(id => {
+      document.getElementById(id).value = calcDefaults[id];
+      localStorage.removeItem("solar-calc-" + id);
+    });
+    runCalc();
+  });
+
+  // Live Phase-0 Calibrator Calculator
+  function runCalc() {
+    calcIds.forEach(id => localStorage.setItem("solar-calc-" + id, document.getElementById(id).value));
+    const area = Math.max(500, parseFloat(document.getElementById("cArea").value) || 5600);
+    const orient = document.getElementById("cOrient").value;
+    const price = parseFloat(document.getElementById("cPrice").value) || 0.92;
+    const selfPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("cSelf").value) || 90)) / 100;
+    const epcUnit = parseFloat(document.getElementById("cEpc").value) || 3.0;
+    const roofCost = parseFloat(document.getElementById("cRoof").value) || 96;
+    const extraCost = parseFloat(document.getElementById("cExtra").value) || 22;
+    const preCost = parseFloat(document.getElementById("cPre").value) || 12;
+
+    const areaFactor = orient === "ew" ? 6.8 : 8.2;
+    const hours = orient === "ew" ? 980 : 1020;
+    const rawKw = Math.min(area * 0.88 / areaFactor, 1200);
+    const strings = Math.max(1, Math.round(rawKw / (18 * 0.62)));
+    const mods = strings * 18;
+    const dcKw = mods * 0.62;
+
+    const epcCost = (dcKw * epcUnit) / 10.0; // 万元
+    const purePvInv = epcCost + preCost + extraCost;
+    const totalInv = purePvInv + roofCost;
+    const netInv = totalInv * 0.90;
+
+    const y1Kwh = (dcKw * hours) / 10000.0; // 万度
+    const effPrice = selfPct * price + (1 - selfPct) * 0.35;
+    const omYr = (dcKw * 0.04) / 10.0; // 万元/年
+    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
+
+    const pbPure = purePvInv / y1Net;
+    const pbAll = totalInv / y1Net;
+    const kwh25 = y1Kwh * 23.79;
+    const lcoeAll = (totalInv + omYr * 25 + 12) / kwh25;
+
+    document.getElementById("oCap").textContent = `${dcKw.toFixed(1)} kWp`;
+    document.getElementById("oStr").textContent = `${strings} 串 · ${mods} 块 620W`;
+    document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
+    document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
+    document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
+    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
+    document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
+    document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
+
+    const gate = document.getElementById("oGate");
+    if (pbAll <= 6.5) {
+      gate.className = "gate-banner gate-green";
+      gate.textContent = `🟢 门控判定：含防水综合回本 ${pbAll.toFixed(2)} 年（≤6.5年），财务极稳健，建议通过阶段 0 门控并启动发标！`;
+    } else if (pbAll <= 7.5) {
+      gate.className = "gate-banner gate-amber";
+      gate.textContent = `🟡 门控预警：含防水综合回本 ${pbAll.toFixed(2)} 年（6.5–7.5年），仍在红线内，建议核查能否拆分超常规防水大修费或改走余电上网。`;
+    } else {
+      gate.className = "gate-banner gate-red";
+      gate.textContent = `🔴 触发熔断红线：含防水综合回本 ${pbAll.toFixed(2)} 年（>7.5年），按第 7 章熔断规则须暂停发标并重新报投委会复议！`;
+    }
+  }
+  calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
+  runCalc();
+    });
+  });
+  updateProg();
+
+  // Export, Import & Reset checkbox + calculator state
+  const calcIds = ["cArea","cOrient","cPrice","cSelf","cEpc","cRoof","cExtra","cPre"];
+  const calcDefaults = { cArea:"5600", cOrient:"south", cPrice:"0.92", cSelf:"90", cEpc:"3.00", cRoof:"96", cExtra:"22", cPre:"12" };
+
+  document.getElementById("exportProgBtn").addEventListener("click", () => {
+    const progress = {}, calc = {};
+    cbs.forEach(cb => { progress[cb.dataset.cb] = cb.checked; });
+    calcIds.forEach(id => { calc[id] = document.getElementById(id).value; });
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress, calc }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "pm-workbench-backup.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  const importFile = document.getElementById("importFile");
+  document.getElementById("importProgBtn").addEventListener("click", () => importFile.click());
+  importFile.addEventListener("change", () => {
+    const f = importFile.files && importFile.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(reader.result);
+        if (obj.progress) {
+          cbs.forEach(cb => {
+            if (cb.dataset.cb in obj.progress) {
+              cb.checked = !!obj.progress[cb.dataset.cb];
+              localStorage.setItem("solar-pm-" + cb.dataset.cb, cb.checked ? "1" : "0");
+            }
+          });
+          updateProg();
+        }
+        if (obj.calc) {
+          calcIds.forEach(id => {
+            if (id in obj.calc) {
+              document.getElementById(id).value = obj.calc[id];
+              localStorage.setItem("solar-calc-" + id, obj.calc[id]);
+            }
+          });
+          runCalc();
+        }
+        alert("备份已成功恢复！");
+      } catch (err) { alert("备份文件格式无效，请检查。"); }
+    };
+    reader.readAsText(f);
+    importFile.value = "";
+  });
+  document.getElementById("resetProgBtn").addEventListener("click", () => {
+    if (!confirm("确定清空所有 PM 勾选记录吗？")) return;
+    cbs.forEach(cb => { cb.checked = false; localStorage.removeItem("solar-pm-" + cb.dataset.cb); });
+    updateProg();
+  });
+
+  // Risk table filter
+  document.querySelectorAll(".f-btn[data-rf]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".f-btn[data-rf]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.rf;
+      document.querySelectorAll("#riskTable tbody tr").forEach(tr => {
+        const isHigh = !!tr.querySelector(".t-high");
+        tr.style.display = mode === "all" || (mode === "high" && isHigh) || (mode === "med" && !isHigh) ? "" : "none";
+      });
+    });
+  });
+
+  // One-click copy weekly report template
+  const copyBtn = document.getElementById("copyReportBtn");
+  copyBtn.addEventListener("click", async () => {
+    const txt = document.getElementById("reportTpl").textContent;
+    try {
+      await navigator.clipboard.writeText(txt);
+      copyBtn.textContent = "✅ 已复制，可直接粘贴";
+      setTimeout(() => { copyBtn.textContent = "📋 一键复制模板"; }, 2000);
+    } catch {
+      alert("请手动选中下方文本框复制。");
+    }
+  });
+
+  // Restore saved calculator values & reset button
+  calcIds.forEach(id => {
+    const sv = localStorage.getItem("solar-calc-" + id);
+    if (sv !== null) document.getElementById(id).value = sv;
+  });
+  document.getElementById("resetCalcBtn").addEventListener("click", () => {
+    calcIds.forEach(id => {
+      document.getElementById(id).value = calcDefaults[id];
+      localStorage.removeItem("solar-calc-" + id);
+    });
+    runCalc();
+  });
+
+  // Live Phase-0 Calibrator Calculator
+  function runCalc() {
+    calcIds.forEach(id => localStorage.setItem("solar-calc-" + id, document.getElementById(id).value));
+    const area = Math.max(500, parseFloat(document.getElementById("cArea").value) || 5600);
+    const orient = document.getElementById("cOrient").value;
+    const price = parseFloat(document.getElementById("cPrice").value) || 0.92;
+    const selfPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("cSelf").value) || 90)) / 100;
+    const epcUnit = parseFloat(document.getElementById("cEpc").value) || 3.0;
+    const roofCost = parseFloat(document.getElementById("cRoof").value) || 96;
+    const extraCost = parseFloat(document.getElementById("cExtra").value) || 22;
+    const preCost = parseFloat(document.getElementById("cPre").value) || 12;
+
+    const areaFactor = orient === "ew" ? 6.8 : 8.2;
+    const hours = orient === "ew" ? 980 : 1020;
+    const rawKw = Math.min(area * 0.88 / areaFactor, 1200);
+    const strings = Math.max(1, Math.round(rawKw / (18 * 0.62)));
+    const mods = strings * 18;
+    const dcKw = mods * 0.62;
+
+    const epcCost = (dcKw * epcUnit) / 10.0; // 万元
+    const purePvInv = epcCost + preCost + extraCost;
+    const totalInv = purePvInv + roofCost;
+    const netInv = totalInv * 0.90;
+
+    const y1Kwh = (dcKw * hours) / 10000.0; // 万度
+    const effPrice = selfPct * price + (1 - selfPct) * 0.35;
+    const omYr = (dcKw * 0.04) / 10.0; // 万元/年
+    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
+
+    const pbPure = purePvInv / y1Net;
+    const pbAll = totalInv / y1Net;
+    const kwh25 = y1Kwh * 23.79;
+    const lcoeAll = (totalInv + omYr * 25 + 12) / kwh25;
+
+    document.getElementById("oCap").textContent = `${dcKw.toFixed(1)} kWp`;
+    document.getElementById("oStr").textContent = `${strings} 串 · ${mods} 块 620W`;
+    document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
+    document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
+    document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
+    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
+    document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
+    document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
+
+    const gate = document.getElementById("oGate");
+    if (pbAll <= 6.5) {
+      gate.className = "gate-banner gate-green";
+      gate.textContent = `🟢 门控判定：含防水综合回本 ${pbAll.toFixed(2)} 年（≤6.5年），财务极稳健，建议通过阶段 0 门控并启动发标！`;
+    } else if (pbAll <= 7.5) {
+      gate.className = "gate-banner gate-amber";
+      gate.textContent = `🟡 门控预警：含防水综合回本 ${pbAll.toFixed(2)} 年（6.5–7.5年），仍在红线内，建议核查能否拆分超常规防水大修费或改走余电上网。`;
+    } else {
+      gate.className = "gate-banner gate-red";
+      gate.textContent = `🔴 触发熔断红线：含防水综合回本 ${pbAll.toFixed(2)} 年（>7.5年），按第 7 章熔断规则须暂停发标并重新报投委会复议！`;
+    }
+  }
+  calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
+  runCalc();
+
+  // Scroll-spy for left navigation
+  const links = Array.from(document.querySelectorAll("#nav a"));
+  const sections = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const obs = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+        break;
+      }
+    }
+  }, { rootMargin: "-72px 0px -65% 0px", threshold: 0 });
+  sections.forEach(s => obs.observe(s));
+})();
+</script>
+</body>
+</html>

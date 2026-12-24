@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>上海闵行工厂屋面光伏项目（一期）立项汇报</title>
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --accent: #0f62fe;
+    --accent-soft: #e8f0ff;
+    --teal: #0e8a5f;
+    --teal-soft: #e6f7f0;
+    --amber: #d97706;
+    --amber-soft: #fef3c7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --bg: #0c121c;
+    --slide-bg: #ffffff;
+    --surface: #f5f7fb;
+    --border: #dde4ee;
+    --text: #152030;
+    --muted: #5a697d;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+
+  .stage {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 20px 64px;
+    position: relative;
+  }
+  .deck {
+    width: min(1240px, calc((100vh - 88px) * 16 / 9), 96vw);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background: var(--slide-bg);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 38px 48px 46px;
+    display: none;
+    flex-direction: column;
+    background: var(--slide-bg);
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  /* Cover */
+  .slide.cover {
+    background: linear-gradient(135deg, #091a33 0%, #0f3668 55%, #0d5c63 100%);
+    color: #fff;
+    justify-content: space-between;
+    padding: 48px 56px;
+  }
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    letter-spacing: .04em;
+    width: fit-content;
+  }
+  .cover h1 {
+    font-size: 44px;
+    line-height: 1.22;
+    margin: 20px 0 14px;
+    font-weight: 800;
+  }
+  .cover-sub {
+    font-size: 18px;
+    opacity: .9;
+    max-width: 780px;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .cover-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .cover-kpi {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    padding: 15px 17px;
+  }
+  .cover-kpi .k { font-size: 12.5px; opacity: .8; }
+  .cover-kpi .v { font-size: 25px; font-weight: 800; margin: 4px 0 3px; }
+  .cover-kpi .s { font-size: 12px; opacity: .85; }
+  .cover-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    opacity: .74;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 12px;
+  }
+
+  /* Header & Footer */
+  .s-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+  }
+  .slide.backup .s-head { border-bottom-color: var(--amber); }
+  .s-kicker {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .slide.backup .s-kicker { color: var(--amber); }
+  .s-title {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0;
+    line-height: 1.22;
+  }
+  .s-tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .slide.backup .s-tag { background: var(--amber-soft); color: var(--amber); }
+  .s-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+  }
+  .s-foot {
+    position: absolute;
+    left: 48px;
+    right: 48px;
+    bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Layout & Cards */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px 19px;
+  }
+  .card.white { background: #fff; }
+  .card.highlight { background: var(--accent-soft); border-color: #b7d0ff; }
+  .card.green { background: var(--teal-soft); border-color: #a7e3cb; }
+  .card.amber { background: var(--amber-soft); border-color: #fcd34d; }
+  .card h3 {
+    margin: 0 0 9px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card p, .card li {
+    font-size: 13.8px;
+    line-height: 1.6;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+  .card ul { margin: 0; padding-left: 18px; }
+  .big-num {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    margin: 4px 0;
+  }
+  .big-num.blue { color: var(--accent); }
+  .big-num.green { color: var(--teal); }
+  .big-num.amber { color: var(--amber); }
+  .sub-note { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .banner {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 14px;
+    line-height: 1.55;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .banner strong { color: #93c5fd; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.45;
+  }
+  th {
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12.5px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.rec td { background: #eef5ff; font-weight: 600; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .b-green { background: var(--teal-soft); color: var(--teal); }
+  .b-blue { background: var(--accent-soft); color: var(--accent); }
+  .b-red { background: var(--red-soft); color: var(--red); }
+
+  /* Timeline */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .t-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .t-step.s2 { border-top-color: var(--amber); }
+  .t-step.s3 { border-top-color: var(--teal); }
+  .t-step.s4 { border-top-color: var(--navy); }
+  .t-when { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .t-step.s2 .t-when { color: var(--amber); }
+  .t-step.s3 .t-when { color: var(--teal); }
+  .t-name { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+  .t-desc { font-size: 13px; color: var(--text); line-height: 1.55; }
+  .t-gate {
+    margin-top: auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--navy);
+  }
+
+  /* Climate Strip */
+  .clim-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+  .clim-cell {
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    border: 1px solid var(--border);
+  }
+  .clim-cell strong { display: block; font-size: 12px; margin-bottom: 2px; }
+  .clim-bad { background: var(--red-soft); border-color: #fca5a5; color: #991b1b; }
+  .clim-warn { background: var(--amber-soft); border-color: #fcd34d; color: #92400e; }
+  .clim-good { background: var(--accent-soft); border-color: #93c5fd; color: #1e40af; }
+  .clim-best { background: var(--teal-soft); border-color: #6ee7b7; color: #065f46; }
+
+  /* Decision Cards */
+  .dec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .dec-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 99px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dec-title { font-size: 17px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .dec-desc { font-size: 14px; color: var(--text); line-height: 1.55; }
+
+  /* Controls Bar */
+  .controls {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 25, 39, 0.92);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+    font-size: 12.5px;
+  }
+  .c-btn {
+    border: none;
+    background: rgba(255,255,255,.1);
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+  }
+  .c-btn:hover { background: rgba(255,255,255,.22); }
+  .c-btn.active { background: var(--accent); }
+  .c-btn.backup-btn { background: rgba(217, 119, 6, 0.28); color: #fde68a; }
+  .c-btn.backup-btn:hover { background: rgba(217, 119, 6, 0.45); }
+  .c-page { font-variant-numeric: tabular-nums; padding: 0 6px; font-weight: 700; min-width: 58px; text-align: center; }
+
+  /* Speaker Notes */
+  .notes-drawer {
+    position: fixed;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(920px, 92vw);
+    background: rgba(15, 23, 42, 0.96);
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+    z-index: 48;
+    box-shadow: 0 12px 32px rgba(0,0,0,.5);
+  }
+  .notes-drawer.show { display: block; }
+  .notes-head { font-size: 11.5px; font-weight: 700; color: #93c5fd; margin-bottom: 4px; }
+
+  /* Overview Modal */
+  .overview {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 15, 26, 0.95);
+    z-index: 60;
+    display: none;
+    flex-direction: column;
+    padding: 24px 36px;
+    overflow-y: auto;
+  }
+  .overview.show { display: flex; }
+  .ov-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .ov-section-title {
+    color: #93c5fd;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin: 14px 0 10px;
+  }
+  .ov-section-title.amber { color: #fcd34d; }
+  .ov-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 12px;
+  }
+  .ov-item {
+    background: #162235;
+    border: 2px solid #263650;
+    border-radius: 10px;
+    padding: 13px 14px;
+    color: #fff;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ov-item.is-backup { border-color: #5c4318; background: #1f1c16; }
+  .ov-item:hover, .ov-item.current { border-color: var(--accent); background: #1c2d48; }
+  .ov-num { font-size: 11px; color: #93c5fd; font-weight: 700; }
+  .ov-item.is-backup .ov-num { color: #fcd34d; }
+  .ov-t { font-size: 13.5px; font-weight: 700; margin-top: 4px; line-height: 1.35; }
+
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { height: auto; overflow: visible; background: #fff; }
+    .controls, .notes-drawer, .overview { display: none !important; }
+    .stage { display: block; padding: 0; height: auto; width: auto; }
+    .deck { width: 1280px; height: auto; aspect-ratio: auto; box-shadow: none; border-radius: 0; overflow: visible; }
+    .slide {
+      position: relative !important;
+      display: flex !important;
+      width: 1280px;
+      height: 720px;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- ==================== MAIN DECK (7 SLIDES) ==================== -->
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover active" data-kind="main" data-label="1 / 8" data-title="封面：一期立项与稳健实施方案汇报" data-notes="开场30秒定调：本次汇报旨在请管理层批复阶段0摸底经费（10–15万）并确立分期高可靠推进方向。用不到原800万预算四成的资金，把两栋20年漏水屋面彻底修好，同时锁定25年稳定电费节约。">
+      <div class="cover-tag">☀️ SHANGHAI MINHANG · 一期立项汇报（精炼版）</div>
+      <div>
+        <h1>上海闵行工厂屋面光伏项目（一期）<br>立项与高可靠实施方案汇报</h1>
+        <p class="cover-sub">分期稳健推进 · 屋面防水彻底治漏 · 25 年安全稳定运行<br>核心原则：系统完备性、屋面零渗漏与长期稳定性第一，不唯低价论</p>
+        <div class="cover-kpis">
+          <div class="cover-kpi"><div class="k">一期装机规模</div><div class="v">~603 kWp</div><div class="s">两栋西卡屋面 · 约 5,600 ㎡</div></div>
+          <div class="cover-kpi"><div class="k">一期总投（含防水）</div><div class="v">277–310 万</div><div class="s">仅占原 800 万预算 35%～39%</div></div>
+          <div class="cover-kpi"><div class="k">零补贴综合回本</div><div class="v">5.5–6.2 年</div><div class="s">纯光伏 3.8 年（优于 7–8 年）</div></div>
+          <div class="cover-kpi"><div class="k">25 年累计净收益</div><div class="v">+880–913 万</div><div class="s">年减碳 ~258 吨 · ≥15 年防水质保</div></div>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <span>汇报对象：公司管理层 / 投委会（正片 8 页 · 约 12 分钟）</span>
+        <span>2026 年 12 月</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHY NOW -->
+    <section class="slide" data-kind="main" data-label="2 / 8" data-title="01 为什么现在启动？" data-notes="强调三件事：第一，电费账算得极稳；第二，两栋20年屋面已经积水起鼓，修防水是逃不掉的刚性支出；第三，现在组件造价比前几年立800万预算时降了约35%，性价比窗口最好。">
+      <div class="s-head">
+        <div><div class="s-kicker">01 · WHY NOW</div><h2 class="s-title">为什么现在启动？一笔钱同时办成三件事</h2></div>
+        <span class="s-tag">战略动因</span>
+      </div>
+      <div class="s-body">
+        <div class="g3">
+          <div class="card highlight">
+            <h3>💰 稳健的长期降本资产</h3>
+            <p>工厂年用电约 <strong>230 万度</strong>（六天两到三班），白天生产负荷与 600 kWp 光伏高度匹配。</p>
+            <p>上海白天网电 ~0.92 元/度，自建光伏 25 年摊销度电成本仅 <strong>0.18～0.26 元/度</strong>。</p>
+          </div>
+          <div class="card green">
+            <h3>🏠 彻底根治 20 年屋面漏水</h3>
+            <p>一期两栋西卡 PVC 屋面已 20 年未翻新，局部开挖已见<strong>基层积水与起鼓渗漏</strong>。</p>
+            <p>屋面大修本就是刚性支出，本次与光伏统筹推进，相当于<strong>光伏收益替厂房免费修好屋顶</strong>。</p>
+          </div>
+          <div class="card">
+            <h3>🌱 承接集团碳排放目标</h3>
+            <p>自发自用电量自动获国家绿证（GEC），核销后直接计入集团 Scope 2 零排放。</p>
+            <p>年减碳约 <strong>258 吨 CO₂</strong>，25 年累计减碳约 <strong>6,000 吨</strong>。</p>
+          </div>
+        </div>
+        <div class="banner">
+          <span>🎯</span>
+          <div><strong>我们的决策总纲：</strong>光伏是 25 年的重资产，<strong>系统完备性、结构防水零渗漏与长期稳定性排在第一位，初始报价不是第一优先</strong>。在 800 万预算池与 7～8 年回收期安全垫内，宁可多投 10% 锁定高可靠满配，绝不为压低单价埋下渗水或运维隐患。</div>
+        </div>
+        <div class="g4">
+          <div class="card white"><div class="sub-note">历史保留预算池</div><div class="big-num">800 万</div><div class="sub-note">多年保留未砍</div></div>
+          <div class="card white"><div class="sub-note">设备造价红利</div><div class="big-num green">-35%</div><div class="sub-note">处于历史低位</div></div>
+          <div class="card white"><div class="sub-note">一期推荐满配</div><div class="big-num blue">~310 万</div><div class="sub-note">基础合格口径 277 万</div></div>
+          <div class="card white"><div class="sub-note">本次首申请经费</div><div class="big-num amber">10–15 万</div><div class="sub-note">先做阶段 0 摸底排雷</div></div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 2 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 3: WHY PHASED APPROACH B -->
+    <section class="slide" data-kind="main" data-label="3 / 8" data-title="02 为什么选“方案 B 分期推进”？" data-notes="清晰对比三栋全做、一期两栋西卡、以及为什么不选水泥墩和架空钢棚。如果领导问到EMC或买绿证，直接切备用页A1！">
+      <div class="s-head">
+        <div><div class="s-kicker">02 · STRATEGIC CHOICE</div><h2 class="s-title">路线比选：为什么选「方案 B：先做两栋西卡屋面」？</h2></div>
+        <span class="s-tag">分期策略</span>
+      </div>
+      <div class="s-body">
+        <table>
+          <thead>
+            <tr><th style="width:23%">推进与安装路线</th><th style="width:16%">投入量级</th><th style="width:31%">核心优势</th><th style="width:30%">关键取舍 / 否决原因</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>方案 A：三栋同步全做</strong><br><span class="sub-note">约 800–950 kWp</span></td>
+              <td>390～450 万</td>
+              <td>一次性全厂覆盖、减碳量最大</td>
+              <td>单次现金流支出偏大；最老东方雨虹楼隐性维修风险高</td>
+            </tr>
+            <tr class="rec">
+              <td><strong>方案 B：分期推进</strong> <span class="badge b-blue">推荐</span><br><span class="sub-note">一期两栋西卡（免穿孔热焊）</span></td>
+              <td><strong>277～310 万</strong><br><span class="sub-note">占原预算 &lt;39%</span></td>
+              <td><strong>单期资金可控</strong>；两栋屋面结构一致易标准化；工作日自用率 90%+；实测跑满 1 年后再定二期</td>
+              <td>一期减碳约为全量 2/3；最老的东方雨虹楼留作二期</td>
+            </tr>
+            <tr>
+              <td><strong>传统水泥墩配重方案</strong></td>
+              <td>略省 15 万</td>
+              <td>传统工艺、供应商多</td>
+              <td><span class="badge b-red">不选</span> 自重 35–50 kg/㎡ 压超老屋面 30 kg/㎡ 上限，漏水极难排查</td>
+            </tr>
+            <tr>
+              <td><strong>屋面架空钢棚 / 准 BIPV</strong></td>
+              <td>400～460 万</td>
+              <td>装机更多、车间夏季降温</td>
+              <td><span class="badge b-red">否决</span> <strong>上海规划违建高风险</strong>、拿不到 BIPV 补贴、立柱穿孔反增漏水点</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="g2">
+          <div class="card green">
+            <h3>✅ 分期闭环的商业智慧</h3>
+            <p>一期投入控制在原预算四成以内，投产满 12 个月（完整经历一个上海梅雨季 + 台风季）后，凭<strong>真实电费节约账单 + 屋面零渗漏记录</strong>再决策第三栋二期，风险完全锁死。</p>
+          </div>
+          <div class="card highlight">
+            <h3>✅ 坚持自投、严控品质（不做低质分包）</h3>
+            <p>一期既要修好两栋 20 年西卡屋面，又要确保 25 年稳定收益。自投可牢牢掌握设备品质、西卡 15 年防水质保与 100% 绿电收益（详见备用页 A1 与 EMC 对比）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 3 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 4: FEASIBILITY & 4 PILLARS -->
+    <section class="slide" data-kind="main" data-label="4 / 8" data-title="03 四大工程底气：安全、零渗漏、稳运行" data-notes="这一页把所有技术细节浓缩成管理层最关心的四个结论：承重有一倍余量、配电不用增容且周末停电不影响生产、防水零穿孔签三方协议不扯皮、消防和25年运维全兜底。">
+      <div class="s-head">
+        <div><div class="s-kicker">03 · FEASIBILITY &amp; RISK CONTROL</div><h2 class="s-title">四大工程底气：结构安全、零渗漏、零干扰、省心用 25 年</h2></div>
+        <span class="s-tag">核心保障</span>
+      </div>
+      <div class="s-body">
+        <div class="g2" style="flex:1">
+          <div class="card green">
+            <h3>🧱 1. 房屋结构承重有 1 倍安全余量</h3>
+            <ul>
+              <li>屋面实测允许新增恒载 <strong>30 kg/㎡</strong>，而西卡免穿孔热焊光伏系统总重仅 <strong>~15 kg/㎡</strong>，安全裕度充足；</li>
+              <li>阶段 0 重点复核<strong>拟换中央空调落位区</strong>局部承重，必要时采用不停产微创加固。</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>⚡ 2. 配电余量极充裕，对生产零干扰</h3>
+            <ul>
+              <li>1#（<code>2500kVA×2</code>）与 2#（<code>1250kVA×2</code>）总容量 <strong>7,500 kVA</strong>，光伏仅占单变 13%～18%，<strong>绝无需增容</strong>；</li>
+              <li>屋面室外施工不停产；配电室并网停电<strong>严格限定在周日或法定假期</strong>。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>💧 3. 西卡干式翻新 + 三方协议，彻底防漏防扯皮</h3>
+            <ul>
+              <li>针对基层积水，两栋一律改用<strong>干式机械固定</strong>（严禁潮湿基层满粘），推荐一步到位 <strong>1.8 mm 旗舰西卡 PVC</strong> + 排气管；</li>
+              <li>光伏支座由西卡认证焊工热焊（零穿孔），签<strong>三方界面协议</strong>锁定 <strong>≥15 年质保</strong>，闭水移交 + 退场复检 + 48h 先止漏后定责。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🔥 4. 消防合规（两丙一丁无阻断）&amp; 25 年极简运维</h3>
+            <ul>
+              <li>已核实无甲/乙类风险（一期 A 栋丙类 / B 栋丁类；二期雨虹楼丙类）：两栋统一标配 <strong>AFCI 熄弧 + MLPE 30 秒快速关断 + 消防室 FAS 联动</strong>，企财险零阻力；</li>
+              <li>逆变器锁定<strong>原厂 10 年延保（直开业主）</strong>；平时无人值守，年外包清洗与体检仅 <strong>1.8～3 万/年</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 4 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 5: ROOF WATERPROOFING REFURBISHMENT (NEW) -->
+    <section class="slide" data-kind="main" data-label="5 / 8" data-title="04 屋面西卡 PVC 差异化翻修方案（留旧 vs 揭旧）" data-notes="这一页专门回答大家最关心的屋面翻修问题：不是一刀切全撕，也不是原封不动留着盖新膜（那会形成双层蒸汽陷阱）。满粘楼局部挖补+旧膜划破排气覆面机械固定，机械固定楼直接揭旧膜体检重铺；两栋统一干式机械固定1.8mm旗舰卷材。">
+      <div class="s-head">
+        <div><div class="s-kicker">04 · ROOF WATERPROOFING REFURBISHMENT</div><h2 class="s-title">两栋西卡 PVC 屋面差异化翻修：打破“双层封水陷阱”</h2></div>
+        <span class="s-tag">防水专项工艺</span>
+      </div>
+      <div class="s-body">
+        <div class="banner">
+          <span>💧</span>
+          <div><strong>现场基线与核心原则：</strong>近期局部开挖已确认<strong>卷材下方混凝土存在明水湿润</strong>。严禁继续用满粘胶水，也绝不能把旧 PVC 原封不动封在下面形成“双层不透气夹层”——<strong>两栋新层一律采用 1.8 mm 旗舰西卡 PVC 干式机械固定</strong>（锚栓直锁原混凝土结构板）。</div>
+        </div>
+        <div class="g2">
+          <div class="card highlight">
+            <h3>🏢 A 栋（原满粘法 · 丙类厂房）｜留干去湿 + 划破排气覆面</h3>
+            <p class="sub-note" style="margin-bottom:8px">估算 <strong>135～165 元/㎡</strong> · 工期 <strong>12～15 天</strong> · 高安全标配 A 级岩棉 + 隔汽膜 + B1 卷材</p>
+            <ul>
+              <li><strong>红线区切鼓换 A 级岩棉 + 隔汽膜</strong>：红外圈出积水区切开抽干、拉排潮槽，铺 <strong>PE 隔汽膜 + A 级不燃高密度岩棉板</strong>；</li>
+              <li><strong>完好旧膜十字划破</strong>：按 1.5 m 网格划开旧满粘 PVC 彻底破除气密性；</li>
+              <li><strong>铺无纺布 + 机械固定</strong>：满铺高透气无纺布缓冲导气，机械固定新 1.8 mm B1 级西卡 PVC + 屋面排气管。</li>
+            </ul>
+          </div>
+          <div class="card green">
+            <h3>🏢 B 栋（原机械固定法 · 丁类厂房）｜分区揭旧膜 + 裸露体检</h3>
+            <p class="sub-note" style="margin-bottom:8px">估算 <strong>145～175 元/㎡</strong> · 工期 <strong>15～18 天</strong> · 零盲区、最平整</p>
+            <ul>
+              <li><strong>分区揭除旧卷材</strong>：割缝卸钉整卷揭走 20 年老化旧 PVC（拆除极快），<strong>强磁扫钉</strong>清净旧螺钉；</li>
+              <li><strong>裸露基层全盘体检</strong>：保温层与混凝土一览无余，泡水/倒坡 100% 精准挖补；</li>
+              <li><strong>错孔重铺机械固定</strong>：新锚栓错开旧钉孔 ≥50 mm，直接机械固定新 1.8 mm 西卡 PVC，杜绝台风拍打摩擦。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card amber">
+            <h3>🚦 全拆重做（Tear-off）判定门槛</h3>
+            <p>若阶段 0 红外扫查确认任意楼栋<strong>保温层泡水腐烂面积 > 35%～40%</strong>，则不留旧层，果断全拆换干式高抗压保温板（200～260 元/㎡，25～30 天），一劳永逸管 25 年。</p>
+          </div>
+          <div class="card white">
+            <h3>🔍 现场监理 3 条防漏铁律</h3>
+            <p><strong>① 细部剥净</strong>：女儿墙、雨水斗、新空调基座必须剥净旧膜直接收口；<strong>② 拉拔达标</strong>：高防腐锚栓现场拉拔入结构板 ≥35～40 mm；<strong>③ 夜间封口</strong>：每日收工强制临时热焊封边防夜雨。</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 5 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 6: FINANCIALS -->
+    <section class="slide" data-kind="main" data-label="6 / 8" data-title="05 零补贴财务账：277 万基础 vs 310 万高可靠满配" data-notes="把277万基础合格版和310万高可靠满配版并列交给老板选择：只多花33万，回本仅多0.67年（仍在6.19年，远优于7-8年红线），但换来了1.8mm 25年同寿防水、30秒消防快速关断和10年原厂延保。">
+      <div class="s-head">
+        <div><div class="s-kicker">05 · ZERO-SUBSIDY FINANCIALS</div><h2 class="s-title">零补贴 25 年财务账：仅需 0.26 元/度锁定白天清洁电力</h2></div>
+        <span class="s-tag">收益与回报</span>
+      </div>
+      <div class="s-body">
+        <div class="g2">
+          <div class="card white">
+            <h3>📊 上海 12 个月电费节约（7–9 月单季贡献 41%）</h3>
+            <div id="slideMonthlyChart"></div>
+            <div class="sub-note" style="margin-top:4px">上海夏季 7–8 月中午尖峰电价达平段 <strong>2.25 倍</strong>，精准重合光伏出力峰值。</div>
+          </div>
+          <div class="card white">
+            <h3>📈 25 年累计净现金流回本曲线（含第 12 年大修）</h3>
+            <div id="slideCashflowChart"></div>
+            <div class="sub-note" style="margin-top:4px">绿：纯光伏 3.81 年｜蓝：基础含防水 5.52 年｜橙虚线：<strong>高可靠满配 6.19 年</strong></div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>投资配置档位（严格零政府补贴、含税口径）</th><th>初始总投</th><th>25 年净收益</th><th>税前 IRR</th><th>度电成本 LCOE</th><th>静态回收期</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>纯光伏口径</strong>（若屋面防水归入厂房维保单列）</td>
+              <td>192 万</td><td>+998 万</td><td><strong>25.8%</strong></td><td><strong>0.181 元/度</strong></td><td><strong>3.81 年</strong></td>
+            </tr>
+            <tr>
+              <td><strong>基础合格版</strong>（1.5mm 西卡防水 + 光伏基准）</td>
+              <td>277 万</td><td>+913 万</td><td>17.4%</td><td>0.239 元/度</td><td>5.52 年</td>
+            </tr>
+            <tr class="rec">
+              <td><strong>推荐：高可靠满配版</strong>（1.8mm 西卡 + 快速关断 + 10 年延保 + 易维护标配）</td>
+              <td><strong>310 万</strong></td><td><strong>+880 万</strong></td><td><strong>15.4%</strong></td><td><strong>0.261 元/度</strong></td><td><strong>6.19 年</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="sub-note"><strong>财税与压测提示：</strong>一般纳税人 13%/9%/6% 进项税全额抵扣后，310 万含税投入折合不含税净资产约 <strong>280 万</strong>（实际现金回本更快 ~0.5 年）；三大<strong>单项</strong>极端压力测试均守在 7 年以内（若多项极端不利同时叠加则触发 7.5 年门控熔断，详见备用页 A1）。</div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 6 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 7: ROADMAP -->
+    <section class="slide" data-kind="main" data-label="7 / 8" data-title="06 2027 两段式实施路线图与上海气候窗口" data-notes="讲清上海闵行气候规律：10月秋季是排潮与PVC热焊的绝对黄金窗（18-25℃干爽少雨）；若空调能在4月15日前就位才考虑抢4月中-5月底春季窗，绝不硬撞6-7月梅雨季和8月高温台风。">
+      <div class="s-head">
+        <div><div class="s-kicker">06 · EXECUTION ROADMAP &amp; SHANGHAI CLIMATE</div><h2 class="s-title">2027 实施路线图：严选上海闵行干爽气候窗口</h2></div>
+        <span class="s-tag">气候与排期</span>
+      </div>
+      <div class="s-body">
+        <div class="timeline">
+          <div class="t-step">
+            <div class="t-when">阶段 0（约 6 周）</div>
+            <div class="t-name">摸底、抽水与门控</div>
+            <div class="t-desc">消防/负荷/无功核查；<strong>红外查水 + 取芯定泡水比例 + 抽干明水 + 锚栓拉拔</strong>，锁死真实预算。</div>
+            <div class="t-gate">🚦 仅花 10–15 万 → 过会锁总投</div>
+          </div>
+          <div class="t-step s2">
+            <div class="t-when">阶段 1（约 5 周）</div>
+            <div class="t-name">备案、接入与签约</div>
+            <div class="t-desc">闵行“一网通办”备案、国网接入审批；EPC 招标（<strong>技术 75 / 商务 25</strong>）+ 西卡签约 + 三方协议。</div>
+            <div class="t-gate">🚦 合同与接入方案生效</div>
+          </div>
+          <div class="t-step s3">
+            <div class="t-when">阶段 2（约 6 周）</div>
+            <div class="t-name">空调 + 西卡翻新</div>
+            <div class="t-desc"><strong>先完成新中央空调基座与吊装</strong> → 干爽窗口完成排潮晾晒、1.8mm 干式机械固定与热焊支座。</div>
+            <div class="t-gate">🚦 闭水零渗漏三方签字移交</div>
+          </div>
+          <div class="t-step s4">
+            <div class="t-when">阶段 3（约 5–6 周）</div>
+            <div class="t-name">装板与周末并网</div>
+            <div class="t-desc">屋面成品保护下安装组件电气；<strong>周日/假期停电并网</strong>、国网验收、72h 试运行与国家绿证建档。</div>
+            <div class="t-gate">🚦 正式投产 · 零生产干扰</div>
+          </div>
+        </div>
+
+        <div class="card white" style="padding:12px 14px">
+          <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:8px">🌤️ 上海闵行屋面防水翻修 12 个月气候红绿灯（最佳温度 15℃～30℃ · 低湿少雨）</div>
+          <div class="clim-strip">
+            <div class="clim-cell clim-bad"><strong>🚫 1–2 月</strong>严冬 &lt;5℃<br>卷材发硬易虚焊</div>
+            <div class="clim-cell clim-warn"><strong>⚠️ 3 月下–4 月上</strong>春雨偏多<br>排潮晾晒周期长</div>
+            <div class="clim-cell clim-good"><strong>🥈 4 月中–5 月底</strong>次选春季抢跑窗<br>赶入梅前封顶抢尖峰</div>
+            <div class="clim-cell clim-bad"><strong>🚫 6 月中–7 月中</strong>上海梅雨季<br>高湿 90% 严禁开挖</div>
+            <div class="clim-cell clim-bad"><strong>🚫 7 月下–9 月中</strong>三伏 60℃+台风<br>易烤焦中暑/突发雨</div>
+            <div class="clim-cell clim-best"><strong>🏆 9 月下–11 月中</strong>全年首选黄金窗<br>18–25℃干爽最利排潮</div>
+          </div>
+        </div>
+
+        <div class="banner" style="padding:10px 16px;font-size:13px">
+          <span>🧭</span>
+          <div><strong>排期双轨决策：</strong>追求<strong>工程质量最稳、零天气焦虑</strong> → 首选 <strong>2027 年 9 月下旬–10 月底</strong> 翻新防水、年底并网；仅当新空调 <strong>4 月 15 日前就位</strong> 且审批不延误时，才抢 <strong>4 月中–5 月底</strong> 春季窗（赶吃 7–8 月 2.25 倍尖峰电价）。</div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报</span><span>正片 7 / 8</span></div>
+    </section>
+
+    <!-- SLIDE 8: DECISION ASK -->
+    <section class="slide" data-kind="main" data-label="8 / 8" data-title="07 本次恳请管理层拍板的 3 件事" data-notes="正片到此结束！语气沉稳明确，直接请领导对这三件事表态。如果后续进入Q&A环节，按底部“备用页”按钮或按G键随时调出A1/A2/A3！">
+      <div class="s-head">
+        <div><div class="s-kicker">07 · MANAGEMENT APPROVALS</div><h2 class="s-title">本次恳请管理层拍板的 3 项核心决策</h2></div>
+        <span class="s-tag">立项决议</span>
+      </div>
+      <div class="s-body" style="justify-content:center; gap:20px;">
+        <div class="dec-card">
+          <div class="dec-num">1</div>
+          <div>
+            <div class="dec-title">批准启动「阶段 0 前置核查与现场检测」，批复专项经费 10～15 万元</div>
+            <div class="dec-desc">4～6 周内完成分时负荷与无功核查、新空调落位区结构复核及西卡红外查水/开挖抽检（火灾分类与 30 kg/㎡ 主体荷载均已核实通过），把隐性成本摸清后再报批正式发标。</div>
+          </div>
+        </div>
+        <div class="dec-card" style="border-left-color: var(--teal);">
+          <div class="dec-num" style="background: var(--teal);">2</div>
+          <div>
+            <div class="dec-title">原则同意一期按「方案 B 高可靠满配（框算 300～320 万元）」筹备</div>
+            <div class="dec-desc">确立“系统完备性、零渗漏与 25 年稳定性第一”原则，授权采购按 <strong>技术 75 / 商务 25</strong> 及“光伏招标 + 防水指定西卡”起草招标文件与三方协议。</div>
+          </div>
+        </div>
+        <div class="dec-card" style="border-left-color: var(--amber);">
+          <div class="dec-num" style="background: var(--amber);">3</div>
+          <div>
+            <div class="dec-title">指示厂务部门同步锁定「屋顶中央空调更换排期」，纳入统一进度管控</div>
+            <div class="dec-desc">确保新空调基座施工与吊装严格排在西卡防水翻新之前，共同锁定 2027 年春季（或秋季）干爽施工窗口，彻底避免二次开孔返工。</div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报 · 感谢各位领导审阅（后附 3 页 Q&amp;A 备用页）</span><span>正片 8 / 8</span></div>
+    </section>
+
+    <!-- ==================== BACKUP Q&A SLIDES (A1 - A3) ==================== -->
+
+    <!-- BACKUP A1: STRESS TESTS + EMC / GEC -->
+    <section class="slide backup" data-kind="backup" data-label="备用 A1" data-title="备用 A1：极端压力测试 & 为何不做 EMC / 不买绿证" data-notes="当CFO或老板追问“电价跌了怎么办”“产能下降怎么办”“为什么不做零投入EMC”“为什么不直接买绿证”时，一秒切到本页。">
+      <div class="s-head">
+        <div><div class="s-kicker">APPENDIX A1 · FINANCIAL RED-TEAM Q&amp;A</div><h2 class="s-title">备用页 A1：三大极端压力测试 &amp; EMC / 绿证对比</h2></div>
+        <span class="s-tag">财务 Q&amp;A 备用</span>
+      </div>
+      <div class="s-body">
+        <div class="g3">
+          <div class="card">
+            <h3>📉 压力 1：午间电价跌至 0.75 元</h3>
+            <div class="big-num blue">6.80 年</div>
+            <p>假设上海取消夏季中午尖峰，税前 IRR 仍达 <strong>13.8%</strong>，25 年净收益 +689 万（优于 7–8 年）。</p>
+          </div>
+          <div class="card">
+            <h3>🏭 压力 2：产能腰斩改单班（自用 60%）</h3>
+            <div class="big-num blue">6.99 年</div>
+            <p>上海允许全生命周期变更一次模式走余电上网，IRR 仍有 <strong>13.4%</strong>（优于 7–8 年）。</p>
+          </div>
+          <div class="card">
+            <h3>💧 压力 3：保温泡烂防水飙至 140 万</h3>
+            <div class="big-num blue">6.63 年</div>
+            <p>总投升至 332 万，IRR 仍达 <strong>14.2%</strong>；且超常规大修可拆入厂房维保科目。</p>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card amber">
+            <h3>❓ 为什么不做零投入 EMC（合同能源管理）？</h3>
+            <ul>
+              <li>一期仅 600 kW 却绑着 85–100 万高标准西卡防水大修，EMC 算不过账，要么拒接要么敷衍补漏；</li>
+              <li>EMC 锁死屋顶 20–25 年且搬迁/停产违约赔付高；自投纯光伏 3.8 年回本，25 年多赚超 <strong>600 万</strong>。</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>❓ 为什么不每年花几千元直接买市场绿证？</h3>
+            <ul>
+              <li>买绿证（~5–15 元/张）是纯费用支出，既省不了每年 50 万电费，也修不好两栋漏水屋顶；</li>
+              <li>自建光伏是 25 年净赚 880 万的资产，同时白拿国际审计认可度最高的物理自发自用零排放绿电。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A1 / 3</span></div>
+    </section>
+
+    <!-- BACKUP A2: HARDWARE, ELECTRICAL & ORIENTATION -->
+    <section class="slide backup" data-kind="backup" data-label="备用 A2" data-title="备用 A2：硬件规格、双配电室保护与安装方向" data-notes="当电气主管、工程总监或技术背景领导追问组件型号、逆变器、2500kVA短路分断、东西向Centroplan对比或力调罚款时，切到本页。">
+      <div class="s-head">
+        <div><div class="s-kicker">APPENDIX A2 · TECHNICAL SPECIFICATIONS</div><h2 class="s-title">备用页 A2：核心硬件参数、双配电室保护与排布方向</h2></div>
+        <span class="s-tag">技术 Q&amp;A 备用</span>
+      </div>
+      <div class="s-body">
+        <table>
+          <thead>
+            <tr><th>技术板块</th><th>核定高可靠规格与工程校核</th><th>解决的核心痛点</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>组件与排布</strong></td>
+              <td>一线 N 型 TOPCon 双玻 <strong>620 Wp</strong>（2382×1134×30mm，972 块，18 块/串），POE/EPE 胶膜，到场 2%–5% EL 抽检</td>
+              <td>-10℃ 电压 959V&lt;1100V；高温 641V 踩最佳效率点；防 PID/隐裂</td>
+            </tr>
+            <tr>
+              <td><strong>逆变器与散热</strong></td>
+              <td>华为 <code>SUN2000-110KTL-M2</code>（10 MPPT、20A/路、无熔丝）或阳光旗舰 × 5 台，北侧阴凉外墙 + 遮阳棚，<strong>10 年原厂延保</strong></td>
+              <td>90%+ 一串一 MPPT 零限流；防上海盛夏过温降额，延长寿命至 12–15 年</td>
+            </tr>
+            <tr>
+              <td><strong>双配电室与保护</strong></td>
+              <td>1# <code>2500kVA×2</code> 主开关升至 <strong>Icu ≥ 65 kA</strong>（防 60kA 短路）；2# <code>1250kVA×2</code> 选 ≥50 kA；GB/T 29319 独立防孤岛 ≤2s</td>
+              <td>匹配 2500kVA 大变短路水平；双母联分段匹配防逆流；FAS/柴发硬联锁</td>
+            </tr>
+            <tr>
+              <td><strong>无功与网络安全</strong></td>
+              <td>升级<strong>四象限无功控制器</strong>锁死总表功率因数 ≥0.92；数采走<strong>独立 4G 物联网卡</strong>上云</td>
+              <td>杜绝 7,500 kVA 轻载触发力调电费罚款；100% 物理隔离工厂生产内网</td>
+            </tr>
+            <tr>
+              <td><strong>安装方向选择</strong></td>
+              <td>西卡热焊底座同时支持<strong>正南 8°–10°</strong>（单瓦回报最高）与 <strong>Centroplan 10° 东西向人字形</strong>（省面积、抗台风、早高峰多发）</td>
+              <td>阶段 0 航测扣除新空调阴影后，按屋面净面积与负荷曲线精准二选一</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A2 / 3</span></div>
+    </section>
+
+    <!-- BACKUP A3: WATERPROOFING, GOVERNANCE & O&M -->
+    <section class="slide backup" data-kind="backup" data-label="备用 A3" data-title="备用 A3：积水屋面翻新、评标权重与 25 年运维" data-notes="当厂务、采购或EHS追问基层积水怎么修、怎么防施工队偷工减料、评标怎么打分、后期谁来洗板子时，切到本页。">
+      <div class="s-head">
+        <div><div class="s-kicker">APPENDIX A3 · ROOFING, BIDDING &amp; 25-YEAR O&amp;M</div><h2 class="s-title">备用页 A3：积水屋面工法、防扯皮机制与 25 年易维护</h2></div>
+        <span class="s-tag">施工与运维备用</span>
+      </div>
+      <div class="s-body">
+        <div class="g2">
+          <div class="card">
+            <h3>💧 积水混凝土屋面翻新 6 条硬控制</h3>
+            <ul>
+              <li><strong>差异化处理</strong>：满粘旧楼局部挖补+透气无纺布隔离+机械固定；机械固定旧楼揭旧卷材局部换湿保温+机械固定；</li>
+              <li><strong>严禁潮湿满粘</strong>：两栋一律干式机械固定 <strong>1.8 mm 西卡 PVC</strong> + Kesternich ≥15 周期高防腐锚栓拉拔（入结构板 ≥35–40 mm）；</li>
+              <li><strong>永久排潮</strong>：6m×6m（积水区 4m×4m）排气管 + 西卡雨水斗 + 伸缩缝 Ω 褶皱（光伏导轨断开）+ 夜间临时封口；</li>
+              <li><strong>吊装红线</strong>：组件托盘（1.1 吨）严禁落板跨中，须落主梁/柱头正上方。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🏆 评标、交付与 25 年易维护设计</h3>
+            <ul>
+              <li><strong>评标权重</strong>：<strong>技术与品质 75 分 + 商务 25 分</strong>，6 条技术硬红线废标；</li>
+              <li><strong>交付门控</strong>：4 个隐蔽工程举牌验收 + 逐串编号竣工图 + 投产 0 时刻红外基线 + Owner 账号 + 绿证建档；</li>
+              <li><strong>易维护标配</strong>：仓库预留 <strong>4–6 块同批次备品组件</strong>、一串一码号管、屋面 DN20 清洗龙头、1.2 m 防滑步道与生命线；</li>
+              <li><strong>清洗运维</strong>：每年 3 次必洗（4 月底、7 月中出梅、10 月中），严禁正午泼冷水，年全包运维 1.8–3 万。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A3 / 3</span></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- Speaker Notes -->
+<div class="notes-drawer" id="notesDrawer">
+  <div class="notes-head">🎤 演讲者提示（按 N 隐藏）</div>
+  <div id="notesText"></div>
+</div>
+
+<!-- Overview Modal -->
+<div class="overview" id="overview">
+  <div class="ov-top">
+    <h2 style="margin:0;font-size:18px">📑 幻灯片总览（点击跳转，按 G 或 Esc 关闭）</h2>
+    <button class="c-btn" id="closeOv">✕ 关闭</button>
+  </div>
+  <div class="ov-section-title">▶ 正片汇报（8 页｜约 12 分钟）</div>
+  <div class="ov-grid" id="ovMain"></div>
+  <div class="ov-section-title amber">📎 隐藏 Q&amp;A 备用页（3 页｜领导追问时随时切出）</div>
+  <div class="ov-grid" id="ovBackup"></div>
+</div>
+
+<!-- Controls -->
+<div class="controls" role="toolbar" aria-label="演示控制栏">
+  <a class="c-btn" href="index.html" title="返回资料导航中心">🏠 导航页</a>
+  <a class="c-btn" href="pm-workbench.html" title="打开项目经理（PM）管控工作台">🧭 PM台</a>
+  <button class="c-btn" id="prevBtn" title="上一页 (←)">←</button>
+  <span class="c-page" id="pageNum">1 / 8</span>
+  <button class="c-btn" id="nextBtn" title="下一页 (→ / Space)">→</button>
+  <button class="c-btn backup-btn" id="backupBtn" title="一键跳转 Q&A 备用页">📎 备用页</button>
+  <button class="c-btn" id="ovBtn" title="目录总览 (G)">⊞ 总览</button>
+  <button class="c-btn" id="notesBtn" title="演讲者备注 (N)">🎤 备注</button>
+  <button class="c-btn" id="fsBtn" title="全屏演示 (F)">⛶ 全屏</button>
+  <button class="c-btn" id="printBtn" title="导出 PDF / 打印">🖨️ PDF</button>
+</div>
+
+<script>
+(function() {
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const pageNum = document.getElementById("pageNum");
+  const notesDrawer = document.getElementById("notesDrawer");
+  const notesText = document.getElementById("notesText");
+  const notesBtn = document.getElementById("notesBtn");
+  const overview = document.getElementById("overview");
+  const ovMain = document.getElementById("ovMain");
+  const ovBackup = document.getElementById("ovBackup");
+  const firstBackupIdx = slides.findIndex(s => s.dataset.kind === "backup");
+  let idx = 0;
+
+  function renderCharts() {
+    const mEl = document.getElementById("slideMonthlyChart");
+    if (mEl) {
+      const months = ["1","2","3","4","5","6","7","8","9","10","11","12"];
+      const revs = [2.64,2.49,3.17,3.63,4.31,4.08,8.01,8.01,5.88,4.08,3.40,3.13];
+      const W=460, H=145, pL=24, pR=8, pT=16, pB=22, pW=W-pL-pR, pH=H-pT-pB, step=pW/12, bW=step*0.6;
+      let bars = "";
+      revs.forEach((v, i) => {
+        const bh = (v/9.0)*pH, x = pL+i*step+(step-bW)/2, y = pT+pH-bh;
+        const fill = (i>=6 && i<=8) ? "#d97706" : "#0f62fe";
+        bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${fill}"/>`;
+        bars += `<text x="${(x+bW/2).toFixed(1)}" y="${(y-3).toFixed(1)}" text-anchor="middle" font-size="9" fill="#152030">${v.toFixed(1)}</text>`;
+        bars += `<text x="${(x+bW/2).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#5a697d">${months[i]}月</text>`;
+      });
+      mEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block"><line x1="${pL}" y1="${pT+pH}" x2="${W-pR}" y2="${pT+pH}" stroke="#cbd5e1"/>${bars}</svg>`;
+    }
+    const cEl = document.getElementById("slideCashflowChart");
+    if (cEl) {
+      const W=460, H=145, pL=38, pR=10, pT=12, pB=22, pW=W-pL-pR, pH=H-pT-pB, minY=-340, maxY=1050;
+      const mx = y => pL + (y/25)*pW;
+      const my = v => pT + ((maxY-v)/(maxY-minY))*pH;
+      const line = capex => {
+        let pts = [`${mx(0).toFixed(1)},${my(-capex).toFixed(1)}`], cum = -capex;
+        for (let y=1; y<=25; y++) {
+          const deg = y===1 ? 0.99 : 0.99 - 0.004*(y-1);
+          cum += 61.47*(deg/0.99)*0.863 - 2.4 - (y===12?12:0);
+          pts.push(`${mx(y).toFixed(1)},${my(cum).toFixed(1)}`);
+        }
+        return pts.join(" ");
+      };
+      const yGrid = [-300,0,300,600,900].map(v =>
+        `<line x1="${pL}" y1="${my(v).toFixed(1)}" x2="${W-pR}" y2="${my(v).toFixed(1)}" stroke="${v===0?'#64748b':'#e2e8f0'}" stroke-dasharray="${v===0?'':'3,3'}"/>
+         <text x="${pL-5}" y="${(my(v)+3).toFixed(1)}" text-anchor="end" font-size="9" fill="#5a697d">${v}万</text>`
+      ).join("");
+      const xGrid = [0,5,10,15,20,25].map(y =>
+        `<text x="${mx(y).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#5a697d">Y${y}</text>`
+      ).join("");
+      cEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${yGrid}${xGrid}
+        <polyline fill="none" stroke="#0e8a5f" stroke-width="2.4" points="${line(192)}"/>
+        <polyline fill="none" stroke="#0f62fe" stroke-width="2.4" points="${line(277)}"/>
+        <polyline fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" points="${line(310)}"/>
+      </svg>`;
+    }
+  }
+  renderCharts();
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+    pageNum.textContent = slides[idx].dataset.label || `${idx + 1}`;
+    notesText.textContent = slides[idx].dataset.notes || "";
+    history.replaceState(null, "", `#${idx + 1}`);
+    renderOverview();
+  }
+
+  function renderOverview() {
+    const mkBtn = (s, i) => `
+      <button class="ov-item ${s.dataset.kind === 'backup' ? 'is-backup' : ''} ${i === idx ? 'current' : ''}" data-i="${i}">
+        <div class="ov-num">${s.dataset.label}</div>
+        <div class="ov-t">${s.dataset.title || ''}</div>
+      </button>
+    `;
+    ovMain.innerHTML = slides.map((s, i) => s.dataset.kind === "main" ? mkBtn(s, i) : "").join("");
+    ovBackup.innerHTML = slides.map((s, i) => s.dataset.kind === "backup" ? mkBtn(s, i) : "").join("");
+    overview.querySelectorAll(".ov-item").forEach(b => b.addEventListener("click", () => {
+      show(Number(b.dataset.i));
+      overview.classList.remove("show");
+    }));
+  }
+
+  document.getElementById("prevBtn").addEventListener("click", () => show(idx - 1));
+  document.getElementById("nextBtn").addEventListener("click", () => show(idx + 1));
+  document.getElementById("backupBtn").addEventListener("click", () => {
+    if (firstBackupIdx >= 0) show(idx >= firstBackupIdx ? 0 : firstBackupIdx);
+  });
+  document.getElementById("ovBtn").addEventListener("click", () => overview.classList.toggle("show"));
+  document.getElementById("closeOv").addEventListener("click", () => overview.classList.remove("show"));
+  notesBtn.addEventListener("click", () => {
+    notesDrawer.classList.toggle("show");
+    notesBtn.classList.toggle("active", notesDrawer.classList.contains("show"));
+  });
+  document.getElementById("fsBtn").addEventListener("click", () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  });
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+    else if (e.key === "Home") show(0);
+    else if (e.key === "End") show(slides.length - 1);
+    else if (e.key.toLowerCase() === "n") { notesDrawer.classList.toggle("show"); notesBtn.classList.toggle("active", notesDrawer.classList.contains("show")); }
+    else if (e.key.toLowerCase() === "g") overview.classList.toggle("show");
+    else if (e.key === "Escape") overview.classList.remove("show");
+    else if (e.key.toLowerCase() === "f") {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  const initHash = parseInt(location.hash.replace("#", ""), 10);
+  show(!isNaN(initHash) && initHash >= 1 && initHash <= slides.length ? initHash - 1 : 0);
+})();
+</script>
+</body>
+</html>
