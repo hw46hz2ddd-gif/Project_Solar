@@ -52,6 +52,22 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     background: var(--slide-bg);
   }
+  .deck-progress { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(15, 98, 254, .12); z-index: 20; }
+  .deck-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--teal)); transition: width .22s ease; }
+  .sim-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .sim-row { display: grid; grid-template-columns: 118px 1fr 56px; align-items: center; gap: 8px; font-size: 11.5px; }
+  .sim-row label { color: var(--muted); font-weight: 600; }
+  .sim-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .sim-val { text-align: right; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px; }
+  .sim-kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .sim-kpi .sk { font-size: 10px; color: var(--muted); }
+  .sim-kpi .sv { font-size: 14px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .sim-gate { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-align: center; }
+  .sim-gate.ok { background: var(--teal-soft); color: var(--teal); }
+  .sim-gate.warn { background: var(--amber-soft); color: var(--amber); }
+  .sim-gate.bad { background: var(--red-soft); color: var(--red); }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .slide {
     position: absolute;
     inset: 0;
@@ -471,6 +487,7 @@
 <body>
 <div class="stage">
   <div class="deck" id="deck">
+    <div class="deck-progress" aria-hidden="true"><div class="deck-progress-fill" id="deckProgFill"></div></div>
 
     <!-- ==================== MAIN DECK (7 SLIDES) ==================== -->
 
@@ -795,53 +812,68 @@
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报 · 感谢各位领导审阅（后附 3 页 Q&amp;A 备用页）</span><span>正片 8 / 8</span></div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）立项汇报 · 感谢各位领导审阅（后附 4 页 Q&amp;A 与协同备用页）</span><span>正片 8 / 8</span></div>
     </section>
 
-    <!-- ==================== BACKUP Q&A SLIDES (A1 - A3) ==================== -->
+    <!-- ==================== BACKUP Q&A SLIDES (A1 - A4) ==================== -->
 
-    <!-- BACKUP A1: STRESS TESTS + EMC / GEC -->
-    <section class="slide backup" data-kind="backup" data-label="备用 A1" data-title="备用 A1：极端压力测试 & 为何不做 EMC / 不买绿证" data-notes="当CFO或老板追问“电价跌了怎么办”“产能下降怎么办”“为什么不做零投入EMC”“为什么不直接买绿证”时，一秒切到本页。">
+    <!-- BACKUP A1: STRESS TESTS + LIVE FINANCIAL SANDBOX -->
+    <section class="slide backup" data-kind="backup" data-label="备用 A1" data-title="备用 A1：极端压力测试 & 现场财务敏感性实时推演" data-notes="当CFO或老板追问“电价跌了怎么办”“产能下降怎么办”“为什么不做零投入EMC”“为什么不直接买绿证”时，一秒切到本页，直接拖动左下角滑块现场实时重算回本与25年现金流曲线！">
       <div class="s-head">
-        <div><div class="s-kicker">APPENDIX A1 · FINANCIAL RED-TEAM Q&amp;A</div><h2 class="s-title">备用页 A1：三大极端压力测试 &amp; EMC / 绿证对比</h2></div>
-        <span class="s-tag">财务 Q&amp;A 备用</span>
+        <div><div class="s-kicker">APPENDIX A1 · FINANCIAL RED-TEAM &amp; LIVE SANDBOX</div><h2 class="s-title">备用页 A1：三大极端压力测试 &amp; 财务敏感性现场推演</h2></div>
+        <span class="s-tag">财务 Q&amp;A 交互备用</span>
       </div>
       <div class="s-body">
         <div class="g3">
           <div class="card">
             <h3>📉 压力 1：午间电价跌至 0.75 元</h3>
             <div class="big-num blue">6.80 年</div>
-            <p>假设上海取消夏季中午尖峰，税前 IRR 仍达 <strong>13.8%</strong>，25 年净收益 +689 万（优于 7–8 年）。</p>
+            <p>假设取消夏季尖峰，税前 IRR 仍达 <strong>13.8%</strong>，25 年净收益 +689 万（优于 7–8 年）。</p>
           </div>
           <div class="card">
             <h3>🏭 压力 2：产能腰斩改单班（自用 60%）</h3>
             <div class="big-num blue">6.99 年</div>
-            <p>上海允许全生命周期变更一次模式走余电上网，IRR 仍有 <strong>13.4%</strong>（优于 7–8 年）。</p>
+            <p>按 <code>沪发改能源〔2025〕189 号</code> 允许变更模式走余电上网，IRR 仍有 <strong>13.4%</strong>。</p>
           </div>
           <div class="card">
             <h3>💧 压力 3：保温泡烂防水飙至 140 万</h3>
             <div class="big-num blue">6.63 年</div>
-            <p>总投升至 332 万，IRR 仍达 <strong>14.2%</strong>；且超常规大修可拆入厂房维保科目。</p>
+            <p>总投升至 332 万，IRR 仍达 <strong>14.2%</strong>；超常规大修可拆入厂房维保科目。</p>
           </div>
         </div>
         <div class="g2">
-          <div class="card amber">
-            <h3>❓ 为什么不做零投入 EMC（合同能源管理）？</h3>
-            <ul>
-              <li>一期仅 600 kW 却绑着 85–100 万高标准西卡防水大修，EMC 算不过账，要么拒接要么敷衍补漏；</li>
-              <li>EMC 锁死屋顶 20–25 年且搬迁/停产违约赔付高；自投纯光伏 3.8 年回本，25 年多赚超 <strong>600 万</strong>。</li>
-            </ul>
+          <div class="sim-panel" aria-label="财务敏感性实时推演沙盘">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:12.5px;color:var(--navy)">🎛️ CFO 现场实时推演沙盘（602.6 kWp · 零补贴）</strong>
+              <button type="button" id="simResetBtn" style="font-size:11px;padding:2px 8px;border:1px solid var(--border);border-radius:6px;background:#fff;cursor:pointer">↺ 基准</button>
+            </div>
+            <div class="sim-row"><label for="simPrice">白天加权电价</label><input type="range" id="simPrice" min="0.65" max="1.10" step="0.01" value="0.92"><span class="sim-val" id="simPriceV">0.92元</span></div>
+            <div class="sim-row"><label for="simSelf">综合自用比例</label><input type="range" id="simSelf" min="60" max="100" step="2" value="90"><span class="sim-val" id="simSelfV">90%</span></div>
+            <div class="sim-row"><label for="simCapex">含防水总投资</label><input type="range" id="simCapex" min="240" max="360" step="5" value="310"><span class="sim-val" id="simCapexV">310万</span></div>
+            <div class="sim-row"><label for="simSurplus">余电价(沪42号文)</label><input type="range" id="simSurplus" min="0.15" max="0.35" step="0.01" value="0.25"><span class="sim-val" id="simSurplusV">0.25元</span></div>
+            <div class="sim-kpis" aria-live="polite">
+              <div class="sim-kpi"><div class="sk">首年净节电</div><div class="sv" id="simY1">50.1 万</div></div>
+              <div class="sim-kpi"><div class="sk">含防水静态回本</div><div class="sv" id="simPb">6.19 年</div></div>
+              <div class="sim-kpi"><div class="sk">25年累计净利</div><div class="sv" id="simNet25">+859 万</div></div>
+            </div>
+            <div class="sim-gate ok" id="simGate" aria-live="polite">🟢 优于 6.5 年稳健线（现行 14 号文 2026-12-31 到期，严格零补贴）</div>
           </div>
-          <div class="card highlight">
-            <h3>❓ 为什么不每年花几千元直接买市场绿证？</h3>
-            <ul>
-              <li>买绿证（~5–15 元/张）是纯费用支出，既省不了每年 50 万电费，也修不好两栋漏水屋顶；</li>
-              <li>自建光伏是 25 年净赚 880 万的资产，同时白拿国际审计认可度最高的物理自发自用零排放绿电。</li>
-            </ul>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="card" style="padding:10px 12px">
+              <h3 style="margin-bottom:4px;font-size:12.5px">📈 25 年累计净现金流实时对比（蓝：当前推演 vs 灰虚线：310 万基准）</h3>
+              <div id="simChart"></div>
+            </div>
+            <div class="card amber" style="padding:10px 12px">
+              <h3 style="margin-bottom:4px;font-size:12.5px">❓ 为何不做零投入 EMC / 不直接买市场绿证？</h3>
+              <ul style="font-size:11.5px;margin:0">
+                <li><strong>不做 EMC</strong>：600 kW 绑着 96 万高标准防水大修，EMC 算不过账且锁死屋顶 20 年；自投 25 年多赚超 <strong>600 万</strong>。</li>
+                <li><strong>不纯买绿证</strong>：买证是纯费用，既省不了每年 50 万电费也修不好漏水屋面；自建同时拿零排放物理自用绿证。</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A1 / 3</span></div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页（已核验 2026 最新政策）</span><span>备用 A1 / 4</span></div>
     </section>
 
     <!-- BACKUP A2: HARDWARE, ELECTRICAL & ORIENTATION -->
@@ -868,7 +900,7 @@
             </tr>
             <tr>
               <td><strong>双配电室与保护</strong></td>
-              <td>1# <code>2500kVA×2</code> 主开关升至 <strong>Icu ≥ 65 kA</strong>（防 60kA 短路）；2# <code>1250kVA×2</code> 选 ≥50 kA；GB/T 29319 独立防孤岛 ≤2s</td>
+              <td>1# <code>2500kVA×2</code> 主开关升至 <strong>Icu ≥ 65 kA</strong>、2# <code>1250kVA×2</code> 选 ≥50 kA（<strong>分列运行前提</strong>）；<code>GB/T 29319-2024</code> 独立防孤岛 ≤2s + <code>7 号文</code>“四可”调度终端</td>
               <td>匹配 2500kVA 大变短路水平；双母联分段匹配防逆流；FAS/柴发硬联锁</td>
             </tr>
             <tr>
@@ -884,7 +916,7 @@
           </tbody>
         </table>
       </div>
-      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A2 / 3</span></div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A2 / 4</span></div>
     </section>
 
     <!-- BACKUP A3: WATERPROOFING, GOVERNANCE & O&M -->
@@ -915,7 +947,58 @@
           </div>
         </div>
       </div>
-      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A3 / 3</span></div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· Q&amp;A 备用页</span><span>备用 A3 / 4</span></div>
+    </section>
+
+    <!-- BACKUP A4: CROSS-DEPARTMENT COLLABORATION -->
+    <section class="slide backup" data-kind="backup" data-label="备用 A4" data-title="备用 A4：厂务 / 财务 / 采购 4 周协同攻坚分工一页图" data-notes="管理层拍板立项后，或者召开内部项目启动会时，直接切到本页给厂务、财务、采购三部门派单：每家看清自己第1–4周要交什么、用PM工作台哪一章填报！">
+      <div class="s-head">
+        <div><div class="s-kicker">APPENDIX A4 · INTERNAL KICKOFF &amp; DEPT COLLABORATION</div><h2 class="s-title">备用页 A4：阶段 0 四周跨部门协同分工与交付物一页图</h2></div>
+        <span class="s-tag">内部启动会派单页</span>
+      </div>
+      <div class="s-body">
+        <div class="g4">
+          <div class="card">
+            <h3>🏭 厂务工程（W1–W3）</h3>
+            <ul style="font-size:11.5px">
+              <li><strong>D2 空调</strong>：明确更换楼栋、机组尺寸重量与吊装日期（锁春/秋窗口）；</li>
+              <li><strong>D3 配电</strong>：核实 1#/2# 接入归属、电表户号、分列/并列运行及有无柴发；</li>
+              <li><strong>D6 屋面</strong>：陪同西卡做红外含水率与净面积复核；</li>
+              <li><strong>交付工具</strong>：工作台 <code>Ch11</code> 填报回传。</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>💰 财务税务（W1–W2）</h3>
+            <ul style="font-size:11.5px">
+              <li><strong>D4 电价</strong>：导出近 12 月电费单算白天加权电价 + 周日 10–14h 最小负荷；</li>
+              <li><strong>财税拆分</strong>：核定 9% 建安 / 13% 设备进项抵扣与 10–20 年折旧口径；</li>
+              <li><strong>企财险</strong>：用 <code>19</code> 号函提前沟通丙类厂房零加费批单；</li>
+              <li><strong>交付工具</strong>：工作台 <code>Ch11</code> 门控校准。</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <h3>📦 采购法务（W2–W4）</h3>
+            <ul style="font-size:11.5px">
+              <li><strong>短名单</strong>：寻源西卡认证施工商 + 具长三角 PVC 屋面业绩的 EPC；</li>
+              <li><strong>闭口发标</strong>：套用 <code>17</code> 号西卡 BOQ 与 EPC 统一清册 + 述标 15 问；</li>
+              <li><strong>法务红线</strong>：嵌入 <code>19</code> 号拆板单价与 5,000 元/孔违约金条款；</li>
+              <li><strong>交付工具</strong>：工作台 <code>Ch13</code> 75/25 评标器。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🧭 PM 总控（全程）</h3>
+            <ul style="font-size:11.5px">
+              <li><strong>政策合规</strong>：已于 2026-12-27 完成 <code>7 号文 / 136 号文 / 沪 42 号文 / 189 号文 / 279 号文 / GB 29319-2024</code> 全量核验；</li>
+              <li><strong>门控锁死</strong>：汇总 D2/D3/D4/D6 锁总预算与气候窗；</li>
+              <li><strong>现场旁站</strong>：紧盯 4 大举牌验收与 3 张三方书面移交单。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="padding:10px 14px;background:var(--surface)">
+          <strong>🚀 协同提速机制</strong>：全套离线工具已支持一键分发（零网络依赖）——打开 <code>pm-workbench.html</code> 顶部点击对应部门即可只看本部门章节，填完 D2/D3/D4/D6 或评标分后点击<strong>“一键复制 Markdown 汇总”</strong>发回 PM 即可完成对账闭环（详见 <code>21</code> 号文档）。
+        </div>
+      </div>
+      <div class="s-foot"><span>上海闵行工厂屋面光伏项目（一期）· 跨部门启动协同页</span><span>备用 A4 / 4</span></div>
     </section>
 
   </div>
@@ -935,7 +1018,7 @@
   </div>
   <div class="ov-section-title">▶ 正片汇报（8 页｜约 12 分钟）</div>
   <div class="ov-grid" id="ovMain"></div>
-  <div class="ov-section-title amber">📎 隐藏 Q&amp;A 备用页（3 页｜领导追问时随时切出）</div>
+  <div class="ov-section-title amber">📎 隐藏 Q&amp;A 与协同备用页（4 页｜领导追问或启动会时随时切出）</div>
   <div class="ov-grid" id="ovBackup"></div>
 </div>
 
@@ -1012,11 +1095,93 @@
   }
   renderCharts();
 
+  function renderSim() {
+    const pEl = document.getElementById("simPrice");
+    if (!pEl) return;
+    const price = parseFloat(pEl.value) || 0.92;
+    const selfPct = (parseFloat(document.getElementById("simSelf").value) || 90) / 100;
+    const capex = parseFloat(document.getElementById("simCapex").value) || 310;
+    const surplus = parseFloat(document.getElementById("simSurplus").value) || 0.25;
+
+    document.getElementById("simPriceV").textContent = `${price.toFixed(2)}元`;
+    document.getElementById("simSelfV").textContent = `${Math.round(selfPct * 100)}%`;
+    document.getElementById("simCapexV").textContent = `${Math.round(capex)}万`;
+    document.getElementById("simSurplusV").textContent = `${surplus.toFixed(2)}元`;
+
+    const y1Kwh = 61.47;
+    const effPrice = selfPct * price + (1 - selfPct) * surplus;
+    const omYr = 2.4;
+    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
+    const pb = capex / y1Net;
+
+    const buildPts = (cx, ep) => {
+      const W = 440, H = 96, pL = 34, pR = 8, pT = 8, pB = 18, pW = W - pL - pR, pH = H - pT - pB, minY = -360, maxY = 1050;
+      const mx = y => pL + (y / 25) * pW;
+      const my = v => pT + ((maxY - v) / (maxY - minY)) * pH;
+      let pts = [`${mx(0).toFixed(1)},${my(-cx).toFixed(1)}`], cum = -cx;
+      for (let y = 1; y <= 25; y++) {
+        const deg = y === 1 ? 0.99 : 0.99 - 0.004 * (y - 1);
+        cum += y1Kwh * (deg / 0.99) * ep - omYr - (y === 12 ? 12 : 0);
+        pts.push(`${mx(y).toFixed(1)},${my(cum).toFixed(1)}`);
+      }
+      return { pts: pts.join(" "), end: cum, mx, my, W, H, pL, pR };
+    };
+
+    const cur = buildPts(capex, effPrice);
+    const base = buildPts(310, 0.9 * 0.92 + 0.1 * 0.25);
+
+    document.getElementById("simY1").textContent = `${y1Net.toFixed(1)} 万`;
+    document.getElementById("simPb").textContent = `${pb.toFixed(2)} 年`;
+    document.getElementById("simNet25").textContent = `${cur.end >= 0 ? "+" : ""}${Math.round(cur.end)} 万`;
+
+    const gate = document.getElementById("simGate");
+    if (pb <= 6.5) {
+      gate.className = "sim-gate ok";
+      gate.textContent = `🟢 财务极稳健：含防水回本 ${pb.toFixed(2)} 年（≤6.5 年），远优于 7–8 年红线`;
+    } else if (pb <= 7.5) {
+      gate.className = "sim-gate warn";
+      gate.textContent = `🟡 处于警戒区：含防水回本 ${pb.toFixed(2)} 年（6.5–7.5 年），仍在 8 年红线内`;
+    } else {
+      gate.className = "sim-gate bad";
+      gate.textContent = `🔴 触发 7.5 年熔断线：回本 ${pb.toFixed(2)} 年，需拆出大修费或复核电价`;
+    }
+
+    const sc = document.getElementById("simChart");
+    if (sc) {
+      const yGrid = [-300, 0, 500, 1000].map(v =>
+        `<line x1="${cur.pL}" y1="${cur.my(v).toFixed(1)}" x2="${cur.W - cur.pR}" y2="${cur.my(v).toFixed(1)}" stroke="${v === 0 ? "#64748b" : "#e2e8f0"}" stroke-dasharray="${v === 0 ? "" : "3,3"}"/>
+         <text x="${cur.pL - 4}" y="${(cur.my(v) + 3).toFixed(1)}" text-anchor="end" font-size="8.5" fill="#5a697d">${v}</text>`
+      ).join("");
+      const xGrid = [0, 5, 10, 15, 20, 25].map(y =>
+        `<text x="${cur.mx(y).toFixed(1)}" y="${cur.H - 4}" text-anchor="middle" font-size="8.5" fill="#5a697d">Y${y}</text>`
+      ).join("");
+      sc.innerHTML = `<svg viewBox="0 0 ${cur.W} ${cur.H}" style="width:100%;height:auto;display:block">${yGrid}${xGrid}
+        <polyline fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" points="${base.pts}"/>
+        <polyline fill="none" stroke="#0f62fe" stroke-width="2.6" points="${cur.pts}"/>
+      </svg>`;
+    }
+  }
+  ["simPrice", "simSelf", "simCapex", "simSurplus"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", renderSim);
+  });
+  const simReset = document.getElementById("simResetBtn");
+  if (simReset) simReset.addEventListener("click", () => {
+    document.getElementById("simPrice").value = "0.92";
+    document.getElementById("simSelf").value = "90";
+    document.getElementById("simCapex").value = "310";
+    document.getElementById("simSurplus").value = "0.25";
+    renderSim();
+  });
+  renderSim();
+
   function show(n) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, i) => s.classList.toggle("active", i === idx));
     pageNum.textContent = slides[idx].dataset.label || `${idx + 1}`;
     notesText.textContent = slides[idx].dataset.notes || "";
+    const pf = document.getElementById("deckProgFill");
+    if (pf) pf.style.width = `${((idx + 1) / slides.length) * 100}%`;
     history.replaceState(null, "", `#${idx + 1}`);
     renderOverview();
   }
@@ -1054,6 +1219,8 @@
   document.getElementById("printBtn").addEventListener("click", () => window.print());
 
   window.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
     if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
     else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
     else if (e.key === "Home") show(0);

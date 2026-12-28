@@ -417,7 +417,33 @@
   .side-mini-btn:hover { border-color: var(--accent); color: var(--accent-text); }
 
   .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 25; }
+  .role-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+  .role-bar-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .role-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .role-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .role-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .role-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .role-banner { font-size: 12.5px; color: var(--muted); padding: 8px 12px; border-radius: 8px; background: var(--bg); border-left: 3px solid var(--brand); }
+  .chapter.role-hidden { display: none; }
+  .nav a.role-dim { opacity: .35; }
+  .tpl-head-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+  .tpl-copy-btn { border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .tpl-copy-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .p0-box { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+  .p0-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 10px; }
+  .p0-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .p0-card h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--brand); }
+  .p0-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .p0-row:last-child { margin-bottom: 0; }
+  .bid-num { width: 76px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .bid-name { width: 120px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 13px; font-weight: 600; }
+  .bid-flags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; }
+  .bid-flags label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; padding: 2px 6px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); }
+  .bid-dq { opacity: .65; background: rgba(220, 38, 38, .06); }
+  .bid-win { background: rgba(14, 138, 95, .08); }
+  .bid-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
   @media (max-width: 900px) {
+    .p0-grid, .bid-kpi { grid-template-columns: 1fr; }
     .sidebar { position: fixed; left: -100%; transition: left .2s ease; }
     .sidebar.open { left: 0; }
     .backdrop.open { display: block; }
@@ -443,20 +469,21 @@
     </div>
     <nav class="nav" id="nav">
       <div class="nav-sec">一、立项界定（开工前锁死）</div>
-      <a href="#ch1">01 · 项目章程与成败定义</a>
-      <a href="#ch2">02 · 18 项范围与费用切分</a>
-      <a href="#ch3">03 · 11 类干系人与 RACI 矩阵</a>
-      <a href="#ch4">04 · 三方物理交接面与移交单</a>
+      <a href="#ch1" data-roles="pm,facilities,finance,procurement">01 · 项目章程与成败定义</a>
+      <a href="#ch2" data-roles="pm,facilities,finance,procurement">02 · 18 项范围与费用切分</a>
+      <a href="#ch3" data-roles="pm,facilities,finance,procurement">03 · 11 类干系人与 RACI 矩阵</a>
+      <a href="#ch4" data-roles="pm,facilities,procurement">04 · 三方物理交接面与移交单</a>
       <div class="nav-sec">二、过程控盘（防延误防超支）</div>
-      <a href="#ch5">05 · 关键路径与上海气候红绿灯</a>
-      <a href="#ch6">06 · 预算、变更审批与防签证</a>
-      <a href="#ch7">07 · 12 项风险登记册与熔断线</a>
-      <a href="#ch8">08 · 现场 EHS 与 4 大举牌验收</a>
+      <a href="#ch5" data-roles="pm,facilities">05 · 关键路径与上海气候红绿灯</a>
+      <a href="#ch6" data-roles="pm,finance,procurement">06 · 预算、变更审批与防签证</a>
+      <a href="#ch7" data-roles="pm,facilities,finance,procurement">07 · 12 项风险登记册与熔断线</a>
+      <a href="#ch8" data-roles="pm,facilities">08 · 现场 EHS 与 4 大举牌验收</a>
       <div class="nav-sec">三、竣工收尾与进阶工具</div>
-      <a href="#ch9">09 · 终点线交付包与 PM 周报</a>
-      <a href="#ch10">10 · 例会日历、变更单与尾项台账</a>
-      <a href="#ch11">11 · 阶段 0 实测数据实时校准器</a>
-      <a href="#ch12">12 · 12 个月复盘与二期决策表</a>
+      <a href="#ch9" data-roles="pm,facilities,finance">09 · 终点线交付包与 PM 周报</a>
+      <a href="#ch10" data-roles="pm,facilities,procurement">10 · 例会日历、变更单与尾项台账</a>
+      <a href="#ch11" data-roles="pm,facilities,finance">11 · 阶段 0 填报与实时校准器</a>
+      <a href="#ch12" data-roles="pm,facilities,finance">12 · 12 个月复盘与二期决策表</a>
+      <a href="#ch13" data-roles="pm,procurement,finance">13 · EPC 75/25 评标打分器</a>
     </nav>
     <div class="side-foot">
       <div>PM 检查项完成度：<strong id="progTxt">0 / 0</strong></div>
@@ -501,11 +528,29 @@
           <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#exec-qa-emails">🎤 高管 12 问脚本与 4 部门邮件</a>
           <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#formal-letters-legal">📜 企财险告知函与法务罚则</a>
           <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#field-inspection-cards">🦺 屋面 4 大举牌旁站检查卡</a>
+          <a class="btn" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)" href="index.html#policy-dept-collab">📑 2026政策核验与三部门协同包</a>
+        </div>
+      </section>
+
+      <!-- ROLE FILTER BAR -->
+      <section class="role-bar" aria-label="部门协同视角切换">
+        <div class="role-bar-top">
+          <div class="role-pills" role="group" aria-label="选择协同部门">
+            <button class="role-btn active" data-role="all" aria-pressed="true">🌐 全部视角（13 章）</button>
+            <button class="role-btn" data-role="facilities" aria-pressed="false">🏭 厂务工程视角</button>
+            <button class="role-btn" data-role="finance" aria-pressed="false">💰 财务税务视角</button>
+            <button class="role-btn" data-role="procurement" aria-pressed="false">📦 采购法务视角</button>
+            <button class="role-btn" data-role="pm" aria-pressed="false">🧭 PM 总控视角</button>
+          </div>
+          <span style="font-size:12px;color:var(--muted)" id="roleCount">当前显示：全部 13 章</span>
+        </div>
+        <div class="role-banner" id="roleBanner" aria-live="polite">
+          <strong>跨部门协同指引</strong>：请点击上方对应部门按钮，一键过滤本部门核心章节；厂务/财务可直接前往 <strong>第 11 章</strong> 填报 D2/D3/D4/D6 并导出交接汇总，采购可直接前往 <strong>第 13 章</strong> 离线执行 75/25 评标打分。
         </div>
       </section>
 
       <!-- CH 1 -->
-      <section class="chapter" id="ch1">
+      <section class="chapter" id="ch1" data-roles="pm,facilities,finance,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 01 · PROJECT CHARTER</div><h2 class="ch-title">项目章程与“成功 / 失败”量化定义</h2></div>
           <span class="ch-pill">界定 1：成败标尺</span>
@@ -537,7 +582,7 @@
       </section>
 
       <!-- CH 2 -->
-      <section class="chapter" id="ch2">
+      <section class="chapter" id="ch2" data-roles="pm,facilities,finance,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 02 · SCOPE MATRIX</div><h2 class="ch-title">18 项物理范围与费用归属切分表（In-Scope vs. Out-of-Scope）</h2></div>
           <span class="ch-pill">界定 2：做与不做</span>
@@ -573,7 +618,7 @@
       </section>
 
       <!-- CH 3 -->
-      <section class="chapter" id="ch3">
+      <section class="chapter" id="ch3" data-roles="pm,facilities,finance,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 03 · STAKEHOLDERS &amp; RACI</div><h2 class="ch-title">11 类干系人 RACI 权责矩阵与沟通破冰策略</h2></div>
           <span class="ch-pill">界定 3：谁拍板谁配合</span>
@@ -624,7 +669,7 @@
       </section>
 
       <!-- CH 4 -->
-      <section class="chapter" id="ch4">
+      <section class="chapter" id="ch4" data-roles="pm,facilities,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 04 · INTERFACES &amp; HANDOVER FORMS</div><h2 class="ch-title">三方物理交接面界定与 3 张标准书面移交单模板</h2></div>
           <span class="ch-pill">界定 4：物理交接</span>
@@ -648,6 +693,7 @@
         <details class="form-tpl">
           <summary>📄 模板 1：《屋顶中央空调就位及屋面移交确认单》（空调方 → 西卡）</summary>
           <div class="tpl-body">
+            <div class="tpl-head-bar"><button class="tpl-copy-btn" type="button">📋 一键复制模板</button></div>
             <p><strong>工程楼栋</strong>：一期 2# 栋屋面 ｜ <strong>移交日期</strong>：2027 年 ___ 月 ___ 日</p>
             <p>兹确认以下前置项已全部完成，满足西卡防水大面积施工条件：</p>
             <ul>
@@ -662,6 +708,7 @@
         <details class="form-tpl">
           <summary>📄 模板 2：《屋面防水闭水零渗漏及光伏热焊支座三方移交单》（西卡 → 光伏 EPC）</summary>
           <div class="tpl-body">
+            <div class="tpl-head-bar"><button class="tpl-copy-btn" type="button">📋 一键复制模板</button></div>
             <p><strong>工程楼栋</strong>：1# 栋 / 2# 栋 ｜ <strong>闭水时长</strong>：___ 小时（≥24h） ｜ <strong>日期</strong>：2027 年 ___ 月 ___ 日</p>
             <ul>
               <li>[ ] 泡水混凝土锚栓拉拔试验合格（锚入结构板 ≥35–40 mm），实测 1.8 mm 西卡卷材厚度达标；</li>
@@ -676,6 +723,7 @@
         <details class="form-tpl">
           <summary>📄 模板 3：《光伏完工后西卡屋面成品保护退场复检确认单》（起算 15 年质保）</summary>
           <div class="tpl-body">
+            <div class="tpl-head-bar"><button class="tpl-copy-btn" type="button">📋 一键复制模板</button></div>
             <p><strong>复检范围</strong>：1# 栋、2# 栋全部新铺 1.8 mm 西卡 PVC 屋面及细部节点 ｜ <strong>日期</strong>：2027 年 ___ 月 ___ 日</p>
             <ul>
               <li>[ ] 西卡专人逐行复查屋面卷材，确认无光伏施工造成的划伤、锐物刺穿、灼伤或违规钻孔；</li>
@@ -688,7 +736,7 @@
       </section>
 
       <!-- CH 5 -->
-      <section class="chapter" id="ch5">
+      <section class="chapter" id="ch5" data-roles="pm,facilities">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 05 · CRITICAL PATH &amp; CLIMATE</div><h2 class="ch-title">关键路径管控、上海气候红绿灯与周度红黄灯预警</h2></div>
           <span class="ch-pill">过程控盘 1：进度</span>
@@ -711,7 +759,7 @@
       </section>
 
       <!-- CH 6 -->
-      <section class="chapter" id="ch6">
+      <section class="chapter" id="ch6" data-roles="pm,finance,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 06 · BUDGET, CHANGE &amp; CLAIMS</div><h2 class="ch-title">预算控制、分级变更审批权与“防 6 大签证”闭口条款</h2></div>
           <span class="ch-pill">界定 5：资金与变更</span>
@@ -765,7 +813,7 @@
       </section>
 
       <!-- CH 7 -->
-      <section class="chapter" id="ch7">
+      <section class="chapter" id="ch7" data-roles="pm,facilities,finance,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 07 · RISK REGISTER &amp; KILL CRITERIA</div><h2 class="ch-title">12 项全周期风险登记册与 4 条刚性熔断退出线</h2></div>
           <span class="ch-pill">界定 6：风险与熔断</span>
@@ -809,7 +857,7 @@
       </section>
 
       <!-- CH 8 -->
-      <section class="chapter" id="ch8">
+      <section class="chapter" id="ch8" data-roles="pm,facilities">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 08 · SITE EHS &amp; HOLD POINTS</div><h2 class="ch-title">现场 EHS 铁律与 4 大隐蔽工程举牌验收（Hold Points）</h2></div>
           <span class="ch-pill">过程控盘 2：安全质量</span>
@@ -839,7 +887,7 @@
       </section>
 
       <!-- CH 9 -->
-      <section class="chapter" id="ch9">
+      <section class="chapter" id="ch9" data-roles="pm,facilities,finance">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 09 · DEFINITION OF DONE &amp; WEEKLY REPORT</div><h2 class="ch-title">项目真正的终点线（18 项竣工交付包）与 PM 周报模板</h2></div>
           <span class="ch-pill">界定 7：闭环收尾</span>
@@ -891,7 +939,7 @@
       </section>
 
       <!-- CH 10 -->
-      <section class="chapter" id="ch10">
+      <section class="chapter" id="ch10" data-roles="pm,facilities,procurement">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 10 · CADENCE, CHANGE REQUEST &amp; PUNCH LIST</div><h2 class="ch-title">项目例会日历、标准化变更单（CR）与尾项销项台账</h2></div>
           <span class="ch-pill">实战工具箱 1</span>
@@ -915,6 +963,7 @@
         <details class="form-tpl">
           <summary>📝 模板 4：《工程变更与现场签证申请单（CR）》（防口头增项失控）</summary>
           <div class="tpl-body">
+            <div class="tpl-head-bar"><button class="tpl-copy-btn" type="button">📋 一键复制模板</button></div>
             <p><strong>变更编号</strong>：CR-2027-___ ｜ <strong>提出方</strong>：[ ] 业主 [ ] 西卡 [ ] 光伏 EPC ｜ <strong>日期</strong>：2027.__.__</p>
             <p><strong>变更等级</strong>：[ ] Ⅰ 级（≤2 万，PM 批） [ ] Ⅱ 级（2–10 万，厂长+财务会签） [ ] Ⅲ 级（&gt;10 万，投委会）</p>
             <ul>
@@ -942,13 +991,13 @@
       </section>
 
       <!-- CH 11 -->
-      <section class="chapter" id="ch11">
+      <section class="chapter" id="ch11" data-roles="pm,facilities,finance">
         <div class="ch-head">
-          <div><div class="ch-num">CHAPTER 11 · LIVE PHASE-0 CALIBRATOR</div><h2 class="ch-title">阶段 0 实测数据实时校准计算器（离线门控决策引擎）</h2></div>
+          <div><div class="ch-num">CHAPTER 11 · LIVE PHASE-0 CALIBRATOR &amp; DATA INTAKE</div><h2 class="ch-title">阶段 0 现场数据填报 &amp; 实时校准计算器（离线门控引擎）</h2></div>
           <span class="ch-pill">实战工具箱 2</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-          <p style="margin:0">修改下方参数将自动保存至本地，实时重算装机、25 年收益、LCOE 与门控状态：</p>
+          <p style="margin:0">修改下方参数将自动保存至本地，实时重算装机、25 年收益、LCOE 与门控状态（余电结算价默认按 <code>发改价格〔2025〕136 号 / 沪发改价管〔2026〕42 号</code> 保守 0.25 元/度）：</p>
           <button class="btn" id="resetCalcBtn">↺ 恢复 600kWp 基准值</button>
         </div>
         <div class="calc-grid">
@@ -961,22 +1010,71 @@
           </div>
           <div class="field"><label for="cPrice">白天加权替代电价（元/度）</label><input type="number" id="cPrice" value="0.92" min="0.4" max="1.6" step="0.02"></div>
           <div class="field"><label for="cSelf">综合自发自用率（%）</label><input type="number" id="cSelf" value="90" min="40" max="100" step="5"></div>
+          <div class="field"><label for="cSurplus">余电市场化结算价（元/度 · 42号文）</label><input type="number" id="cSurplus" value="0.25" min="0.00" max="0.50" step="0.01"></div>
           <div class="field"><label for="cEpc">光伏 EPC 单瓦报价（元/W）</label><input type="number" id="cEpc" value="3.00" min="2.0" max="4.5" step="0.05"></div>
           <div class="field"><label for="cRoof">西卡防水翻新报价（万元）</label><input type="number" id="cRoof" value="96" min="0" max="250" step="5"></div>
           <div class="field"><label for="cExtra">安全与易维护升级包（MLPE+延保等，万元）</label><input type="number" id="cExtra" value="22" min="0" max="60" step="2"></div>
           <div class="field"><label for="cPre">阶段 0 前置检测与杂费（万元）</label><input type="number" id="cPre" value="12" min="0" max="40" step="1"></div>
         </div>
-        <div class="calc-out">
+        <div class="calc-out" aria-live="polite">
           <div class="out-card"><div class="ok">建议装机规模（18块/串）</div><div class="ov" id="oCap">602.6 kWp</div><div class="os" id="oStr">54 串 · 972 块 620W</div></div>
           <div class="out-card"><div class="ok">一期含税总投资（含防水）</div><div class="ov" id="oInv">310.8 万元</div><div class="os" id="oNetInv">扣进项税净入账 ~280 万</div></div>
           <div class="out-card"><div class="ok">首年发电量 / 减碳量</div><div class="ov" id="oKwh">61.5 万度</div><div class="os" id="oCo2">约减碳 258 吨 CO₂/年</div></div>
           <div class="out-card"><div class="ok">静态回收期（纯光伏 / 含防水）</div><div class="ov" id="oPb">3.8 / 6.2 年</div><div class="os" id="oLcoe">LCOE 0.261 元/度</div></div>
         </div>
-        <div class="gate-banner gate-green" id="oGate">🟢 门控判定：综合回收期优于 6.5 年，财务稳健，建议直接通过阶段 0 门控并启动发标！</div>
+        <div class="gate-banner gate-green" id="oGate" aria-live="polite">🟢 门控判定：综合回收期优于 6.5 年，财务稳健，建议直接通过阶段 0 门控并启动发标！</div>
+
+        <div class="p0-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">📝 阶段 0 四大待采数据（D2 / D3 / D4 / D6）部门协同填报卡</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" id="syncP0ToCalcBtn" type="button">🔄 将 D4/D6 实测值同步至计算器</button>
+              <button class="btn primary" id="copyP0MdBtn" type="button">📋 一键复制 Markdown 交接汇总</button>
+            </div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0">各部门填完后自动保存在浏览器本地（并随左侧“💾 备份”导出），点击“一键复制”即可直接微信/邮件发回 PM 锁死设计基线。</p>
+          <div class="p0-grid">
+            <div class="p0-card">
+              <h4>🏭 D2：屋面中央空调更换排期（厂务填报）</h4>
+              <div class="p0-row">
+                <div class="field"><label for="p0D2Bldg">更换楼栋</label><select id="p0D2Bldg"><option value="待核实">待核实</option><option value="A栋（丙类）">A栋（丙类）</option><option value="B栋（丁类）">B栋（丁类）</option><option value="A+B均涉及">A+B均涉及</option></select></div>
+                <div class="field"><label for="p0D2Date">计划吊装完成日</label><input type="date" id="p0D2Date"></div>
+              </div>
+              <div class="field"><label for="p0D2Spec">新机组尺寸 / 重量 / 吊装说明</label><input type="text" id="p0D2Spec" placeholder="例：6×2.5×2.4m，重4.8吨，西侧吊车站位"></div>
+            </div>
+            <div class="p0-card">
+              <h4>⚡ D3：双配电室与运行方式（厂务电气填报）</h4>
+              <div class="p0-row">
+                <div class="field"><label for="p0D3Run">主变运行方式</label><select id="p0D3Run"><option value="待核实">待核实</option><option value="分列运行（满足65kA/50kA）">分列运行（满足65kA/50kA）</option><option value="并列运行（需母联闭锁/重算）">并列运行（需母联闭锁/重算）</option></select></div>
+                <div class="field"><label for="p0D3Gen">应急柴油发电机</label><select id="p0D3Gen"><option value="待核实">待核实</option><option value="无柴发">无柴发</option><option value="有柴发（强制硬件闭锁）">有柴发（强制硬件闭锁）</option></select></div>
+              </div>
+              <div class="field"><label for="p0D3Map">楼栋-电房归属与电表户号</label><input type="text" id="p0D3Map" placeholder="例：A栋→1#电房(户号xxxx)，B栋→2#电房(户号xxxx)"></div>
+            </div>
+            <div class="p0-card">
+              <h4>💰 D4：电费单价与周日基荷（财务填报）</h4>
+              <div class="p0-row">
+                <div class="field"><label for="p0D4Price">近12月白天加权电价(元/度)</label><input type="number" id="p0D4Price" step="0.01" placeholder="如 0.92"></div>
+                <div class="field"><label for="p0D4SunKw">周日 10–14h 最小负荷(kW)</label><input type="number" id="p0D4SunKw" step="5" placeholder="如 180"></div>
+              </div>
+              <div class="field"><label for="p0D4Curtail">预估周日弃光率(%) &amp; 财务开票意向</label><input type="text" id="p0D4Curtail" placeholder="例：弃光约8%（≤12%），倾向全部自发自用不开票"></div>
+            </div>
+            <div class="p0-card">
+              <h4>🌧️ D6：西卡红外含水率与净面积（厂务+西卡填报）</h4>
+              <div class="p0-row">
+                <div class="field"><label for="p0D6MoistA">A栋红外受潮率(%)</label><input type="number" id="p0D6MoistA" min="0" max="100" step="1" placeholder="<30%局部 / >35%全拆"></div>
+                <div class="field"><label for="p0D6MoistB">B栋红外受潮率(%)</label><input type="number" id="p0D6MoistB" min="0" max="100" step="1" placeholder="<30%局部 / >35%全拆"></div>
+              </div>
+              <div class="p0-row">
+                <div class="field"><label for="p0D6AreaA">A栋净可用面积(㎡)</label><input type="number" id="p0D6AreaA" step="50" placeholder="如 3000"></div>
+                <div class="field"><label for="p0D6AreaB">B栋净可用面积(㎡)</label><input type="number" id="p0D6AreaB" step="50" placeholder="如 2600"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- CH 12 -->
-      <section class="chapter" id="ch12">
+      <section class="chapter" id="ch12" data-roles="pm,facilities,finance">
         <div class="ch-head">
           <div><div class="ch-num">CHAPTER 12 · 12-MONTH REVIEW &amp; PHASE 2 GATE</div><h2 class="ch-title">投产满 12 个月复盘打分表（二期 3# 东方雨虹楼启动依据）</h2></div>
           <span class="ch-pill">全周期闭环</span>
@@ -995,6 +1093,43 @@
               <tr><td><strong>5. 运维与清洗实际支出</strong></td><td>全年实际清洗（3 次）+ 体检支出 ≤ 3.0 万元，无影响生产事件</td><td>实际支出 ____ 万元</td><td>[ ] 达标 [ ] 不达标</td></tr>
               <tr><td><strong>6. 国家绿证核销与碳台账</strong></td><td>按月稳定获发不可交易绿证 ~600 张并顺利计入集团 Scope 2</td><td>已核销 ____ 张绿证</td><td>[ ] 达标 [ ] 不达标</td></tr>
             </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CH 13 -->
+      <section class="chapter" id="ch13" data-roles="pm,procurement,finance">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 13 · EPC 75/25 BID EVALUATOR</div><h2 class="ch-title">EPC 75/25 评标打分与一票否决红线计算器（采购离线工具）</h2></div>
+          <span class="ch-pill">采购实战利器</span>
+        </div>
+        <p style="margin-top:0">严格对齐 <code>10</code> 号文档标准评标口径：<strong>技术分（满分 45）+ 商务与履约分（满分 30）+ 价格分（满分 25）= 100 分</strong>。有效标 ≥3 家时自动去 1 最高 1 最低取均价 × 0.98 作为评标基准价 <code>P<sub>base</sub></code>（低于基准价每低 1% 扣 0.5 分防恶性低价，高于基准价每高 1% 扣 1.0 分，价格分封顶 25 分）。触发任一废标红线立即标红剔除。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn" id="addBidBtn" type="button">＋ 添加投标方</button>
+          <button class="btn" id="resetBidBtn" type="button">↺ 恢复 3 家示例</button>
+          <button class="btn primary" id="copyBidMdBtn" type="button">📋 一键复制 Markdown 评标纪要</button>
+        </div>
+        <div class="bid-kpi" aria-live="polite">
+          <div class="out-card"><div class="ok">有效投标家数 / 废标家数</div><div class="ov" id="bValidCnt">3 / 0</div><div class="os" id="bRuleNote">≥3家已触发去极值公式</div></div>
+          <div class="out-card"><div class="ok">评标基准价 P_base（×0.98）</div><div class="ov" id="bBasePrice">198.0 万元</div><div class="os">按有效报价实时联动重算</div></div>
+          <div class="out-card"><div class="ok">当前第一推荐中标候选人</div><div class="ov" id="bWinner">—</div><div class="os" id="bWinnerScore">综合得分 —</div></div>
+        </div>
+        <div class="table-wrap">
+          <table id="bidTable">
+            <thead>
+              <tr>
+                <th>投标方名称</th>
+                <th>EPC 含税报价(万元)</th>
+                <th>技术分(0–45)</th>
+                <th>商务履约分(0–30)</th>
+                <th>一票否决红线（勾选即废标）</th>
+                <th>价格分(25)</th>
+                <th>总分(100)</th>
+                <th>排名/结论</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="bidBody"></tbody>
           </table>
         </div>
       </section>
@@ -1037,170 +1172,310 @@
     cb.addEventListener("change", () => {
       localStorage.setItem(k, cb.checked ? "1" : "0");
       updateProg();
-
-  // Export, Import & Reset checkbox + calculator state
-  const calcIds = ["cArea","cOrient","cPrice","cSelf","cEpc","cRoof","cExtra","cPre"];
-  const calcDefaults = { cArea:"5600", cOrient:"south", cPrice:"0.92", cSelf:"90", cEpc:"3.00", cRoof:"96", cExtra:"22", cPre:"12" };
-
-  document.getElementById("exportProgBtn").addEventListener("click", () => {
-    const progress = {}, calc = {};
-    cbs.forEach(cb => { progress[cb.dataset.cb] = cb.checked; });
-    calcIds.forEach(id => { calc[id] = document.getElementById(id).value; });
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress, calc }, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "pm-workbench-backup.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-  const importFile = document.getElementById("importFile");
-  document.getElementById("importProgBtn").addEventListener("click", () => importFile.click());
-  importFile.addEventListener("change", () => {
-    const f = importFile.files && importFile.files[0];
-    if (!f) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const obj = JSON.parse(reader.result);
-        if (obj.progress) {
-          cbs.forEach(cb => {
-            if (cb.dataset.cb in obj.progress) {
-              cb.checked = !!obj.progress[cb.dataset.cb];
-              localStorage.setItem("solar-pm-" + cb.dataset.cb, cb.checked ? "1" : "0");
-            }
-          });
-          updateProg();
-        }
-        if (obj.calc) {
-          calcIds.forEach(id => {
-            if (id in obj.calc) {
-              document.getElementById(id).value = obj.calc[id];
-              localStorage.setItem("solar-calc-" + id, obj.calc[id]);
-            }
-          });
-          runCalc();
-        }
-        alert("备份已成功恢复！");
-      } catch (err) { alert("备份文件格式无效，请检查。"); }
-    };
-    reader.readAsText(f);
-    importFile.value = "";
-  });
-  document.getElementById("resetProgBtn").addEventListener("click", () => {
-    if (!confirm("确定清空所有 PM 勾选记录吗？")) return;
-    cbs.forEach(cb => { cb.checked = false; localStorage.removeItem("solar-pm-" + cb.dataset.cb); });
-    updateProg();
-  });
-
-  // Risk table filter
-  document.querySelectorAll(".f-btn[data-rf]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".f-btn[data-rf]").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const mode = btn.dataset.rf;
-      document.querySelectorAll("#riskTable tbody tr").forEach(tr => {
-        const isHigh = !!tr.querySelector(".t-high");
-        tr.style.display = mode === "all" || (mode === "high" && isHigh) || (mode === "med" && !isHigh) ? "" : "none";
-      });
-    });
-  });
-
-  // One-click copy weekly report template
-  const copyBtn = document.getElementById("copyReportBtn");
-  copyBtn.addEventListener("click", async () => {
-    const txt = document.getElementById("reportTpl").textContent;
-    try {
-      await navigator.clipboard.writeText(txt);
-      copyBtn.textContent = "✅ 已复制，可直接粘贴";
-      setTimeout(() => { copyBtn.textContent = "📋 一键复制模板"; }, 2000);
-    } catch {
-      alert("请手动选中下方文本框复制。");
-    }
-  });
-
-  // Restore saved calculator values & reset button
-  calcIds.forEach(id => {
-    const sv = localStorage.getItem("solar-calc-" + id);
-    if (sv !== null) document.getElementById(id).value = sv;
-  });
-  document.getElementById("resetCalcBtn").addEventListener("click", () => {
-    calcIds.forEach(id => {
-      document.getElementById(id).value = calcDefaults[id];
-      localStorage.removeItem("solar-calc-" + id);
-    });
-    runCalc();
-  });
-
-  // Live Phase-0 Calibrator Calculator
-  function runCalc() {
-    calcIds.forEach(id => localStorage.setItem("solar-calc-" + id, document.getElementById(id).value));
-    const area = Math.max(500, parseFloat(document.getElementById("cArea").value) || 5600);
-    const orient = document.getElementById("cOrient").value;
-    const price = parseFloat(document.getElementById("cPrice").value) || 0.92;
-    const selfPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("cSelf").value) || 90)) / 100;
-    const epcUnit = parseFloat(document.getElementById("cEpc").value) || 3.0;
-    const roofCost = parseFloat(document.getElementById("cRoof").value) || 96;
-    const extraCost = parseFloat(document.getElementById("cExtra").value) || 22;
-    const preCost = parseFloat(document.getElementById("cPre").value) || 12;
-
-    const areaFactor = orient === "ew" ? 6.8 : 8.2;
-    const hours = orient === "ew" ? 980 : 1020;
-    const rawKw = Math.min(area * 0.88 / areaFactor, 1200);
-    const strings = Math.max(1, Math.round(rawKw / (18 * 0.62)));
-    const mods = strings * 18;
-    const dcKw = mods * 0.62;
-
-    const epcCost = (dcKw * epcUnit) / 10.0; // 万元
-    const purePvInv = epcCost + preCost + extraCost;
-    const totalInv = purePvInv + roofCost;
-    const netInv = totalInv * 0.90;
-
-    const y1Kwh = (dcKw * hours) / 10000.0; // 万度
-    const effPrice = selfPct * price + (1 - selfPct) * 0.35;
-    const omYr = (dcKw * 0.04) / 10.0; // 万元/年
-    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
-
-    const pbPure = purePvInv / y1Net;
-    const pbAll = totalInv / y1Net;
-    const kwh25 = y1Kwh * 23.79;
-    const lcoeAll = (totalInv + omYr * 25 + 12) / kwh25;
-
-    document.getElementById("oCap").textContent = `${dcKw.toFixed(1)} kWp`;
-    document.getElementById("oStr").textContent = `${strings} 串 · ${mods} 块 620W`;
-    document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
-    document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
-    document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
-    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
-    document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
-    document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
-
-    const gate = document.getElementById("oGate");
-    if (pbAll <= 6.5) {
-      gate.className = "gate-banner gate-green";
-      gate.textContent = `🟢 门控判定：含防水综合回本 ${pbAll.toFixed(2)} 年（≤6.5年），财务极稳健，建议通过阶段 0 门控并启动发标！`;
-    } else if (pbAll <= 7.5) {
-      gate.className = "gate-banner gate-amber";
-      gate.textContent = `🟡 门控预警：含防水综合回本 ${pbAll.toFixed(2)} 年（6.5–7.5年），仍在红线内，建议核查能否拆分超常规防水大修费或改走余电上网。`;
-    } else {
-      gate.className = "gate-banner gate-red";
-      gate.textContent = `🔴 触发熔断红线：含防水综合回本 ${pbAll.toFixed(2)} 年（>7.5年），按第 7 章熔断规则须暂停发标并重新报投委会复议！`;
-    }
-  }
-  calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
-  runCalc();
     });
   });
   updateProg();
 
-  // Export, Import & Reset checkbox + calculator state
-  const calcIds = ["cArea","cOrient","cPrice","cSelf","cEpc","cRoof","cExtra","cPre"];
-  const calcDefaults = { cArea:"5600", cOrient:"south", cPrice:"0.92", cSelf:"90", cEpc:"3.00", cRoof:"96", cExtra:"22", cPre:"12" };
+  // Department role filter
+  const roleMeta = {
+    all: "跨部门协同指引：当前显示全部 13 章；厂务/财务可前往第 11 章填报 D2/D3/D4/D6 并导出交接汇总，采购可前往第 13 章离线执行 75/25 评标打分。",
+    facilities: "🏭 厂务工程重点：请优先核查第 04 章（三方移交单）、第 05 章（气候红绿灯）、第 08 章（4 大举牌验收），并在第 11 章填报 D2（空调）、D3（双配电室分列/柴发）与 D6（西卡红外含水率与净面积）。",
+    finance: "💰 财务税务重点：请优先核查第 02 章（费用切分）、第 06 章（预算防签证）、第 12 章（12 个月复盘），并在第 11 章填报 D4（近 12 月白天加权电价与周日最小负荷），联动测算回本红线。",
+    procurement: "📦 采购法务重点：请优先核查第 04 章（三方移交单）、第 06 章（防 6 大签证闭口条款）、第 10 章（变更单 CR），并在第 13 章直接使用 EPC 75/25 评标打分器录入报价出分。",
+    pm: "🧭 PM 总控视角：显示全部 13 章全周期控盘项，负责统筹汇总各部门第 11 章交接数据、把关门控红线与主持第 13 章评标定标。"
+  };
+  const allChapters = Array.from(document.querySelectorAll("section.chapter"));
+  const navLinksAll = Array.from(document.querySelectorAll("#nav a"));
+  function applyRole(role) {
+    document.querySelectorAll(".role-btn").forEach(b => {
+      const act = b.dataset.role === role;
+      b.classList.toggle("active", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
+    });
+    let shown = 0;
+    allChapters.forEach(ch => {
+      const roles = (ch.dataset.roles || "pm").split(",");
+      const vis = role === "all" || roles.includes(role);
+      ch.classList.toggle("role-hidden", !vis);
+      if (vis) shown++;
+    });
+    navLinksAll.forEach(a => {
+      const roles = (a.dataset.roles || "pm").split(",");
+      a.classList.toggle("role-dim", !(role === "all" || roles.includes(role)));
+    });
+    document.getElementById("roleCount").textContent = role === "all" ? `当前显示：全部 ${shown} 章` : `当前筛选显示：${shown} / ${allChapters.length} 章`;
+    document.getElementById("roleBanner").innerHTML = `<strong>${roleMeta[role] || roleMeta.all}</strong>`;
+    localStorage.setItem("solar-pm-role", role);
+  }
+  document.querySelectorAll(".role-btn").forEach(b => b.addEventListener("click", () => applyRole(b.dataset.role)));
+  const savedRole = localStorage.getItem("solar-pm-role");
+  if (savedRole && roleMeta[savedRole]) applyRole(savedRole);
 
+  // One-click copy for Ch4 / Ch10 form templates
+  document.querySelectorAll(".tpl-copy-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const body = btn.closest(".tpl-body");
+      const clone = body.cloneNode(true);
+      clone.querySelectorAll(".tpl-head-bar").forEach(el => el.remove());
+      const txt = clone.innerText.trim();
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = "✅ 已复制";
+        setTimeout(() => { btn.textContent = "📋 一键复制模板"; }, 1800);
+      } catch {
+        alert("复制失败，请手动选中模板文本复制。");
+      }
+    });
+  });
+
+  // Phase-0 D2/D3/D4/D6 form state
+  const p0Ids = ["p0D2Bldg","p0D2Date","p0D2Spec","p0D3Run","p0D3Gen","p0D3Map","p0D4Price","p0D4SunKw","p0D4Curtail","p0D6MoistA","p0D6MoistB","p0D6AreaA","p0D6AreaB"];
+  p0Ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const sv = localStorage.getItem("solar-p0-" + id);
+    if (sv !== null) el.value = sv;
+    el.addEventListener("input", () => localStorage.setItem("solar-p0-" + id, el.value));
+    el.addEventListener("change", () => localStorage.setItem("solar-p0-" + id, el.value));
+  });
+  document.getElementById("syncP0ToCalcBtn").addEventListener("click", () => {
+    const aA = parseFloat(document.getElementById("p0D6AreaA").value) || 0;
+    const aB = parseFloat(document.getElementById("p0D6AreaB").value) || 0;
+    if (aA + aB >= 1000) document.getElementById("cArea").value = String(Math.round(aA + aB));
+    const pr = parseFloat(document.getElementById("p0D4Price").value);
+    if (!isNaN(pr) && pr >= 0.4 && pr <= 1.6) document.getElementById("cPrice").value = pr.toFixed(2);
+    runCalc();
+    alert("已将已填写的 D4 电价 / D6 净面积同步至上方校准计算器！");
+  });
+  document.getElementById("copyP0MdBtn").addEventListener("click", async () => {
+    const g = id => (document.getElementById(id)?.value || "待补充").trim() || "待补充";
+    const md = [
+      "### 上海闵行屋面光伏（一期）阶段 0 现场数据交接汇总",
+      `- **D2 中央空调**：楼栋=${g("p0D2Bldg")} ｜ 计划吊装完成日=${g("p0D2Date")} ｜ 尺寸重量说明=${g("p0D2Spec")}`,
+      `- **D3 双配电室**：运行方式=${g("p0D3Run")} ｜ 应急柴发=${g("p0D3Gen")} ｜ 归属与户号=${g("p0D3Map")}`,
+      `- **D4 电价负荷**：白天加权电价=${g("p0D4Price")} 元/度 ｜ 周日10–14h最小负荷=${g("p0D4SunKw")} kW ｜ 弃光与开票意向=${g("p0D4Curtail")}`,
+      `- **D6 西卡勘察**：A栋受潮=${g("p0D6MoistA")}%（净面积 ${g("p0D6AreaA")} ㎡）｜ B栋受潮=${g("p0D6MoistB")}%（净面积 ${g("p0D6AreaB")} ㎡）`,
+      `- **校准器当前结果**：装机 ${document.getElementById("oCap").textContent} ｜ 总投 ${document.getElementById("oInv").textContent} ｜ 回本 ${document.getElementById("oPb").textContent}`
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(md);
+      const b = document.getElementById("copyP0MdBtn");
+      b.textContent = "✅ 已复制交接汇总";
+      setTimeout(() => { b.textContent = "📋 一键复制 Markdown 交接汇总"; }, 2000);
+    } catch {
+      alert("请手动复制：\n" + md);
+    }
+  });
+
+  // Live Phase-0 Calibrator Calculator
+  const calcIds = ["cArea","cOrient","cPrice","cSelf","cSurplus","cEpc","cRoof","cExtra","cPre"];
+  const calcDefaults = { cArea:"5600", cOrient:"south", cPrice:"0.92", cSelf:"90", cSurplus:"0.25", cEpc:"3.00", cRoof:"96", cExtra:"22", cPre:"12" };
+  calcIds.forEach(id => {
+    const sv = localStorage.getItem("solar-calc-" + id);
+    if (sv !== null) document.getElementById(id).value = sv;
+  });
+  document.getElementById("resetCalcBtn").addEventListener("click", () => {
+    calcIds.forEach(id => {
+      document.getElementById(id).value = calcDefaults[id];
+      localStorage.removeItem("solar-calc-" + id);
+    });
+    runCalc();
+  });
+
+  function runCalc() {
+    calcIds.forEach(id => localStorage.setItem("solar-calc-" + id, document.getElementById(id).value));
+    const area = Math.max(500, parseFloat(document.getElementById("cArea").value) || 5600);
+    const orient = document.getElementById("cOrient").value;
+    const price = parseFloat(document.getElementById("cPrice").value) || 0.92;
+    const selfPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("cSelf").value) || 90)) / 100;
+    const surplus = Math.max(0, parseFloat(document.getElementById("cSurplus").value) || 0.25);
+    const epcUnit = parseFloat(document.getElementById("cEpc").value) || 3.0;
+    const roofCost = parseFloat(document.getElementById("cRoof").value) || 96;
+    const extraCost = parseFloat(document.getElementById("cExtra").value) || 22;
+    const preCost = parseFloat(document.getElementById("cPre").value) || 12;
+
+    const areaFactor = orient === "ew" ? 6.8 : 8.2;
+    const hours = orient === "ew" ? 980 : 1020;
+    const rawKw = Math.min(area * 0.88 / areaFactor, 1200);
+    const strings = Math.max(1, Math.round(rawKw / (18 * 0.62)));
+    const mods = strings * 18;
+    const dcKw = mods * 0.62;
+
+    const epcCost = (dcKw * epcUnit) / 10.0;
+    const purePvInv = epcCost + preCost + extraCost;
+    const totalInv = purePvInv + roofCost;
+    const netInv = totalInv * 0.90;
+
+    const y1Kwh = (dcKw * hours) / 10000.0;
+    const effPrice = selfPct * price + (1 - selfPct) * surplus;
+    const omYr = (dcKw * 0.04) / 10.0;
+    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
+
+    const pbPure = purePvInv / y1Net;
+    const pbAll = totalInv / y1Net;
+    const kwh25 = y1Kwh * 23.79;
+    const lcoeAll = (totalInv + omYr * 25 + 12) / kwh25;
+
+    document.getElementById("oCap").textContent = `${dcKw.toFixed(1)} kWp`;
+    document.getElementById("oStr").textContent = `${strings} 串 · ${mods} 块 620W`;
+    document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
+    document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
+    document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
+    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
+    document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
+    document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
+
+    const gate = document.getElementById("oGate");
+    if (pbAll <= 6.5) {
+      gate.className = "gate-banner gate-green";
+      gate.textContent = `🟢 门控判定：含防水综合回本 ${pbAll.toFixed(2)} 年（≤6.5年），财务极稳健，建议通过阶段 0 门控并启动发标！`;
+    } else if (pbAll <= 7.5) {
+      gate.className = "gate-banner gate-amber";
+      gate.textContent = `🟡 门控预警：含防水综合回本 ${pbAll.toFixed(2)} 年（6.5–7.5年），仍在红线内，建议核查能否拆分超常规防水大修费或复核自用率。`;
+    } else {
+      gate.className = "gate-banner gate-red";
+      gate.textContent = `🔴 触发熔断红线：含防水综合回本 ${pbAll.toFixed(2)} 年（>7.5年），按第 7 章熔断规则须暂停发标并重新报投委会复议！`;
+    }
+  }
+  calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
+  runCalc();
+
+  // Ch13: EPC 75/25 Bid Evaluator
+  const defaultBids = [
+    { name: "投标方 A（一线高配）", price: 205, tech: 41, comm: 27, dq: [false, false, false, false] },
+    { name: "投标方 B（稳健均衡）", price: 198, tech: 39, comm: 26, dq: [false, false, false, false] },
+    { name: "投标方 C（低价激进）", price: 178, tech: 32, comm: 22, dq: [false, false, false, false] }
+  ];
+  const dqLabels = ["无三方协议", "缺PLC/四可", "工期/质保不符", "主设备偏离"];
+  let bids = defaultBids.map(b => ({ ...b, dq: [...b.dq] }));
+  try {
+    const savedBids = JSON.parse(localStorage.getItem("solar-pm-bids") || "null");
+    if (Array.isArray(savedBids) && savedBids.length) bids = savedBids;
+  } catch {}
+
+  function computeBidResults() {
+    const valid = bids.filter(b => !b.dq.some(Boolean) && Number(b.price) > 0);
+    let pBase = 0;
+    if (valid.length >= 3) {
+      const sorted = valid.map(b => Number(b.price)).sort((a, b) => a - b);
+      const trimmed = sorted.slice(1, -1);
+      pBase = (trimmed.reduce((s, v) => s + v, 0) / trimmed.length) * 0.98;
+    } else if (valid.length > 0) {
+      pBase = (valid.reduce((s, b) => s + Number(b.price), 0) / valid.length) * 0.98;
+    }
+    const rows = bids.map((b, i) => {
+      const isDq = b.dq.some(Boolean) || !(Number(b.price) > 0);
+      let priceScore = 0;
+      if (!isDq && pBase > 0) {
+        const diffPct = ((Number(b.price) - pBase) / pBase) * 100;
+        const penalty = diffPct >= 0 ? diffPct * 1.0 : Math.abs(diffPct) * 0.5;
+        priceScore = Math.max(0, Math.min(25, 25 - penalty));
+      }
+      const tech = Math.max(0, Math.min(45, Number(b.tech) || 0));
+      const comm = Math.max(0, Math.min(30, Number(b.comm) || 0));
+      const total = isDq ? 0 : tech + comm + priceScore;
+      return { idx: i, ...b, isDq, priceScore, total };
+    });
+    const ranked = rows.filter(r => !r.isDq).sort((a, b) => b.total - a.total);
+    const rankMap = new Map();
+    ranked.forEach((r, idx) => rankMap.set(r.idx, idx + 1));
+    return { validCount: valid.length, dqCount: bids.length - valid.length, pBase, rows, ranked, rankMap };
+  }
+
+  function renderBids() {
+    localStorage.setItem("solar-pm-bids", JSON.stringify(bids));
+    const res = computeBidResults();
+    document.getElementById("bValidCnt").textContent = `${res.validCount} / ${res.dqCount}`;
+    document.getElementById("bRuleNote").textContent = res.validCount >= 3 ? "≥3家有效标，已去最高最低×0.98" : (res.validCount > 0 ? "不足3家有效标，按有效均价×0.98" : "当前无有效投标方");
+    document.getElementById("bBasePrice").textContent = res.pBase > 0 ? `${res.pBase.toFixed(2)} 万元` : "—";
+    if (res.ranked.length) {
+      document.getElementById("bWinner").textContent = res.ranked[0].name;
+      document.getElementById("bWinnerScore").textContent = `综合得分 ${res.ranked[0].total.toFixed(2)} / 100`;
+    } else {
+      document.getElementById("bWinner").textContent = "无合格候选人";
+      document.getElementById("bWinnerScore").textContent = "请核查废标红线";
+    }
+    const tbody = document.getElementById("bidBody");
+    tbody.innerHTML = res.rows.map(r => {
+      const rk = res.rankMap.get(r.idx);
+      const trCls = r.isDq ? "bid-dq" : (rk === 1 ? "bid-win" : "");
+      const statusHtml = r.isDq ? '<span class="tag t-high">🚫 废标</span>' : (rk === 1 ? '<span class="tag t-low">🥇 第1推荐</span>' : `<span class="tag t-med">第 ${rk} 名</span>`);
+      const flagsHtml = dqLabels.map((lbl, fi) =>
+        `<label><input type="checkbox" data-bi="${r.idx}" data-fi="${fi}" ${r.dq[fi] ? "checked" : ""}>${lbl}</label>`
+      ).join("");
+      return `<tr class="${trCls}">
+        <td><input class="bid-name" type="text" data-bi="${r.idx}" data-k="name" value="${r.name.replace(/"/g, "&quot;")}"></td>
+        <td><input class="bid-num" type="number" step="0.5" min="0" data-bi="${r.idx}" data-k="price" value="${r.price}"></td>
+        <td><input class="bid-num" type="number" step="0.5" min="0" max="45" data-bi="${r.idx}" data-k="tech" value="${r.tech}"></td>
+        <td><input class="bid-num" type="number" step="0.5" min="0" max="30" data-bi="${r.idx}" data-k="comm" value="${r.comm}"></td>
+        <td><div class="bid-flags">${flagsHtml}</div></td>
+        <td style="font-variant-numeric:tabular-nums"><strong>${r.isDq ? "—" : r.priceScore.toFixed(2)}</strong></td>
+        <td style="font-variant-numeric:tabular-nums"><strong>${r.isDq ? "0.00" : r.total.toFixed(2)}</strong></td>
+        <td>${statusHtml}</td>
+        <td><button class="tpl-copy-btn" type="button" data-del-bi="${r.idx}" ${bids.length <= 1 ? "disabled" : ""}>删</button></td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("input[data-k]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        const bi = Number(inp.dataset.bi), k = inp.dataset.k;
+        bids[bi][k] = k === "name" ? inp.value : parseFloat(inp.value) || 0;
+        renderBids();
+      });
+    });
+    tbody.querySelectorAll("input[data-fi]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        bids[Number(cb.dataset.bi)].dq[Number(cb.dataset.fi)] = cb.checked;
+        renderBids();
+      });
+    });
+    tbody.querySelectorAll("button[data-del-bi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (bids.length <= 1) return;
+        bids.splice(Number(btn.dataset.delBi), 1);
+        renderBids();
+      });
+    });
+  }
+  document.getElementById("addBidBtn").addEventListener("click", () => {
+    if (bids.length >= 6) { alert("最多支持同时对比 6 家投标方。"); return; }
+    bids.push({ name: `投标方 ${String.fromCharCode(65 + bids.length)}`, price: 200, tech: 36, comm: 24, dq: [false, false, false, false] });
+    renderBids();
+  });
+  document.getElementById("resetBidBtn").addEventListener("click", () => {
+    bids = defaultBids.map(b => ({ ...b, dq: [...b.dq] }));
+    renderBids();
+  });
+  document.getElementById("copyBidMdBtn").addEventListener("click", async () => {
+    const res = computeBidResults();
+    const lines = [
+      "### 上海闵行屋面光伏（一期）EPC 75/25 评标打分纪要",
+      `- 有效投标家数：${res.validCount} 家（废标 ${res.dqCount} 家）｜ 评标基准价 P_base：${res.pBase > 0 ? res.pBase.toFixed(2) + " 万元" : "无"}`,
+      "| 投标方 | 报价(万) | 技术(45) | 商务(30) | 价格(25) | 总分(100) | 结论 |",
+      "|---|---:|---:|---:|---:|---:|---|"
+    ];
+    res.rows.forEach(r => {
+      const rk = res.rankMap.get(r.idx);
+      const st = r.isDq ? "🚫 废标" : (rk === 1 ? "🥇 第1推荐" : `第 ${rk} 名`);
+      lines.push(`| ${r.name} | ${Number(r.price).toFixed(1)} | ${r.tech} | ${r.comm} | ${r.isDq ? "—" : r.priceScore.toFixed(2)} | ${r.isDq ? "0.00" : r.total.toFixed(2)} | ${st} |`);
+    });
+    const txt = lines.join("\n");
+    try {
+      await navigator.clipboard.writeText(txt);
+      const b = document.getElementById("copyBidMdBtn");
+      b.textContent = "✅ 已复制评标纪要";
+      setTimeout(() => { b.textContent = "📋 一键复制 Markdown 评标纪要"; }, 2000);
+    } catch { alert("复制失败，请手动复制。"); }
+  });
+  renderBids();
+
+  // Export, Import & Reset checkbox + calculator + phase0 + bids state
   document.getElementById("exportProgBtn").addEventListener("click", () => {
-    const progress = {}, calc = {};
+    const progress = {}, calc = {}, phase0 = {};
     cbs.forEach(cb => { progress[cb.dataset.cb] = cb.checked; });
     calcIds.forEach(id => { calc[id] = document.getElementById(id).value; });
-    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress, calc }, null, 2)], { type: "application/json" });
+    p0Ids.forEach(id => { const el = document.getElementById(id); if (el) phase0[id] = el.value; });
+    const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), progress, calc, phase0, bids }, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "pm-workbench-backup.json";
@@ -1233,6 +1508,18 @@
             }
           });
           runCalc();
+        }
+        if (obj.phase0) {
+          p0Ids.forEach(id => {
+            if (id in obj.phase0 && document.getElementById(id)) {
+              document.getElementById(id).value = obj.phase0[id];
+              localStorage.setItem("solar-p0-" + id, obj.phase0[id]);
+            }
+          });
+        }
+        if (Array.isArray(obj.bids) && obj.bids.length) {
+          bids = obj.bids;
+          renderBids();
         }
         alert("备份已成功恢复！");
       } catch (err) { alert("备份文件格式无效，请检查。"); }
@@ -1271,77 +1558,6 @@
       alert("请手动选中下方文本框复制。");
     }
   });
-
-  // Restore saved calculator values & reset button
-  calcIds.forEach(id => {
-    const sv = localStorage.getItem("solar-calc-" + id);
-    if (sv !== null) document.getElementById(id).value = sv;
-  });
-  document.getElementById("resetCalcBtn").addEventListener("click", () => {
-    calcIds.forEach(id => {
-      document.getElementById(id).value = calcDefaults[id];
-      localStorage.removeItem("solar-calc-" + id);
-    });
-    runCalc();
-  });
-
-  // Live Phase-0 Calibrator Calculator
-  function runCalc() {
-    calcIds.forEach(id => localStorage.setItem("solar-calc-" + id, document.getElementById(id).value));
-    const area = Math.max(500, parseFloat(document.getElementById("cArea").value) || 5600);
-    const orient = document.getElementById("cOrient").value;
-    const price = parseFloat(document.getElementById("cPrice").value) || 0.92;
-    const selfPct = Math.min(100, Math.max(0, parseFloat(document.getElementById("cSelf").value) || 90)) / 100;
-    const epcUnit = parseFloat(document.getElementById("cEpc").value) || 3.0;
-    const roofCost = parseFloat(document.getElementById("cRoof").value) || 96;
-    const extraCost = parseFloat(document.getElementById("cExtra").value) || 22;
-    const preCost = parseFloat(document.getElementById("cPre").value) || 12;
-
-    const areaFactor = orient === "ew" ? 6.8 : 8.2;
-    const hours = orient === "ew" ? 980 : 1020;
-    const rawKw = Math.min(area * 0.88 / areaFactor, 1200);
-    const strings = Math.max(1, Math.round(rawKw / (18 * 0.62)));
-    const mods = strings * 18;
-    const dcKw = mods * 0.62;
-
-    const epcCost = (dcKw * epcUnit) / 10.0; // 万元
-    const purePvInv = epcCost + preCost + extraCost;
-    const totalInv = purePvInv + roofCost;
-    const netInv = totalInv * 0.90;
-
-    const y1Kwh = (dcKw * hours) / 10000.0; // 万度
-    const effPrice = selfPct * price + (1 - selfPct) * 0.35;
-    const omYr = (dcKw * 0.04) / 10.0; // 万元/年
-    const y1Net = Math.max(0.1, y1Kwh * effPrice - omYr);
-
-    const pbPure = purePvInv / y1Net;
-    const pbAll = totalInv / y1Net;
-    const kwh25 = y1Kwh * 23.79;
-    const lcoeAll = (totalInv + omYr * 25 + 12) / kwh25;
-
-    document.getElementById("oCap").textContent = `${dcKw.toFixed(1)} kWp`;
-    document.getElementById("oStr").textContent = `${strings} 串 · ${mods} 块 620W`;
-    document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
-    document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
-    document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
-    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
-    document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
-    document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
-
-    const gate = document.getElementById("oGate");
-    if (pbAll <= 6.5) {
-      gate.className = "gate-banner gate-green";
-      gate.textContent = `🟢 门控判定：含防水综合回本 ${pbAll.toFixed(2)} 年（≤6.5年），财务极稳健，建议通过阶段 0 门控并启动发标！`;
-    } else if (pbAll <= 7.5) {
-      gate.className = "gate-banner gate-amber";
-      gate.textContent = `🟡 门控预警：含防水综合回本 ${pbAll.toFixed(2)} 年（6.5–7.5年），仍在红线内，建议核查能否拆分超常规防水大修费或改走余电上网。`;
-    } else {
-      gate.className = "gate-banner gate-red";
-      gate.textContent = `🔴 触发熔断红线：含防水综合回本 ${pbAll.toFixed(2)} 年（>7.5年），按第 7 章熔断规则须暂停发标并重新报投委会复议！`;
-    }
-  }
-  calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
-  runCalc();
 
   // Scroll-spy for left navigation
   const links = Array.from(document.querySelectorAll("#nav a"));

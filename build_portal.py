@@ -63,6 +63,14 @@ DOC_CATALOG = [
                 "badge": "过会利器",
                 "summary": "总经理/CFO/厂长/EHS 12大尖锐问题30秒逐字答复 + 阶段0四部门一键复制启动邮件",
             },
+            {
+                "id": "policy-dept-collab",
+                "file": "21-policy-verification-and-dept-collab-pack.md",
+                "short": "2026 政策核验与三部门协同包",
+                "title": "2026 政策文号实查核验台账 & 厂务/财务/采购三部门协同实操包",
+                "badge": "2026最新",
+                "summary": "8项国家与上海文号实查台账（补入沪发改价管〔2026〕42号）+ 厂务/财务/采购一页纸填报与实操手册",
+            },
         ],
     },
     {
