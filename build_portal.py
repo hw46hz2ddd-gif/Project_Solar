@@ -246,6 +246,14 @@ DOC_CATALOG = [
                 "badge": "一线排障",
                 "summary": "6大高频告警决策树、AFCI直流拉弧7步排查法、热斑ΔT分级处置标准、西卡质保防破环红线与第12年换新规划",
             },
+            {
+                "id": "commissioning-pr-acceptance",
+                "file": "26-commissioning-test-protocol-and-performance-pr-acceptance.md",
+                "short": "并网调试作业书与PR验收协议",
+                "title": "并网前冷热态调试作业书、72 小时试运行与首年 PR 性能验收协议",
+                "badge": "合同附件",
+                "summary": "7项冷态+8项热态/四可实测签字表、72h无故障考核、IEC 61724-1温度修正PR公式与未达标质保金扣罚条款",
+            },
         ],
     },
     {

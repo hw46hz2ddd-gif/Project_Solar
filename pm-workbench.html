@@ -484,6 +484,7 @@
       <a href="#ch11" data-roles="pm,facilities,finance">11 · 阶段 0 填报与实时校准器</a>
       <a href="#ch12" data-roles="pm,facilities,finance">12 · 12 个月复盘与二期决策表</a>
       <a href="#ch13" data-roles="pm,procurement,finance">13 · EPC 75/25 评标打分器</a>
+      <a href="#ch14" data-roles="pm,facilities">14 · 施工图 4 合 1 工程校核器</a>
     </nav>
     <div class="side-foot">
       <div>PM 检查项完成度：<strong id="progTxt">0 / 0</strong></div>
@@ -536,13 +537,13 @@
       <section class="role-bar" aria-label="部门协同视角切换">
         <div class="role-bar-top">
           <div class="role-pills" role="group" aria-label="选择协同部门">
-            <button class="role-btn active" data-role="all" aria-pressed="true">🌐 全部视角（13 章）</button>
+            <button class="role-btn active" data-role="all" aria-pressed="true">🌐 全部视角（14 章）</button>
             <button class="role-btn" data-role="facilities" aria-pressed="false">🏭 厂务工程视角</button>
             <button class="role-btn" data-role="finance" aria-pressed="false">💰 财务税务视角</button>
             <button class="role-btn" data-role="procurement" aria-pressed="false">📦 采购法务视角</button>
             <button class="role-btn" data-role="pm" aria-pressed="false">🧭 PM 总控视角</button>
           </div>
-          <span style="font-size:12px;color:var(--muted)" id="roleCount">当前显示：全部 13 章</span>
+          <span style="font-size:12px;color:var(--muted)" id="roleCount">当前显示：全部 14 章</span>
         </div>
         <div class="role-banner" id="roleBanner" aria-live="polite">
           <strong>跨部门协同指引</strong>：请点击上方对应部门按钮，一键过滤本部门核心章节；厂务/财务可直接前往 <strong>第 11 章</strong> 填报 D2/D3/D4/D6 并导出交接汇总，采购可直接前往 <strong>第 13 章</strong> 离线执行 75/25 评标打分。
@@ -1133,6 +1134,76 @@
           </table>
         </div>
       </section>
+
+      <!-- CH 14 -->
+      <section class="chapter" id="ch14" data-roles="pm,facilities">
+        <div class="ch-head">
+          <div><div class="ch-num">CHAPTER 14 · OFFLINE ENGINEERING VERIFIER</div><h2 class="ch-title">施工图 4 合 1 工程校核计算器（组串电压 / 线损压降 / 台风锚栓 / 导轨热膨胀）</h2></div>
+          <span class="ch-pill">工程审图引擎</span>
+        </div>
+        <p style="margin-top:0">拿到 EPC 与西卡深化施工图后，甲方工程师可直接在下方 4 个离线校核器中代入图纸参数，一秒复核是否触碰国标与安全红线（公式详见 <code>22</code>、<code>23</code> 号技术专篇）：</p>
+        <div class="p0-grid">
+          <!-- Eng 1: String Voltage -->
+          <div class="p0-card">
+            <h4>① 组串低温开路电压 &amp; MPPT 匹配校核（1100V 体系）</h4>
+            <div class="p0-row">
+              <div class="field"><label for="eVoc">单块 Voc (V)</label><input type="number" id="eVoc" value="52.5" step="0.1"></div>
+              <div class="field"><label for="eVmp">单块 Vmp (V)</label><input type="number" id="eVmp" value="44.2" step="0.1"></div>
+            </div>
+            <div class="p0-row">
+              <div class="field"><label for="eBeta">Voc 温度系数 (%/℃)</label><input type="number" id="eBeta" value="-0.25" step="0.01"></div>
+              <div class="field"><label for="eNmod">每串串联块数 (块)</label><input type="number" id="eNmod" value="18" min="1" max="30" step="1"></div>
+            </div>
+            <div class="p0-row">
+              <div class="field"><label for="eTmin">上海极端低温 (℃)</label><input type="number" id="eTmin" value="-10" step="1"></div>
+              <div class="field"><label for="eTmax">夏季组件工作温 (℃)</label><input type="number" id="eTmax" value="65" step="1"></div>
+            </div>
+            <div class="gate-banner gate-green" id="eVocOut" style="margin-top:8px;font-size:12px" aria-live="polite">—</div>
+          </div>
+
+          <!-- Eng 2: Cable Voltage Drop -->
+          <div class="p0-card">
+            <h4>② 交/直流电缆压降与线损校核（红线 ≤ 1.5%）</h4>
+            <div class="p0-row">
+              <div class="field"><label for="eCabType">回路类型</label><select id="eCabType"><option value="dc">直流组串 (800V DC)</option><option value="ac3">交流三相 (400V AC)</option></select></div>
+              <div class="field"><label for="eCabMat">导体材质</label><select id="eCabMat"><option value="cu">铜芯 (ρ=0.0185)</option><option value="al">铝芯 (ρ=0.030)</option></select></div>
+            </div>
+            <div class="p0-row">
+              <div class="field"><label for="eCabL">单程长度 L (m)</label><input type="number" id="eCabL" value="60" min="1" step="5"></div>
+              <div class="field"><label for="eCabI">工作电流 I (A)</label><input type="number" id="eCabI" value="14.5" min="0.1" step="0.5"></div>
+            </div>
+            <div class="p0-row">
+              <div class="field"><label for="eCabS">电缆截面 S (mm²)</label><select id="eCabS"><option value="4" selected>4 mm²</option><option value="6">6 mm²</option><option value="10">10 mm²</option><option value="70">70 mm²</option><option value="95">95 mm²</option><option value="120">120 mm²</option><option value="150">150 mm²</option><option value="185">185 mm²</option></select></div>
+              <div class="field"><label for="eCabV">额定电压 U (V)</label><input type="number" id="eCabV" value="800" step="10"></div>
+            </div>
+            <div class="gate-banner gate-green" id="eCabOut" style="margin-top:8px;font-size:12px" aria-live="polite">—</div>
+          </div>
+
+          <!-- Eng 3: Wind Uplift & Anchor Density -->
+          <div class="p0-card">
+            <h4>③ 上海台风风吸力（γw=1.5）与西卡锚栓密度校核</h4>
+            <div class="p0-row">
+              <div class="field"><label for="eW0">基本风压 w0 (kN/m²)</label><input type="number" id="eW0" value="0.55" step="0.05"></div>
+              <div class="field"><label for="eUz">高度系数 μz (B类12m=1.06)</label><input type="number" id="eUz" value="1.06" step="0.02"></div>
+            </div>
+            <div class="p0-row">
+              <div class="field"><label for="eRanc">单颗锚栓设计抗拔 R_d (kN)</label><input type="number" id="eRanc" value="1.30" min="0.3" step="0.1"></div>
+              <div class="field"><label for="eAtrib">单热焊支座受荷面积 (m²)</label><input type="number" id="eAtrib" value="1.20" min="0.4" step="0.1"></div>
+            </div>
+            <div class="gate-banner gate-green" id="eWindOut" style="margin-top:8px;font-size:12px" aria-live="polite">—</div>
+          </div>
+
+          <!-- Eng 4: Rail Thermal Expansion -->
+          <div class="p0-card">
+            <h4>④ 6063-T5 铝合金导轨热伸长与伸缩断口校核</h4>
+            <div class="p0-row">
+              <div class="field"><label for="eRailL">单段连续导轨长度 L (m)</label><input type="number" id="eRailL" value="15" min="2" max="80" step="1"></div>
+              <div class="field"><label for="eRailDt">全周期温差 ΔT (℃)</label><input type="number" id="eRailDt" value="75" min="20" max="100" step="5"></div>
+            </div>
+            <div class="gate-banner gate-green" id="eRailOut" style="margin-top:8px;font-size:12px" aria-live="polite">—</div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 </div>
@@ -1178,8 +1249,8 @@
 
   // Department role filter
   const roleMeta = {
-    all: "跨部门协同指引：当前显示全部 13 章；厂务/财务可前往第 11 章填报 D2/D3/D4/D6 并导出交接汇总，采购可前往第 13 章离线执行 75/25 评标打分。",
-    facilities: "🏭 厂务工程重点：请优先核查第 04 章（三方移交单）、第 05 章（气候红绿灯）、第 08 章（4 大举牌验收），并在第 11 章填报 D2（空调）、D3（双配电室分列/柴发）与 D6（西卡红外含水率与净面积）。",
+    all: "跨部门协同指引：当前显示全部 14 章；厂务/财务可前往第 11 章填报 D2/D3/D4/D6 并导出交接汇总，采购可前往第 13 章离线执行 75/25 评标打分，工程审图可直接使用第 14 章 4 合 1 工程校核器。",
+    facilities: "🏭 厂务工程重点：请优先核查第 04 章（三方移交单）、第 05 章（气候红绿灯）、第 08 章（4 大举牌验收），在第 11 章填报 D2/D3/D6，并在第 14 章使用 4 合 1 工程校核器把关 EPC 施工图。",
     finance: "💰 财务税务重点：请优先核查第 02 章（费用切分）、第 06 章（预算防签证）、第 12 章（12 个月复盘），并在第 11 章填报 D4（近 12 月白天加权电价与周日最小负荷），联动测算回本红线。",
     procurement: "📦 采购法务重点：请优先核查第 04 章（三方移交单）、第 06 章（防 6 大签证闭口条款）、第 10 章（变更单 CR），并在第 13 章直接使用 EPC 75/25 评标打分器录入报价出分。",
     pm: "🧭 PM 总控视角：显示全部 13 章全周期控盘项，负责统筹汇总各部门第 11 章交接数据、把关门控红线与主持第 13 章评标定标。"
@@ -1558,6 +1629,99 @@
       alert("请手动选中下方文本框复制。");
     }
   });
+
+  // Ch14: 4-in-1 Offline Engineering Verifier
+  function runEngChecks() {
+    // 1. String Voc & MPPT
+    const voc = parseFloat(document.getElementById("eVoc").value) || 52.5;
+    const vmp = parseFloat(document.getElementById("eVmp").value) || 44.2;
+    const beta = (parseFloat(document.getElementById("eBeta").value) || -0.25) / 100;
+    const nMod = Math.max(1, parseInt(document.getElementById("eNmod").value, 10) || 18);
+    const tMin = parseFloat(document.getElementById("eTmin").value);
+    const tMax = parseFloat(document.getElementById("eTmax").value);
+    const vocCold = nMod * voc * (1 + beta * ((isNaN(tMin) ? -10 : tMin) - 25));
+    const vmpHot = nMod * vmp * (1 + (beta * 1.15) * ((isNaN(tMax) ? 65 : tMax) - 25));
+    const vocOut = document.getElementById("eVocOut");
+    if (vocCold > 1080) {
+      vocOut.className = "gate-banner gate-red";
+      vocOut.textContent = `🔴 超压风险！低温 Voc = ${vocCold.toFixed(1)} V（逼近/超过 1100V 上限），必须减少串联块数！`;
+    } else if (vocCold > 1040 || vmpHot < 500) {
+      vocOut.className = "gate-banner gate-amber";
+      vocOut.textContent = `🟡 临界提醒：低温 Voc = ${vocCold.toFixed(1)} V（<1100V），高温 Vmp = ${vmpHot.toFixed(1)} V（建议 500–850V）。`;
+    } else {
+      vocOut.className = "gate-banner gate-green";
+      vocOut.textContent = `🟢 通过：低温 Voc = ${vocCold.toFixed(1)} V（安全裕度 ${(1100 - vocCold).toFixed(0)} V），高温 Vmp = ${vmpHot.toFixed(1)} V（稳踩满载 MPPT 窗）。`;
+    }
+
+    // 2. Cable Voltage Drop
+    const cabType = document.getElementById("eCabType").value;
+    const rho = document.getElementById("eCabMat").value === "al" ? 0.030 : 0.0185;
+    const cabL = Math.max(1, parseFloat(document.getElementById("eCabL").value) || 60);
+    const cabI = Math.max(0.1, parseFloat(document.getElementById("eCabI").value) || 14.5);
+    const cabS = Math.max(1, parseFloat(document.getElementById("eCabS").value) || 4);
+    const cabV = Math.max(100, parseFloat(document.getElementById("eCabV").value) || (cabType === "ac3" ? 400 : 800));
+    const du = cabType === "ac3" ? (Math.sqrt(3) * rho * cabL * cabI) / cabS : (2 * rho * cabL * cabI) / cabS;
+    const duPct = (du / cabV) * 100;
+    const pLoss = cabType === "ac3" ? (3 * (rho * cabL / cabS) * cabI * cabI) : (2 * (rho * cabL / cabS) * cabI * cabI);
+    const cabOut = document.getElementById("eCabOut");
+    if (duPct > 2.0) {
+      cabOut.className = "gate-banner gate-red";
+      cabOut.textContent = `🔴 压降超标！ΔU = ${du.toFixed(2)} V（${duPct.toFixed(2)}% > 2.0%），满载线损 ${pLoss.toFixed(0)} W，须加大电缆截面！`;
+    } else if (duPct > 1.5) {
+      cabOut.className = "gate-banner gate-amber";
+      cabOut.textContent = `🟡 略超 1.5% 优选线：ΔU = ${du.toFixed(2)} V（${duPct.toFixed(2)}%），满载线损 ${pLoss.toFixed(0)} W，建议升一档截面。`;
+    } else {
+      cabOut.className = "gate-banner gate-green";
+      cabOut.textContent = `🟢 优良：ΔU = ${du.toFixed(2)} V（${duPct.toFixed(2)}% ≤ 1.5%），满载铜损 ${pLoss.toFixed(0)} W。`;
+    }
+
+    // 3. Wind Uplift & Anchor Density (GB 55001 gamma_w = 1.5)
+    const w0 = parseFloat(document.getElementById("eW0").value) || 0.55;
+    const uz = parseFloat(document.getElementById("eUz").value) || 1.06;
+    const rAnc = Math.max(0.3, parseFloat(document.getElementById("eRanc").value) || 1.3);
+    const aTrib = Math.max(0.4, parseFloat(document.getElementById("eAtrib").value) || 1.2);
+    const wd1 = 1.5 * 1.70 * 1.0 * uz * w0;
+    const wd2 = 1.5 * 1.70 * 1.4 * uz * w0;
+    const wd3 = 1.5 * 1.70 * 2.0 * uz * w0;
+    const n1 = wd1 / rAnc, n2 = wd2 / rAnc, n3 = wd3 / rAnc;
+    const tabD = Math.max(0, wd2 * aTrib - 0.15);
+    const windOut = document.getElementById("eWindOut");
+    windOut.className = "gate-banner gate-green";
+    windOut.textContent = `中心/边/角 wd = ${wd1.toFixed(2)} / ${wd2.toFixed(2)} / ${wd3.toFixed(2)} kN/m² ｜ 锚栓密度 ≥ ${n1.toFixed(1)} / ${n2.toFixed(1)} / ${n3.toFixed(1)} 颗/㎡ ｜ 边区单支座设计拔力 ${tabD.toFixed(2)} kN`;
+
+    // 4. Aluminum 6063-T5 Thermal Expansion
+    const rL = Math.max(1, parseFloat(document.getElementById("eRailL").value) || 15);
+    const rDt = Math.max(10, parseFloat(document.getElementById("eRailDt").value) || 75);
+    const dL = 23.2e-6 * rL * 1000 * rDt;
+    const railOut = document.getElementById("eRailOut");
+    if (rL > 18 || dL > 32) {
+      railOut.className = "gate-banner gate-red";
+      railOut.textContent = `🔴 严禁通长！热伸长 ΔL = ${dL.toFixed(1)} mm（单段 > 18 m），极易撕裂西卡 PVC 热焊缝，必须增设伸缩断口！`;
+    } else if (rL > 15) {
+      railOut.className = "gate-banner gate-amber";
+      railOut.textContent = `🟡 临界上限：热伸长 ΔL = ${dL.toFixed(1)} mm（15–18 m），须配长圆孔滑动连接与软铜跨接。`;
+    } else {
+      railOut.className = "gate-banner gate-green";
+      railOut.textContent = `🟢 安全可控：热伸长 ΔL = ${dL.toFixed(1)} mm（≤ 15 m 推荐段长），断口留缝 ≥ 25 mm 即可。`;
+    }
+  }
+  document.getElementById("eCabType").addEventListener("change", () => {
+    const isAc = document.getElementById("eCabType").value === "ac3";
+    document.getElementById("eCabV").value = isAc ? "400" : "800";
+    if (isAc && parseFloat(document.getElementById("eCabI").value) < 30) {
+      document.getElementById("eCabI").value = "159";
+      document.getElementById("eCabS").value = "95";
+    } else if (!isAc && parseFloat(document.getElementById("eCabI").value) > 50) {
+      document.getElementById("eCabI").value = "14.5";
+      document.getElementById("eCabS").value = "4";
+    }
+    runEngChecks();
+  });
+  ["eVoc","eVmp","eBeta","eNmod","eTmin","eTmax","eCabMat","eCabL","eCabI","eCabS","eCabV","eW0","eUz","eRanc","eAtrib","eRailL","eRailDt"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener("input", runEngChecks); el.addEventListener("change", runEngChecks); }
+  });
+  runEngChecks();
 
   // Scroll-spy for left navigation
   const links = Array.from(document.querySelectorAll("#nav a"));
