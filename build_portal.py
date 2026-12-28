@@ -230,6 +230,22 @@ DOC_CATALOG = [
                 "badge": "核心保障",
                 "summary": "4个隐蔽验收点、竣工交付包、预留备品组件、6道稳定性防线与25年换新路线图",
             },
+            {
+                "id": "fat-sat-anti-fake",
+                "file": "24-equipment-fat-sat-and-anti-counterfeit-manual.md",
+                "short": "到货 FAT/SAT 验货与防造假",
+                "title": "核心设备到场 FAT / SAT 验货与防以次充好造假实操手册",
+                "badge": "到货把关",
+                "summary": "6大主材防造假招数（A级片扫码/EL抽检/1.8mm千分尺/140kg岩棉/65kA铭牌/同牌MC4）与SAT放行单",
+            },
+            {
+                "id": "om-fault-arc-sop",
+                "file": "25-om-fault-diagnosis-tree-and-arc-hotspot-sop.md",
+                "short": "25年故障树与拉弧/热斑SOP",
+                "title": "25 年运维故障诊断树与直流拉弧（AFCI）/ 热斑 / 渗漏应急排查 SOP",
+                "badge": "一线排障",
+                "summary": "6大高频告警决策树、AFCI直流拉弧7步排查法、热斑ΔT分级处置标准、西卡质保防破环红线与第12年换新规划",
+            },
         ],
     },
     {
