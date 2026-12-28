@@ -810,59 +810,66 @@ def build():
 <title>上海闵行工厂屋面光伏项目 · 资料导航中心</title>
 <style>
   :root {{
-    --bg: #f6f8fb;
+    --bg: #f5f5f7;
     --surface: #ffffff;
-    --surface-2: #f0f4f8;
-    --border: #dde4ee;
-    --text: #182230;
-    --muted: #5a697d;
-    --accent: #0f62fe;
-    --accent-soft: #e8f0ff;
-    --accent-text: #0b4bd8;
-    --green: #0e8a5f;
-    --green-soft: #e6f7f0;
-    --amber: #b45309;
-    --amber-soft: #fef3c7;
-    --shadow: 0 1px 3px rgba(16,24,40,.06), 0 4px 12px rgba(16,24,40,.04);
-    --radius: 12px;
-    --sidebar-w: 280px;
-    --toc-w: 230px;
+    --surface-2: #f5f5f7;
+    --border: rgba(0, 0, 0, 0.065);
+    --border-strong: rgba(0, 0, 0, 0.13);
+    --text: #1d1d1f;
+    --muted: #6e6e73;
+    --accent: #0071e3;
+    --accent-soft: rgba(0, 113, 227, 0.09);
+    --accent-text: #0066cc;
+    --green: #1d9a4c;
+    --green-soft: rgba(29, 154, 76, 0.10);
+    --amber: #c96a00;
+    --amber-soft: rgba(201, 106, 0, 0.10);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --radius: 22px;
+    --sidebar-w: 286px;
+    --toc-w: 236px;
   }}
   [data-theme="dark"] {{
-    --bg: #0f141c;
-    --surface: #161d27;
-    --surface-2: #1e2736;
-    --border: #2a3547;
-    --text: #e8eef7;
-    --muted: #98a6bc;
-    --accent: #4d8dff;
-    --accent-soft: rgba(77,141,255,.16);
-    --accent-text: #8bb5ff;
-    --green: #34d399;
-    --green-soft: rgba(52,211,153,.14);
-    --amber: #fbbf24;
-    --amber-soft: rgba(251,191,36,.15);
-    --shadow: 0 2px 10px rgba(0,0,0,.35);
+    --bg: #000000;
+    --surface: #141416;
+    --surface-2: #1d1d1f;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f5f5f7;
+    --muted: #86868b;
+    --accent: #2997ff;
+    --accent-soft: rgba(41, 151, 255, 0.15);
+    --accent-text: #5eb0ff;
+    --green: #30d158;
+    --green-soft: rgba(48, 209, 88, 0.14);
+    --amber: #ff9f0a;
+    --amber-soft: rgba(255, 159, 10, 0.15);
+    --shadow: 0 16px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }}
   * {{ box-sizing: border-box; }}
   html {{ scroll-behavior: smooth; }}
   body {{
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.7;
+    line-height: 1.72;
     font-size: 15px;
+    transition: background .25s ease, color .25s ease;
   }}
   a {{ color: var(--accent-text); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
 
-  /* Layout */
+  /* Layout — macOS Frosted Glass Sidebar */
   .app {{ display: flex; min-height: 100vh; }}
   .sidebar {{
     width: var(--sidebar-w);
     flex-shrink: 0;
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
     border-right: 1px solid var(--border);
     position: sticky;
     top: 0;
@@ -873,12 +880,13 @@ def build():
     z-index: 30;
   }}
   .brand {{
-    padding: 18px 18px 14px;
+    padding: 22px 20px 16px;
     border-bottom: 1px solid var(--border);
   }}
   .brand-title {{
     font-size: 16px;
     font-weight: 700;
+    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -890,19 +898,20 @@ def build():
     margin-top: 4px;
   }}
   .search-wrap {{
-    padding: 12px 14px;
+    padding: 12px 16px;
     border-bottom: 1px solid var(--border);
     position: relative;
   }}
   .search-input {{
     width: 100%;
-    padding: 8px 12px 8px 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
+    padding: 8px 14px 8px 34px;
+    border-radius: 980px;
+    border: 1px solid var(--border-strong);
     background: var(--surface-2);
     color: var(--text);
     font-size: 13px;
     outline: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
   }}
   .search-input:focus {{
     border-color: var(--accent);
@@ -910,40 +919,42 @@ def build():
   }}
   .search-icon {{
     position: absolute;
-    left: 24px;
+    left: 27px;
     top: 20px;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
     pointer-events: none;
   }}
-  .nav-list {{ padding: 10px 10px 24px; flex: 1; }}
+  .nav-list {{ padding: 12px 12px 24px; flex: 1; }}
   .nav-home-btn {{
     width: 100%;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 9px 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     border: none;
     background: transparent;
     color: var(--text);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
     text-align: left;
     margin-bottom: 8px;
+    transition: background .15s ease, color .15s ease;
   }}
   .nav-home-btn:hover, .nav-item:hover {{ background: var(--surface-2); }}
   .nav-home-btn.active, .nav-item.active {{
     background: var(--accent-soft);
     color: var(--accent-text);
+    font-weight: 600;
   }}
   .nav-group-label {{
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10.5px;
+    font-weight: 600;
     color: var(--muted);
-    letter-spacing: .04em;
-    padding: 12px 12px 4px;
+    letter-spacing: .06em;
+    padding: 13px 12px 5px;
     text-transform: uppercase;
   }}
   .nav-item {{
@@ -953,29 +964,34 @@ def build():
     justify-content: space-between;
     gap: 6px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 11px;
     border: none;
     background: transparent;
     color: var(--text);
-    font-size: 13.5px;
+    font-size: 13px;
+    font-weight: 500;
     cursor: pointer;
     text-align: left;
     margin-bottom: 2px;
+    transition: background .15s ease, color .15s ease;
   }}
   .nav-badge {{
     font-size: 10.5px;
-    padding: 1px 6px;
-    border-radius: 99px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
     background: var(--surface-2);
+    border: 1px solid var(--border);
     color: var(--muted);
     flex-shrink: 0;
   }}
   .nav-item.active .nav-badge {{
     background: var(--accent);
+    border-color: var(--accent);
     color: #fff;
   }}
 
-  /* Main Area */
+  /* Main Area & Frosted Topbar */
   .main-wrap {{
     flex: 1;
     min-width: 0;
@@ -986,10 +1002,11 @@ def build():
     position: sticky;
     top: 0;
     z-index: 20;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--surface) 74%, transparent);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
     border-bottom: 1px solid var(--border);
-    padding: 10px 24px;
+    padding: 11px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1003,11 +1020,11 @@ def build():
   }}
   .menu-btn {{
     display: none;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text);
-    border-radius: 8px;
-    padding: 6px 10px;
+    border-radius: 980px;
+    padding: 6px 12px;
     cursor: pointer;
   }}
   .breadcrumb {{
@@ -1017,21 +1034,26 @@ def build():
     overflow: hidden;
     text-overflow: ellipsis;
   }}
-  .breadcrumb strong {{ color: var(--text); }}
+  .breadcrumb strong {{ color: var(--text); font-weight: 600; letter-spacing: -0.01em; }}
   .topbar-actions {{ display: flex; gap: 8px; flex-shrink: 0; }}
   .btn {{
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--text);
-    padding: 6px 12px;
-    border-radius: 8px;
+    padding: 6px 14px;
+    border-radius: 980px;
     font-size: 12.5px;
+    font-weight: 500;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    text-decoration: none;
+    transition: all .18s cubic-bezier(0.22, 1, 0.36, 1);
   }}
-  .btn:hover {{ background: var(--surface-2); }}
+  .btn:hover {{ background: var(--surface-2); border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }}
+  .btn.primary {{ background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 113, 227, 0.25); }}
+  .btn.primary:hover {{ filter: brightness(1.06); color: #fff; }}
 
   /* Content Grid */
   .content-shell {{
@@ -1040,92 +1062,174 @@ def build():
     max-width: 1280px;
     width: 100%;
     margin: 0 auto;
-    padding: 24px 28px 64px;
-    gap: 28px;
+    padding: 28px 32px 72px;
+    gap: 30px;
   }}
   .main-content {{ flex: 1; min-width: 0; }}
 
-  /* Dashboard Home */
+  /* Apple Keynote Hero Bento */
   .hero {{
-    background: linear-gradient(135deg, #0b4bd8 0%, #0f766e 100%);
-    color: #fff;
-    border-radius: 16px;
-    padding: 26px 28px;
+    background-color: #050507;
+    background-image:
+      radial-gradient(680px 300px at 15% 0%, rgba(41, 151, 255, 0.30), transparent 65%),
+      radial-gradient(620px 280px at 88% 105%, rgba(48, 209, 88, 0.22), transparent 62%);
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 26px;
+    padding: 36px 40px;
     margin-bottom: 22px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.10);
   }}
-  .hero h1 {{ margin: 0 0 8px; font-size: 23px; line-height: 1.3; }}
-  .hero p {{ margin: 0; opacity: .92; font-size: 14px; max-width: 760px; }}
+  .hero-kicker {{
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e5e5ea;
+    margin-bottom: 12px;
+  }}
+  .hero h1 {{
+    margin: 0 0 10px;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.2;
+    background: linear-gradient(180deg, #ffffff 35%, #a1a1aa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }}
+  .hero p {{ margin: 0; color: #a1a1a6; font-size: 14.5px; max-width: 820px; line-height: 1.62; }}
   .kpi-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 12px;
-    margin-bottom: 26px;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
   }}
   .kpi-card {{
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 14px 16px;
+    padding: 18px 20px;
     box-shadow: var(--shadow);
   }}
-  .kpi-label {{ font-size: 12px; color: var(--muted); }}
-  .kpi-val {{ font-size: 20px; font-weight: 700; margin: 4px 0 2px; color: var(--text); }}
-  .kpi-note {{ font-size: 11.5px; color: var(--green); }}
+  .kpi-label {{ font-size: 12px; color: var(--muted); font-weight: 500; }}
+  .kpi-val {{
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0 3px;
+    color: var(--text);
+  }}
+  .kpi-note {{ font-size: 11.5px; color: var(--green); font-weight: 500; }}
   .section-head {{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin: 6px 0 14px;
+    margin: 10px 0 16px;
   }}
-  .section-head h2 {{ margin: 0; font-size: 17px; }}
+  .section-head h2 {{ margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }}
   .section-head span {{ font-size: 12.5px; color: var(--muted); }}
   .jump-grid {{
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 14px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 15px;
+    margin-bottom: 34px;
   }}
   .jump-card {{
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 20px;
     cursor: pointer;
-    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s ease, box-shadow .22s ease;
     box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     text-align: left;
   }}
   .jump-card:hover {{
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: var(--accent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
   }}
   .jump-top {{
     display: flex;
     align-items: center;
     justify-content: space-between;
   }}
-  .jump-icon {{ font-size: 20px; }}
+  .jump-icon {{ font-size: 21px; }}
   .jump-tag {{
     font-size: 11px;
     font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 99px;
+    padding: 3px 10px;
+    border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent-text);
   }}
-  .jump-title {{ font-size: 14.5px; font-weight: 700; color: var(--text); }}
-  .jump-desc {{ font-size: 12.5px; color: var(--muted); line-height: 1.5; }}
+  .jump-title {{ font-size: 15px; font-weight: 700; letter-spacing: -0.015em; color: var(--text); }}
+  .jump-desc {{ font-size: 12.8px; color: var(--muted); line-height: 1.55; }}
 
-  /* Document Article */
+  /* Four-Stage Apple Bento Guide */
+  .guide-bento {{
+    margin-bottom: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+  }}
+  .guide-grid {{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }}
+  .guide-tile {{
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px 15px;
+  }}
+  .guide-step {{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+  }}
+  .guide-chip {{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 980px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .15s ease;
+  }}
+  .guide-chip:hover {{
+    border-color: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+  }}
+
+  /* Apple Newsroom Document Article */
   .doc-article {{
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 28px 34px 40px;
+    border-radius: 26px;
+    padding: 36px 44px 48px;
     box-shadow: var(--shadow);
   }}
   .doc-meta {{
@@ -1133,8 +1237,8 @@ def build():
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--border);
     font-size: 12.5px;
     color: var(--muted);
@@ -1142,27 +1246,31 @@ def build():
   .pill {{
     background: var(--accent-soft);
     color: var(--accent-text);
-    padding: 2px 9px;
-    border-radius: 99px;
+    padding: 3px 11px;
+    border-radius: 999px;
     font-weight: 600;
   }}
-  .doc-article h1 {{ font-size: 24px; margin: 0 0 14px; line-height: 1.35; }}
+  .doc-article h1 {{ font-size: 28px; font-weight: 700; letter-spacing: -0.025em; margin: 0 0 16px; line-height: 1.28; }}
   .doc-article h2 {{
-    font-size: 18.5px;
-    margin: 28px 0 12px;
-    padding-bottom: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    margin: 32px 0 14px;
+    padding-bottom: 8px;
     border-bottom: 1px solid var(--border);
     scroll-margin-top: 76px;
   }}
   .doc-article h3 {{
-    font-size: 15.5px;
-    margin: 20px 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.012em;
+    margin: 22px 0 9px;
     color: var(--accent-text);
     scroll-margin-top: 76px;
   }}
-  .doc-article h4 {{ font-size: 14.5px; margin: 16px 0 6px; }}
-  .doc-article p {{ margin: 0 0 12px; }}
-  .doc-article ul, .doc-article ol {{ margin: 0 0 14px; padding-left: 22px; }}
+  .doc-article h4 {{ font-size: 14.5px; font-weight: 700; margin: 16px 0 6px; }}
+  .doc-article p {{ margin: 0 0 13px; }}
+  .doc-article ul, .doc-article ol {{ margin: 0 0 15px; padding-left: 22px; }}
   .doc-article li {{ margin-bottom: 6px; }}
   .doc-article li.sub-item {{ margin-left: 18px; list-style-type: circle; }}
   .doc-article li.task-item {{ list-style: none; margin-left: -18px; }}
@@ -1184,42 +1292,46 @@ def build():
     color: var(--muted);
   }}
   .doc-article blockquote {{
-    margin: 14px 0;
-    padding: 12px 16px;
-    border-left: 4px solid var(--accent);
+    margin: 16px 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--accent);
     background: var(--surface-2);
-    border-radius: 0 8px 8px 0;
+    border-radius: 14px;
     font-size: 14px;
   }}
   .doc-article code {{
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 13px;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.8px;
     background: var(--surface-2);
-    padding: 1px 5px;
-    border-radius: 4px;
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 6px;
   }}
   .doc-article pre {{
     background: var(--surface-2);
-    padding: 14px;
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    border-radius: 16px;
     overflow-x: auto;
   }}
+  .doc-article pre code {{ border: none; padding: 0; background: transparent; }}
   .doc-article hr {{
     border: none;
     border-top: 1px solid var(--border);
-    margin: 24px 0;
+    margin: 26px 0;
   }}
   .math {{
     font-family: ui-serif, Georgia, serif;
     font-weight: 600;
   }}
 
-  /* Tables */
+  /* Sleek Apple Tables */
   .table-wrap {{
     overflow-x: auto;
-    margin: 14px 0 18px;
+    margin: 16px 0 20px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: 16px;
+    background: var(--surface);
   }}
   table {{
     width: 100%;
@@ -1227,13 +1339,16 @@ def build():
     font-size: 13.5px;
   }}
   th, td {{
-    padding: 10px 12px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--border);
     vertical-align: top;
   }}
   thead th {{
     background: var(--surface-2);
-    font-weight: 700;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     white-space: nowrap;
   }}
   tbody tr:last-child td {{ border-bottom: none; }}
@@ -1242,9 +1357,9 @@ def build():
   /* SLD Diagram */
   .sld-box {{
     margin: 18px 0;
-    padding: 16px;
+    padding: 18px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 18px;
     background: var(--surface-2);
   }}
   .sld-title {{
@@ -1257,12 +1372,12 @@ def build():
   .sld-lane {{
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
+    border-radius: 14px;
+    padding: 14px;
   }}
   .sld-lane-head {{
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--muted);
     margin-bottom: 10px;
   }}
@@ -1275,16 +1390,16 @@ def build():
   .sld-node {{
     flex: 1 1 155px;
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     border: 1px solid var(--border);
     font-size: 12px;
     line-height: 1.45;
   }}
   .sld-node strong {{ display: block; font-size: 12.5px; margin-bottom: 3px; }}
-  .sld-node.pv {{ background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 40%, var(--border)); }}
-  .sld-node.inv {{ background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }}
+  .sld-node.pv {{ background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 32%, var(--border)); }}
+  .sld-node.inv {{ background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--border)); }}
   .sld-node.cab {{ background: var(--surface-2); }}
-  .sld-node.bus {{ background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 40%, var(--border)); }}
+  .sld-node.bus {{ background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 32%, var(--border)); }}
   .sld-arrow {{ font-weight: 700; color: var(--muted); }}
 
   /* Right TOC */
@@ -1292,25 +1407,27 @@ def build():
     width: var(--toc-w);
     flex-shrink: 0;
     position: sticky;
-    top: 72px;
+    top: 76px;
     max-height: calc(100vh - 96px);
     overflow-y: auto;
-    padding-left: 14px;
+    padding-left: 16px;
     border-left: 1px solid var(--border);
   }}
   .toc-title {{
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 8px;
-    letter-spacing: .04em;
+    letter-spacing: .06em;
   }}
   .toc a {{
     display: block;
     font-size: 12.5px;
     color: var(--muted);
     padding: 4px 0;
-    line-height: 1.4;
+    line-height: 1.42;
+    transition: color .15s ease;
   }}
   .toc a.lvl-3 {{ padding-left: 12px; font-size: 12px; }}
   .toc a:hover, .toc a.active {{ color: var(--accent-text); font-weight: 600; text-decoration: none; }}
@@ -1319,14 +1436,14 @@ def build():
   .charts-grid {{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-    gap: 16px;
-    margin-bottom: 28px;
+    gap: 18px;
+    margin-bottom: 30px;
   }}
   .chart-card {{
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 16px 18px;
+    padding: 20px 22px;
     box-shadow: var(--shadow);
   }}
   .chart-head {{
@@ -1334,16 +1451,16 @@ def build():
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }}
-  .chart-title {{ font-size: 14px; font-weight: 700; color: var(--text); }}
+  .chart-title {{ font-size: 15px; font-weight: 700; letter-spacing: -0.015em; color: var(--text); }}
   .chart-sub {{ font-size: 11.5px; color: var(--muted); }}
   .chart-svg {{ width: 100%; height: auto; display: block; }}
   .chart-legend {{
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 14px;
+    margin-top: 10px;
     font-size: 11.5px;
     color: var(--muted);
   }}
@@ -1351,8 +1468,8 @@ def build():
     display: inline-block;
     width: 9px;
     height: 9px;
-    border-radius: 99px;
-    margin-right: 4px;
+    border-radius: 999px;
+    margin-right: 5px;
     vertical-align: middle;
   }}
 
@@ -1360,36 +1477,38 @@ def build():
   .doc-pager {{
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    margin-top: 28px;
-    padding-top: 18px;
+    gap: 14px;
+    margin-top: 32px;
+    padding-top: 20px;
     border-top: 1px solid var(--border);
   }}
   .pager-btn {{
     flex: 1;
     max-width: 48%;
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 14px 18px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     background: var(--surface-2);
     color: var(--text);
     cursor: pointer;
     text-align: left;
-    transition: border-color .15s ease;
+    transition: border-color .18s ease, transform .18s ease;
   }}
-  .pager-btn:hover {{ border-color: var(--accent); }}
+  .pager-btn:hover {{ border-color: var(--accent); transform: translateY(-2px); }}
   .pager-btn.next {{ text-align: right; margin-left: auto; }}
   .pager-dir {{ font-size: 11.5px; color: var(--muted); display: block; }}
-  .pager-name {{ font-size: 13.5px; font-weight: 700; color: var(--accent-text); }}
+  .pager-name {{ font-size: 14px; font-weight: 700; color: var(--accent-text); }}
   .back-top {{
     position: fixed;
-    right: 22px;
+    right: 24px;
     bottom: 24px;
-    width: 40px;
-    height: 40px;
-    border-radius: 99px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
     color: var(--text);
     box-shadow: var(--shadow);
     cursor: pointer;
@@ -1402,52 +1521,53 @@ def build():
   .back-top.show {{ display: inline-flex; }}
   .back-top:hover {{ border-color: var(--accent); color: var(--accent); }}
   .sidebar-foot {{
-    padding: 10px 14px;
+    padding: 12px 16px;
     border-top: 1px solid var(--border);
     font-size: 11.5px;
     color: var(--muted);
-    background: var(--surface);
   }}
   .prog-bar {{
     height: 5px;
-    border-radius: 99px;
+    border-radius: 999px;
     background: var(--surface-2);
     overflow: hidden;
-    margin-top: 5px;
+    margin-top: 6px;
   }}
   .prog-fill {{
     height: 100%;
-    background: var(--green);
+    background: linear-gradient(90deg, var(--accent), var(--green));
     width: 0%;
-    transition: width .2s ease;
+    transition: width .28s cubic-bezier(0.22, 1, 0.36, 1);
   }}
 
   /* Search Results Panel */
   .search-results {{
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 20px 24px;
+    border-radius: 24px;
+    padding: 24px 28px;
     box-shadow: var(--shadow);
   }}
   .sr-item {{
-    padding: 12px 14px;
-    border-radius: 10px;
+    padding: 14px 16px;
+    border-radius: 16px;
     border: 1px solid var(--border);
     margin-bottom: 10px;
     cursor: pointer;
+    transition: border-color .15s ease, background .15s ease;
   }}
   .sr-item:hover {{ border-color: var(--accent); background: var(--surface-2); }}
   .sr-title {{ font-weight: 700; font-size: 14.5px; }}
   .sr-snippet {{ font-size: 12.5px; color: var(--muted); margin-top: 4px; }}
-  mark {{ background: var(--amber-soft); color: var(--text); padding: 0 2px; border-radius: 3px; }}
+  mark {{ background: var(--amber-soft); color: var(--text); padding: 0 3px; border-radius: 4px; }}
 
   /* Responsive */
   .backdrop {{
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.4);
+    background: rgba(0,0,0,.45);
+    backdrop-filter: blur(4px);
     z-index: 25;
   }}
   @media (max-width: 1120px) {{
@@ -1457,13 +1577,13 @@ def build():
     .sidebar {{
       position: fixed;
       left: -100%;
-      transition: left .2s ease;
+      transition: left .22s cubic-bezier(0.22, 1, 0.36, 1);
     }}
     .sidebar.open {{ left: 0; }}
     .backdrop.open {{ display: block; }}
     .menu-btn {{ display: inline-flex; }}
     .content-shell {{ padding: 16px; }}
-    .doc-article {{ padding: 20px 18px; }}
+    .doc-article {{ padding: 22px 20px; border-radius: 20px; }}
   }}
   @media print {{
     .sidebar, .topbar, .toc {{ display: none !important; }}
@@ -1499,7 +1619,7 @@ def build():
       </div>
       <div class="topbar-actions">
         <a class="btn" href="pm-workbench.html" title="打开项目经理（PM）界定与管控工作台">🧭 PM 工作台</a>
-        <a class="btn" href="presentation.html" title="打开管理层 8+3 页汇报演示 PPT" style="background:var(--accent);color:#fff;border-color:var(--accent)">📽️ 汇报演示</a>
+        <a class="btn primary" href="presentation.html" title="打开管理层 8+4 页 Keynote 汇报演示">📽️ 汇报演示</a>
         <button class="btn" id="printBtn" title="打印当前页或导出 PDF">🖨️ 打印/PDF</button>
         <button class="btn" id="themeBtn" title="切换浅色/深色模式">🌓 主题</button>
       </div>
@@ -1576,13 +1696,17 @@ def build():
       const bh = (v / maxV) * plotH;
       const x = padL + idx * step + (step - barW) / 2;
       const y = padT + plotH - bh;
-      const fill = isSummer ? "#f59e0b" : "#0f62fe";
-      bars += `<rect x="${{x.toFixed(1)}}" y="${{y.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{bh.toFixed(1)}}" rx="4" fill="${{fill}}" opacity="0.9"/>`;
-      bars += `<text x="${{(x + barW/2).toFixed(1)}}" y="${{(y - 4).toFixed(1)}}" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.8">${{v.toFixed(1)}}</text>`;
-      bars += `<text x="${{(x + barW/2).toFixed(1)}}" y="${{H - 8}}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.65">${{months[idx]}}</text>`;
+      const fill = isSummer ? "url(#pAmberGrad)" : "url(#pBlueGrad)";
+      bars += `<rect x="${{x.toFixed(1)}}" y="${{y.toFixed(1)}}" width="${{barW.toFixed(1)}}" height="${{bh.toFixed(1)}}" rx="5" fill="${{fill}}"/>`;
+      bars += `<text x="${{(x + barW/2).toFixed(1)}}" y="${{(y - 4).toFixed(1)}}" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor" opacity="0.85">${{v.toFixed(1)}}</text>`;
+      bars += `<text x="${{(x + barW/2).toFixed(1)}}" y="${{H - 8}}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.6">${{months[idx]}}</text>`;
     }});
     return `<svg class="chart-svg" viewBox="0 0 ${{W}} ${{H}}" aria-label="上海12个月电费收益柱状图">
-      <line x1="${{padL}}" y1="${{padT+plotH}}" x2="${{W-padR}}" y2="${{padT+plotH}}" stroke="currentColor" stroke-opacity="0.2"/>
+      <defs>
+        <linearGradient id="pBlueGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2997ff"/><stop offset="100%" stop-color="#0071e3" stop-opacity="0.82"/></linearGradient>
+        <linearGradient id="pAmberGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffd60a"/><stop offset="100%" stop-color="#ff9f0a" stop-opacity="0.88"/></linearGradient>
+      </defs>
+      <line x1="${{padL}}" y1="${{padT+plotH}}" x2="${{W-padR}}" y2="${{padT+plotH}}" stroke="currentColor" stroke-opacity="0.16"/>
       ${{bars}}
     </svg>`;
   }}
@@ -1616,9 +1740,9 @@ def build():
     ).join("");
     return `<svg class="chart-svg" viewBox="0 0 ${{W}} ${{H}}" aria-label="25年累计净现金流回本曲线">
       ${{yTicks}}${{ticks}}
-      <polyline fill="none" stroke="#0e8a5f" stroke-width="2.4" points="${{makeLine(192)}}"/>
-      <polyline fill="none" stroke="#0f62fe" stroke-width="2.4" points="${{makeLine(277)}}"/>
-      <polyline fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" points="${{makeLine(310)}}"/>
+      <polyline fill="none" stroke="#30d158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${{makeLine(192)}}"/>
+      <polyline fill="none" stroke="#2997ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${{makeLine(277)}}"/>
+      <polyline fill="none" stroke="#ff9f0a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5,3" points="${{makeLine(310)}}"/>
     </svg>`;
   }}
 
@@ -1689,10 +1813,12 @@ def build():
       </button>
     `).join("");
 
+    const docTotal = Object.keys(DATA.docs).length;
     mainContent.innerHTML = `
       <section class="hero">
+        <span class="hero-kicker">SHANGHAI MINHANG · PHASE 1 SOLAR DOSSIER</span>
         <h1>上海闵行工厂屋面光伏项目（一期）导航中心</h1>
-        <p>两栋西卡 PVC 混凝土平屋顶（A 栋原满粘=丙类 · B 栋原机械固定=丁类；实测允许恒载 30 kg/㎡）· 干式机械固定翻新与轻载热焊一体化光伏 · 全套 24 份汇报、招标、法务与现场旁站资料一键直达。</p>
+        <p>两栋西卡 PVC 混凝土平屋顶（A 栋原满粘=丙类 · B 栋原机械固定=丁类；实测允许恒载 30 kg/㎡）· 干式机械固定翻新与轻载热焊一体化光伏 · 全套 ${{docTotal}} 份汇报、2026 政策核验、招标、审图、到货防造假与 25 年排障资料一键直达。</p>
       </section>
 
       <section class="kpi-grid" aria-label="核心项目基线指标">
@@ -1712,9 +1838,9 @@ def build():
           <div class="kpi-note">纯光伏 / 高可靠满配含防水（优于7–8年）</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">屋面荷载与消防排雷</div>
+          <div class="kpi-label">屋面荷载与年度减碳</div>
           <div class="kpi-val">15 vs 30 kg/㎡</div>
-          <div class="kpi-note">两丙一丁无甲/乙类 · 承重 2 倍安全余量</div>
+          <div class="kpi-note">2倍承重余量 · 年减碳 ~338 吨（华东0.55）</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">价值导向与评标权重</div>
@@ -1723,37 +1849,38 @@ def build():
         </div>
       </section>
 
-      <section style="margin-bottom:22px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)" aria-label="四步作战导览">
-        <div style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:10px">🗺️ 四步作战导览（24 份文档不用全翻，按当前阶段直接点对应文件）：</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">
-          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
-            <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);margin-bottom:6px">① 上会立项前（看这 3 份）</div>
+      <section class="guide-bento" aria-label="四步作战导览">
+        <div style="font-size:14px;font-weight:700;letter-spacing:-0.015em;color:var(--text)">🗺️ 四步作战导览（${{docTotal}} 份文档不用全翻，按当前阶段直接点对应文件）</div>
+        <div class="guide-grid">
+          <div class="guide-tile">
+            <div class="guide-step">① 上会立项前</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <a class="nav-badge" style="text-decoration:none;cursor:pointer;padding:3px 8px" href="presentation.html">📽️ 8页汇报PPT</a>
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="exec-qa-emails">🎤 高管12问脚本</button>
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="cashflow-irr">💰 25年IRR精算</button>
+              <a class="guide-chip" href="presentation.html">📽️ Keynote 汇报</a>
+              <button class="guide-chip" data-doc="exec-qa-emails">🎤 高管12问</button>
+              <button class="guide-chip" data-doc="cashflow-irr">💰 25年IRR</button>
             </div>
           </div>
-          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
-            <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);margin-bottom:6px">② 批复启动当天（发这 2 份）</div>
+          <div class="guide-tile">
+            <div class="guide-step">② 批复启动与跨部门派单</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="exec-qa-emails">📧 4部门派单邮件</button>
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="survey-checklist">📋 阶段0调研表</button>
+              <button class="guide-chip" data-doc="policy-dept-collab">📑 2026政策与三部门包</button>
+              <button class="guide-chip" data-doc="survey-checklist">📋 阶段0调研表</button>
             </div>
           </div>
-          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
-            <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);margin-bottom:6px">③ 招标与签约（用这 3 份）</div>
+          <div class="guide-tile">
+            <div class="guide-step">③ 招标、签约与审图</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="bidding-boq-qa">📦 BOQ/清册/15问</button>
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="rfp-tripartite">🤝 RFP与三方协议</button>
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="formal-letters-legal">📜 企财险函与罚则</button>
+              <button class="guide-chip" data-doc="bidding-boq-qa">📦 BOQ与15问</button>
+              <button class="guide-chip" data-doc="wind-thermal-review">📐 审图30条红线</button>
+              <button class="guide-chip" data-doc="elec-4ke-interlock">⚡ 级差与四可矩阵</button>
             </div>
           </div>
-          <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px">
-            <div style="font-size:11.5px;font-weight:800;color:var(--accent-text);margin-bottom:6px">④ 屋面施工与验收（带这 2 份）</div>
+          <div class="guide-tile">
+            <div class="guide-step">④ 到货、旁站验收与运维</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <button class="nav-badge" style="border:none;cursor:pointer;padding:3px 8px" data-doc="field-inspection-cards">🦺 4大举牌检查卡</button>
-              <a class="nav-badge" style="text-decoration:none;cursor:pointer;padding:3px 8px" href="pm-workbench.html">🧭 PM控盘工作台</a>
+              <button class="guide-chip" data-doc="fat-sat-anti-fake">🔍 到货防造假</button>
+              <button class="guide-chip" data-doc="commissioning-pr-acceptance">✅ 调试与PR协议</button>
+              <a class="guide-chip" href="pm-workbench.html">🧭 PM协同台</a>
             </div>
           </div>
         </div>
