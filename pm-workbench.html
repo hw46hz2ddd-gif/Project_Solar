@@ -1020,7 +1020,7 @@
         <div class="calc-out" aria-live="polite">
           <div class="out-card"><div class="ok">建议装机规模（18块/串）</div><div class="ov" id="oCap">602.6 kWp</div><div class="os" id="oStr">54 串 · 972 块 620W</div></div>
           <div class="out-card"><div class="ok">一期含税总投资（含防水）</div><div class="ov" id="oInv">310.8 万元</div><div class="os" id="oNetInv">扣进项税净入账 ~280 万</div></div>
-          <div class="out-card"><div class="ok">首年发电量 / 减碳量</div><div class="ov" id="oKwh">61.5 万度</div><div class="os" id="oCo2">约减碳 258 吨 CO₂/年</div></div>
+          <div class="out-card"><div class="ok">首年发电量 / 减碳量</div><div class="ov" id="oKwh">61.5 万度</div><div class="os" id="oCo2">约减碳 338 吨 CO₂/年（华东 0.55）</div></div>
           <div class="out-card"><div class="ok">静态回收期（纯光伏 / 含防水）</div><div class="ov" id="oPb">3.8 / 6.2 年</div><div class="os" id="oLcoe">LCOE 0.261 元/度</div></div>
         </div>
         <div class="gate-banner gate-green" id="oGate" aria-live="polite">🟢 门控判定：综合回收期优于 6.5 年，财务稳健，建议直接通过阶段 0 门控并启动发标！</div>
@@ -1104,7 +1104,7 @@
           <div><div class="ch-num">CHAPTER 13 · EPC 75/25 BID EVALUATOR</div><h2 class="ch-title">EPC 75/25 评标打分与一票否决红线计算器（采购离线工具）</h2></div>
           <span class="ch-pill">采购实战利器</span>
         </div>
-        <p style="margin-top:0">严格对齐 <code>10</code> 号文档标准评标口径：<strong>技术分（满分 45）+ 商务与履约分（满分 30）+ 价格分（满分 25）= 100 分</strong>。有效标 ≥3 家时自动去 1 最高 1 最低取均价 × 0.98 作为评标基准价 <code>P<sub>base</sub></code>（低于基准价每低 1% 扣 0.5 分防恶性低价，高于基准价每高 1% 扣 1.0 分，价格分封顶 25 分）。触发任一废标红线立即标红剔除。</p>
+        <p style="margin-top:0">严格对齐 <code>10</code> 号与 <code>17</code> 号文档评标口径：<strong>技术完备性（45 分）+ 企业业绩与质保（30 分）+ 付款与质保金响应（5 分）+ EPC 合理报价（20 分）= 100 分</strong>。有效标 ≥3 家时去 1 最高 1 最低取均价 × 0.98 为评标基准价 <code>P<sub>base</sub></code>（得满分 20 分；高于基准价每 1% 扣 <strong>0.4 分</strong>；<strong>低于基准价超 5% 触发异常低价澄清预警</strong>，严防恶意低价偷工减料）。触发任一废标红线立即标红剔除。</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <button class="btn" id="addBidBtn" type="button">＋ 添加投标方</button>
           <button class="btn" id="resetBidBtn" type="button">↺ 恢复 3 家示例</button>
@@ -1122,9 +1122,10 @@
                 <th>投标方名称</th>
                 <th>EPC 含税报价(万元)</th>
                 <th>技术分(0–45)</th>
-                <th>商务履约分(0–30)</th>
+                <th>业绩质保(0–30)</th>
+                <th>付款响应(0–5)</th>
                 <th>一票否决红线（勾选即废标）</th>
-                <th>价格分(25)</th>
+                <th>报价分(20)</th>
                 <th>总分(100)</th>
                 <th>排名/结论</th>
                 <th>操作</th>
@@ -1145,18 +1146,18 @@
         <div class="p0-grid">
           <!-- Eng 1: String Voltage -->
           <div class="p0-card">
-            <h4>① 组串低温开路电压 &amp; MPPT 匹配校核（1100V 体系）</h4>
+            <h4>① 组串低温开路电压 &amp; MPPT 匹配校核（1100V 体系 · 对齐 04 号 620W 组件）</h4>
             <div class="p0-row">
-              <div class="field"><label for="eVoc">单块 Voc (V)</label><input type="number" id="eVoc" value="52.5" step="0.1"></div>
-              <div class="field"><label for="eVmp">单块 Vmp (V)</label><input type="number" id="eVmp" value="44.2" step="0.1"></div>
+              <div class="field"><label for="eVoc">单块 Voc (V)</label><input type="number" id="eVoc" value="49.0" step="0.1"></div>
+              <div class="field"><label for="eVmp">单块 Vmp (V)</label><input type="number" id="eVmp" value="40.6" step="0.1"></div>
             </div>
             <div class="p0-row">
               <div class="field"><label for="eBeta">Voc 温度系数 (%/℃)</label><input type="number" id="eBeta" value="-0.25" step="0.01"></div>
-              <div class="field"><label for="eNmod">每串串联块数 (块)</label><input type="number" id="eNmod" value="18" min="1" max="30" step="1"></div>
+              <div class="field"><label for="eGamma">Vmp/Pmax 温度系数 (%/℃)</label><input type="number" id="eGamma" value="-0.30" step="0.01"></div>
             </div>
             <div class="p0-row">
-              <div class="field"><label for="eTmin">上海极端低温 (℃)</label><input type="number" id="eTmin" value="-10" step="1"></div>
-              <div class="field"><label for="eTmax">夏季组件工作温 (℃)</label><input type="number" id="eTmax" value="65" step="1"></div>
+              <div class="field"><label for="eNmod">每串串联块数 (块)</label><input type="number" id="eNmod" value="18" min="1" max="30" step="1"></div>
+              <div class="field"><label for="eTmin">上海极端低温 / 夏季电池温 (℃)</label><div style="display:flex;gap:4px"><input type="number" id="eTmin" value="-10" step="1" title="极端低温"><input type="number" id="eTmax" value="65" step="1" title="夏季组件电池温度"></div></div>
             </div>
             <div class="gate-banner gate-green" id="eVocOut" style="margin-top:8px;font-size:12px" aria-live="polite">—</div>
           </div>
@@ -1181,7 +1182,7 @@
 
           <!-- Eng 3: Wind Uplift & Anchor Density -->
           <div class="p0-card">
-            <h4>③ 上海台风风吸力（γw=1.5）与西卡锚栓密度校核</h4>
+            <h4>③ 屋面围护结构风吸力量级复核（γw=1.5 · 正式支架以 GB 51101 盖章计算书为准）</h4>
             <div class="p0-row">
               <div class="field"><label for="eW0">基本风压 w0 (kN/m²)</label><input type="number" id="eW0" value="0.55" step="0.05"></div>
               <div class="field"><label for="eUz">高度系数 μz (B类12m=1.06)</label><input type="number" id="eUz" value="1.06" step="0.02"></div>
@@ -1392,7 +1393,7 @@
     document.getElementById("oInv").textContent = `${totalInv.toFixed(1)} 万元`;
     document.getElementById("oNetInv").textContent = `扣进项税净入账 ~${netInv.toFixed(0)} 万`;
     document.getElementById("oKwh").textContent = `${y1Kwh.toFixed(1)} 万度`;
-    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 4.2)} 吨 CO₂/年`;
+    document.getElementById("oCo2").textContent = `约减碳 ${Math.round(y1Kwh * 5.5)} 吨 CO₂/年（华东 0.55）`;
     document.getElementById("oPb").textContent = `${pbPure.toFixed(1)} / ${pbAll.toFixed(1)} 年`;
     document.getElementById("oLcoe").textContent = `LCOE ${lcoeAll.toFixed(3)} 元/度`;
 
@@ -1411,17 +1412,19 @@
   calcIds.forEach(id => document.getElementById(id).addEventListener("input", runCalc));
   runCalc();
 
-  // Ch13: EPC 75/25 Bid Evaluator
+  // Ch13: EPC 75/25 Bid Evaluator (strictly aligned with Doc 10 & Doc 17: Tech 45 + Brand/Track 30 + Payment 5 + Price 20 = 100)
   const defaultBids = [
-    { name: "投标方 A（一线高配）", price: 205, tech: 41, comm: 27, dq: [false, false, false, false] },
-    { name: "投标方 B（稳健均衡）", price: 198, tech: 39, comm: 26, dq: [false, false, false, false] },
-    { name: "投标方 C（低价激进）", price: 178, tech: 32, comm: 22, dq: [false, false, false, false] }
+    { name: "投标方 A（一线高配）", price: 205, tech: 41, comm: 27, pay: 5, dq: [false, false, false, false] },
+    { name: "投标方 B（稳健均衡）", price: 198, tech: 39, comm: 26, pay: 5, dq: [false, false, false, false] },
+    { name: "投标方 C（低价激进）", price: 178, tech: 32, comm: 22, pay: 3, dq: [false, false, false, false] }
   ];
   const dqLabels = ["无三方协议", "缺PLC/四可", "工期/质保不符", "主设备偏离"];
   let bids = defaultBids.map(b => ({ ...b, dq: [...b.dq] }));
   try {
     const savedBids = JSON.parse(localStorage.getItem("solar-pm-bids") || "null");
-    if (Array.isArray(savedBids) && savedBids.length) bids = savedBids;
+    if (Array.isArray(savedBids) && savedBids.length) {
+      bids = savedBids.map(b => ({ pay: 5, ...b, dq: Array.isArray(b.dq) ? b.dq : [false, false, false, false] }));
+    }
   } catch {}
 
   function computeBidResults() {
@@ -1437,15 +1440,21 @@
     const rows = bids.map((b, i) => {
       const isDq = b.dq.some(Boolean) || !(Number(b.price) > 0);
       let priceScore = 0;
+      let lowAlert = false;
       if (!isDq && pBase > 0) {
         const diffPct = ((Number(b.price) - pBase) / pBase) * 100;
-        const penalty = diffPct >= 0 ? diffPct * 1.0 : Math.abs(diffPct) * 0.5;
-        priceScore = Math.max(0, Math.min(25, 25 - penalty));
+        if (diffPct >= 0) {
+          priceScore = Math.max(0, Math.min(20, 20 - diffPct * 0.4));
+        } else {
+          priceScore = 20;
+          if (diffPct < -5) lowAlert = true;
+        }
       }
       const tech = Math.max(0, Math.min(45, Number(b.tech) || 0));
       const comm = Math.max(0, Math.min(30, Number(b.comm) || 0));
-      const total = isDq ? 0 : tech + comm + priceScore;
-      return { idx: i, ...b, isDq, priceScore, total };
+      const pay = Math.max(0, Math.min(5, Number(b.pay) || 0));
+      const total = isDq ? 0 : tech + comm + pay + priceScore;
+      return { idx: i, ...b, pay, isDq, lowAlert, priceScore, total };
     });
     const ranked = rows.filter(r => !r.isDq).sort((a, b) => b.total - a.total);
     const rankMap = new Map();
@@ -1457,7 +1466,7 @@
     localStorage.setItem("solar-pm-bids", JSON.stringify(bids));
     const res = computeBidResults();
     document.getElementById("bValidCnt").textContent = `${res.validCount} / ${res.dqCount}`;
-    document.getElementById("bRuleNote").textContent = res.validCount >= 3 ? "≥3家有效标，已去最高最低×0.98" : (res.validCount > 0 ? "不足3家有效标，按有效均价×0.98" : "当前无有效投标方");
+    document.getElementById("bRuleNote").textContent = res.validCount >= 3 ? "≥3家有效标，已去最高最低×0.98（对齐10号文档）" : (res.validCount > 0 ? "不足3家有效标，按有效均价×0.98" : "当前无有效投标方");
     document.getElementById("bBasePrice").textContent = res.pBase > 0 ? `${res.pBase.toFixed(2)} 万元` : "—";
     if (res.ranked.length) {
       document.getElementById("bWinner").textContent = res.ranked[0].name;
@@ -1470,7 +1479,8 @@
     tbody.innerHTML = res.rows.map(r => {
       const rk = res.rankMap.get(r.idx);
       const trCls = r.isDq ? "bid-dq" : (rk === 1 ? "bid-win" : "");
-      const statusHtml = r.isDq ? '<span class="tag t-high">🚫 废标</span>' : (rk === 1 ? '<span class="tag t-low">🥇 第1推荐</span>' : `<span class="tag t-med">第 ${rk} 名</span>`);
+      const lowBadge = r.lowAlert ? ' <span class="tag t-med" title="低于基准价超5%，按10号文档须逐项澄清成本构成">⚠️ 异常低价须澄清</span>' : "";
+      const statusHtml = r.isDq ? '<span class="tag t-high">🚫 废标</span>' : (rk === 1 ? `<span class="tag t-low">🥇 第1推荐</span>${lowBadge}` : `<span class="tag t-med">第 ${rk} 名</span>${lowBadge}`);
       const flagsHtml = dqLabels.map((lbl, fi) =>
         `<label><input type="checkbox" data-bi="${r.idx}" data-fi="${fi}" ${r.dq[fi] ? "checked" : ""}>${lbl}</label>`
       ).join("");
@@ -1479,6 +1489,7 @@
         <td><input class="bid-num" type="number" step="0.5" min="0" data-bi="${r.idx}" data-k="price" value="${r.price}"></td>
         <td><input class="bid-num" type="number" step="0.5" min="0" max="45" data-bi="${r.idx}" data-k="tech" value="${r.tech}"></td>
         <td><input class="bid-num" type="number" step="0.5" min="0" max="30" data-bi="${r.idx}" data-k="comm" value="${r.comm}"></td>
+        <td><input class="bid-num" style="width:56px" type="number" step="0.5" min="0" max="5" data-bi="${r.idx}" data-k="pay" value="${r.pay}"></td>
         <td><div class="bid-flags">${flagsHtml}</div></td>
         <td style="font-variant-numeric:tabular-nums"><strong>${r.isDq ? "—" : r.priceScore.toFixed(2)}</strong></td>
         <td style="font-variant-numeric:tabular-nums"><strong>${r.isDq ? "0.00" : r.total.toFixed(2)}</strong></td>
@@ -1510,7 +1521,7 @@
   }
   document.getElementById("addBidBtn").addEventListener("click", () => {
     if (bids.length >= 6) { alert("最多支持同时对比 6 家投标方。"); return; }
-    bids.push({ name: `投标方 ${String.fromCharCode(65 + bids.length)}`, price: 200, tech: 36, comm: 24, dq: [false, false, false, false] });
+    bids.push({ name: `投标方 ${String.fromCharCode(65 + bids.length)}`, price: 200, tech: 36, comm: 24, pay: 5, dq: [false, false, false, false] });
     renderBids();
   });
   document.getElementById("resetBidBtn").addEventListener("click", () => {
@@ -1520,15 +1531,16 @@
   document.getElementById("copyBidMdBtn").addEventListener("click", async () => {
     const res = computeBidResults();
     const lines = [
-      "### 上海闵行屋面光伏（一期）EPC 75/25 评标打分纪要",
+      "### 上海闵行屋面光伏（一期）EPC 75/25 评标打分纪要（对齐 10 号文档）",
       `- 有效投标家数：${res.validCount} 家（废标 ${res.dqCount} 家）｜ 评标基准价 P_base：${res.pBase > 0 ? res.pBase.toFixed(2) + " 万元" : "无"}`,
-      "| 投标方 | 报价(万) | 技术(45) | 商务(30) | 价格(25) | 总分(100) | 结论 |",
-      "|---|---:|---:|---:|---:|---:|---|"
+      "| 投标方 | 报价(万) | 技术(45) | 业绩质保(30) | 付款响应(5) | 报价分(20) | 总分(100) | 结论 |",
+      "|---|---:|---:|---:|---:|---:|---:|---|"
     ];
     res.rows.forEach(r => {
       const rk = res.rankMap.get(r.idx);
-      const st = r.isDq ? "🚫 废标" : (rk === 1 ? "🥇 第1推荐" : `第 ${rk} 名`);
-      lines.push(`| ${r.name} | ${Number(r.price).toFixed(1)} | ${r.tech} | ${r.comm} | ${r.isDq ? "—" : r.priceScore.toFixed(2)} | ${r.isDq ? "0.00" : r.total.toFixed(2)} | ${st} |`);
+      const lowNote = r.lowAlert ? "（⚠️异常低价须澄清）" : "";
+      const st = r.isDq ? "🚫 废标" : (rk === 1 ? `🥇 第1推荐${lowNote}` : `第 ${rk} 名${lowNote}`);
+      lines.push(`| ${r.name} | ${Number(r.price).toFixed(1)} | ${r.tech} | ${r.comm} | ${r.pay} | ${r.isDq ? "—" : r.priceScore.toFixed(2)} | ${r.isDq ? "0.00" : r.total.toFixed(2)} | ${st} |`);
     });
     const txt = lines.join("\n");
     try {
@@ -1633,14 +1645,15 @@
   // Ch14: 4-in-1 Offline Engineering Verifier
   function runEngChecks() {
     // 1. String Voc & MPPT
-    const voc = parseFloat(document.getElementById("eVoc").value) || 52.5;
-    const vmp = parseFloat(document.getElementById("eVmp").value) || 44.2;
+    const voc = parseFloat(document.getElementById("eVoc").value) || 49.0;
+    const vmp = parseFloat(document.getElementById("eVmp").value) || 40.6;
     const beta = (parseFloat(document.getElementById("eBeta").value) || -0.25) / 100;
+    const gamma = (parseFloat(document.getElementById("eGamma").value) || -0.30) / 100;
     const nMod = Math.max(1, parseInt(document.getElementById("eNmod").value, 10) || 18);
     const tMin = parseFloat(document.getElementById("eTmin").value);
     const tMax = parseFloat(document.getElementById("eTmax").value);
     const vocCold = nMod * voc * (1 + beta * ((isNaN(tMin) ? -10 : tMin) - 25));
-    const vmpHot = nMod * vmp * (1 + (beta * 1.15) * ((isNaN(tMax) ? 65 : tMax) - 25));
+    const vmpHot = nMod * vmp * (1 + gamma * ((isNaN(tMax) ? 65 : tMax) - 25));
     const vocOut = document.getElementById("eVocOut");
     if (vocCold > 1080) {
       vocOut.className = "gate-banner gate-red";
@@ -1717,7 +1730,7 @@
     }
     runEngChecks();
   });
-  ["eVoc","eVmp","eBeta","eNmod","eTmin","eTmax","eCabMat","eCabL","eCabI","eCabS","eCabV","eW0","eUz","eRanc","eAtrib","eRailL","eRailDt"].forEach(id => {
+  ["eVoc","eVmp","eBeta","eGamma","eNmod","eTmin","eTmax","eCabMat","eCabL","eCabI","eCabS","eCabV","eW0","eUz","eRanc","eAtrib","eRailL","eRailDt"].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.addEventListener("input", runEngChecks); el.addEventListener("change", runEngChecks); }
   });
