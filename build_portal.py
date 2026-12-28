@@ -185,6 +185,22 @@ DOC_CATALOG = [
                 "badge": "工艺细节",
                 "summary": "横/竖装板对比、可调热焊支座、8大漏水节点收口、日落后红外查水与10点验收清单",
             },
+            {
+                "id": "elec-4ke-interlock",
+                "file": "22-electrical-protection-4ke-and-interlock-matrix.md",
+                "short": "保护级差、四可点表与联锁矩阵",
+                "title": "电气保护级差精算、国网“四可”点表与全厂硬联锁因果矩阵",
+                "badge": "施工图级",
+                "summary": "2500kVA×2短路精算、三级防越级定值、7号文四可点表、防逆流vsAGC仲裁与6大硬联锁真值表",
+            },
+            {
+                "id": "wind-thermal-review",
+                "file": "23-wind-uplift-thermal-mechanics-and-drawing-review.md",
+                "short": "风吸力计算、热膨胀与审图30条",
+                "title": "上海台风风吸力定量校核、导轨热膨胀力学与 EPC 施工图审查 30 条红线",
+                "badge": "审图红线",
+                "summary": "GB55001风荷载γw=1.5三分区精算、锚栓密度、6063导轨75℃热伸长、1.1t吊装分散与30条审图清单",
+            },
         ],
     },
     {
